@@ -1,0 +1,250 @@
+<meta charset="utf-8">
+<title>Attention, Victor ! Parcours</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: one column "parcours" through the Gorges du Verdon — six stations, each a card the canoe passes */
+:root{
+  --bg:#f3f7f8; --surface:#ffffff; --ink:#18324a; --muted:#5a6d7c; --line:#d5e1e6;
+  --verdon:#138a8f; --verdon-soft:#dcf1f1; --sun:#f2b705; --sun-soft:#fff3cc;
+  --ok:#1e8c4e; --ok-soft:#dff3e6; --bad:#c2372f; --bad-soft:#fbe3e1;
+  --imp:#e0a300; --pc:#d2453b;
+  --display:"Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Nunito", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1c24; --surface:#16282f; --ink:#e6f0f3; --muted:#9db3bd; --line:#29424c;
+  --verdon:#3cc0c4; --verdon-soft:#173b40; --sun:#f5c63a; --sun-soft:#3a3214;
+  --ok:#53c98a; --ok-soft:#173a29; --bad:#ff7d73; --bad-soft:#40201e; --imp:#f5c63a; --pc:#ff7d73; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1c24; --surface:#16282f; --ink:#e6f0f3; --muted:#9db3bd; --line:#29424c;
+  --verdon:#3cc0c4; --verdon-soft:#173b40; --sun:#f5c63a; --sun-soft:#3a3214;
+  --ok:#53c98a; --ok-soft:#173a29; --bad:#ff7d73; --bad-soft:#40201e; --imp:#f5c63a; --pc:#ff7d73; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:1.2rem 3rem;display:flex;flex-direction:column;gap:1.4rem}
+header{display:flex;flex-direction:column;gap:.4rem}
+.kicker{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--verdon);font-weight:800}
+h1{font-family:var(--display);font-size:clamp(2rem,6vw,2.8rem);line-height:1.05;margin:0;text-wrap:balance}
+h1 span{color:var(--verdon)}
+.lead{color:var(--muted);margin:0;max-width:62ch}
+.score{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:.35rem;border:2px solid var(--line);border-radius:999px;padding:.2rem .75rem;font-weight:700;font-size:.9rem;background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer}
+.chip.done{border-color:var(--ok);color:var(--ok)}
+.chip:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.total{font-family:var(--display);font-size:1.2rem;font-weight:700;margin-left:auto;font-variant-numeric:tabular-nums}
+section.st{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.8rem}
+.st h2{font-family:var(--display);font-size:1.45rem;margin:0;line-height:1.15;display:flex;gap:.6rem;align-items:baseline}
+.st h2 .n{color:var(--verdon);font-size:1.1rem}
+.task{margin:0;color:var(--muted)}
+.items{display:flex;flex-direction:column;gap:.55rem;margin:0;padding:0;list-style:none}
+.item{display:flex;flex-wrap:wrap;gap:.5rem .8rem;align-items:center;padding:.55rem .7rem;border-radius:10px;background:var(--bg);border:2px solid transparent}
+.item .q{flex:1 1 280px;min-width:0}
+.item.ok{border-color:var(--ok);background:var(--ok-soft)}
+.item.bad{border-color:var(--bad);background:var(--bad-soft)}
+.fb{flex-basis:100%;font-size:.92rem;color:var(--muted)}
+.fb:empty{display:none}
+select,input[type=text]{font:inherit;font-size:1rem;padding:.35rem .5rem;border-radius:8px;border:2px solid var(--line);background:var(--surface);color:var(--ink);min-width:0;max-width:100%}
+input[type=text]{width:11rem}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+button{font:inherit;font-weight:800;border-radius:10px;border:0;padding:.55rem 1rem;cursor:pointer}
+.check{background:var(--verdon);color:#fff}
+.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.res{font-weight:800}
+.opts{display:flex;flex-wrap:wrap;gap:.4rem}
+.opt{background:var(--surface);border:2px solid var(--line);color:var(--ink);font-weight:700;padding:.35rem .7rem}
+.opt[aria-pressed="true"]{border-color:var(--verdon);background:var(--verdon-soft)}
+.tag-imp{color:var(--imp);font-weight:800}.tag-pc{color:var(--pc);font-weight:800}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem}
+.legend div{border:2px dashed var(--line);border-radius:10px;padding:.5rem .7rem;font-size:.95rem}
+.legend b{font-family:var(--display);font-size:1.05rem}
+.accent-keys{display:flex;flex-wrap:wrap;gap:.3rem}
+.accent-keys button{padding:.2rem .55rem;background:var(--sun-soft);color:var(--ink);border:1px solid var(--line);font-weight:700}
+.finale{background:var(--sun-soft);border:2px solid var(--sun);border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.4rem}
+.finale h2{font-family:var(--display);margin:0;font-size:1.4rem}
+footer{color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion:no-preference){.item{transition:background .2s,border-color .2s}}
+</style>
+
+<div class="wrap">
+<header><meta name="viewport" content="width=device-width,initial-scale=1">
+  <div class="kicker">À plus ! 3 · Unité 2 · Volet 2 · S. 40–43</div>
+  <h1>Attention, Victor ! <span>Un vautour !</span></h1>
+  <p class="lead">Sechs Stationen zur Geschichte von Victor: Wer macht was? Welcher Titel passt? Imparfait oder passé composé? Dazu <i>ne … personne</i> und das Verb <i>courir</i>. Jede Station prüfst du selbst mit „Vérifier“.</p>
+  <nav class="score" aria-label="Stationen">
+    <a class="chip" href="#s1" id="c1">1 · C’est qui ?</a>
+    <a class="chip" href="#s2" id="c2">2 · Titres</a>
+    <a class="chip" href="#s3" id="c3">3 · Imp. ou p.c. ?</a>
+    <a class="chip" href="#s4" id="c4">4 · ne … personne</a>
+    <a class="chip" href="#s5" id="c5">5 · courir</a>
+    <a class="chip" href="#s6" id="c6">6 · Raconte !</a>
+    <span class="total" id="total">0 / 45 ★</span>
+  </nav>
+</header>
+
+<section class="st" id="s1">
+  <h2><span class="n">1</span>C’est qui ?</h2>
+  <p class="task">Lies den Text S. 40, Zeilen 1–27. Wer ist gemeint? (S. 41/1a)</p>
+  <ul class="items" data-kind="select" data-key="s1"></ul>
+  <div class="row"><button class="check" data-check="s1">Vérifier</button><button class="ghost" data-reset="s1">Neu</button><span class="res" id="r-s1"></span></div>
+</section>
+
+<section class="st" id="s2">
+  <h2><span class="n">2</span>Des titres pour les paragraphes</h2>
+  <p class="task">Welcher Titel passt zu welchem Abschnitt? Zwei Titel bleiben übrig. (S. 41/1c)</p>
+  <ul class="items" data-kind="select" data-key="s2"></ul>
+  <div class="row"><button class="check" data-check="s2">Vérifier</button><button class="ghost" data-reset="s2">Neu</button><span class="res" id="r-s2"></span></div>
+</section>
+
+<section class="st" id="s3">
+  <h2><span class="n">3</span>Imparfait ou passé composé ?</h2>
+  <div class="legend">
+    <div><b class="tag-imp">imparfait</b><br>Was war? Wie war es? Hintergrund, Beschreibung, Gewohnheit. <i>d’habitude, toujours, souvent</i></div>
+    <div><b class="tag-pc">passé composé</b><br>Was ist passiert? Neue Handlung, Handlungskette. <i>tout à coup, à un moment, un jour</i></div>
+  </div>
+  <p class="task">Wähle die richtige Form. Die Sätze erzählen Victors Geschichte nach.</p>
+  <ul class="items" data-kind="opts" data-key="s3"></ul>
+  <div class="row"><button class="check" data-check="s3">Vérifier</button><button class="ghost" data-reset="s3">Neu</button><span class="res" id="r-s3"></span></div>
+</section>
+
+<section class="st" id="s4">
+  <h2><span class="n">4</span>Non, je n’ai vu personne !</h2>
+  <p class="task">Die anderen Jugendlichen fragen Mathilde. Welche Antwort ist richtig? Achtung: Im passé composé steht <i>personne</i> <b>hinter</b> dem Partizip, <i>rien</i> und <i>jamais</i> stehen <b>davor</b>.</p>
+  <ul class="items" data-kind="opts" data-key="s4"></ul>
+  <div class="row"><button class="check" data-check="s4">Vérifier</button><button class="ghost" data-reset="s4">Neu</button><span class="res" id="r-s4"></span></div>
+</section>
+
+<section class="st" id="s5">
+  <h2><span class="n">5</span>Le verbe <i>courir</i></h2>
+  <p class="task">Schreib die richtige Form. Tipp: passé composé mit <b>avoir</b> (j’ai couru), imparfait vom Stamm <i>cour-</i> (nous courons).</p>
+  <div class="accent-keys" aria-label="Sonderzeichen"><button data-ins="’">’</button><button data-ins="é">é</button><button data-ins="è">è</button><button data-ins="ê">ê</button><button data-ins="ç">ç</button></div>
+  <ul class="items" data-kind="input" data-key="s5"></ul>
+  <div class="row"><button class="check" data-check="s5">Vérifier</button><button class="ghost" data-reset="s5">Neu</button><span class="res" id="r-s5"></span></div>
+</section>
+
+<section class="st" id="s6">
+  <h2><span class="n">6</span>Raconte ! <i>quand</i> et <i>tout à coup</i></h2>
+  <p class="task">Hintergrund im <span class="tag-imp">imparfait</span>, neue Handlung im <span class="tag-pc">passé composé</span>. Schreib beide Verben. (wie S. 42/5)</p>
+  <ul class="items" data-kind="input" data-key="s6"></ul>
+  <div class="row"><button class="check" data-check="s6">Vérifier</button><button class="ghost" data-reset="s6">Neu</button><span class="res" id="r-s6"></span></div>
+</section>
+
+<div class="finale" id="finale" hidden>
+  <h2>Bravo ! Tu as fini le parcours.</h2>
+  <p>Mach einen Screenshot von deinem Ergebnis. Weiter üben: Spielecke DS N°2 (Lernwand, Signalwörter, Réflexe).</p>
+  <p><a class="chip" href="https://claude.ai/artifact/DxV8ynDTzsHH3uV7H3HZuv" target="_blank" rel="noopener">Spielecke DS N°2 ↗</a></p>
+</div>
+
+<footer>Französisch 9e · Landrat-Lucas-Gymnasium · Übungen zu À plus ! 3, Unité 2, Volet 2. Dein Stand wird nur in diesem Browser gespeichert.</footer>
+</div>
+
+<script>
+(function(){
+const WHO=["Mathilde","Élodie et Djem","Djem","Victor et Mathilde","le vautour"];
+const TITLES=["A Tout est bien qui finit bien","B On cherche les vautours","C Le chemin","D Avant le départ","E Petits problèmes","F Pique-nique au bord de l’eau","G Un animal impressionnant","H L’ambiance dans le bateau"];
+const DATA={
+ s1:{kind:"select",items:[
+  {q:"Il/Elle voulait participer à une autre activité.",opts:WHO,a:"Mathilde",fb:"Mathilde wollte in die Klettergruppe (Z. 10–11)."},
+  {q:"Ils/Elles ne sont pas d’accord parce qu’ils/elles veulent tous les deux être le chef.",opts:WHO,a:"Élodie et Djem",fb:"Élodie und Djem streiten, wer Kapitän ist (Z. 11–12)."},
+  {q:"Il/Elle est le/la capitaine quand le bateau fait des zigzags.",opts:WHO,a:"Djem",fb:"Djem war kein guter Kapitän (Z. 14–15)."},
+  {q:"Ils/Elles entrent dans la grotte.",opts:WHO,a:"Victor et Mathilde",fb:"Victor geht allein mit Mathilde hinauf (Z. 22)."},
+  {q:"Il/Elle rencontre deux jeunes aventuriers près d’une grotte.",opts:WHO,a:"le vautour",fb:"Der riesige Vogel vor der Grotte ist ein Geier (Z. 26–29)."}]},
+ s2:{kind:"select",items:[
+  {q:"Z. 1–6 · « Cette année, j’ai fait une colo en Provence … »",opts:TITLES,a:TITLES[3]},
+  {q:"Z. 7–13 · « Il était encore tôt, mais il faisait déjà assez chaud … »",opts:TITLES,a:TITLES[7]},
+  {q:"Z. 14–16 · « À cause de ça, on est partis cinq minutes après les autres … »",opts:TITLES,a:TITLES[4]},
+  {q:"Z. 17–23 · « Après un quart d’heure, Djem a voulu échanger sa place … »",opts:TITLES,a:TITLES[2]},
+  {q:"Z. 24–31 · « Dans la grotte, il n’y avait pas beaucoup de lumière … »",opts:TITLES,a:TITLES[6]},
+  {q:"Z. 32–35 · « Quand nous avons enfin retrouvé les autres … »",opts:TITLES,a:TITLES[0]}]},
+ s3:{kind:"opts",items:[
+  {q:"Ce matin-là, il ___ encore tôt.",opts:["était","a été"],a:"était",fb:"Beschreibung der Situation (Was war?) → imparfait."},
+  {q:"D’habitude, on ___ super bien.",opts:["s’entendait","s’est entendu"],a:"s’entendait",fb:"Signalwort d’habitude → Gewohnheit → imparfait."},
+  {q:"Mathilde ___ de mauvaise humeur.",opts:["était","a été"],a:"était",fb:"Stimmung, Hintergrund → imparfait."},
+  {q:"À un moment, on ___ un bruit bizarre.",opts:["entendait","a entendu"],a:"a entendu",fb:"Signalwort à un moment → neue Handlung → passé composé."},
+  {q:"Tout à coup, Mathilde ___ un chemin.",opts:["découvrait","a découvert"],a:"a découvert",fb:"tout à coup → passé composé."},
+  {q:"Dans la grotte, il ___ assez froid.",opts:["faisait","a fait"],a:"faisait",fb:"Wetter/Temperatur als Beschreibung → imparfait."},
+  {q:"Mais quand on a voulu sortir, il y ___ un oiseau gigantesque.",opts:["avait","a eu"],a:"avait",fb:"Der Vogel war schon da: bestehende Situation → imparfait."},
+  {q:"On ___ super peur.",opts:["avait","a eu"],a:"a eu",fb:"Wir haben Angst bekommen (neu einsetzend) → passé composé. Vergleiche S. 43/8."},
+  {q:"Djem et Élodie nous ___ déjà dans le canoë …",opts:["attendaient","ont attendu"],a:"attendaient",fb:"Sie warteten schon (Hintergrund) → imparfait."},
+  {q:"… quand nous ___ .",opts:["arrivions","sommes arrivés"],a:"sommes arrivés",fb:"quand + neue Handlung → passé composé."}]},
+ s4:{kind:"opts",items:[
+  {q:"Tu as vu quelqu’un dans la grotte ?",opts:["Non, je n’ai vu personne.","Non, je n’ai personne vu.","Non, je ne vu ai personne."],a:"Non, je n’ai vu personne.",fb:"personne steht hinter dem Partizip vu."},
+  {q:"Tu as entendu quelque chose ?",opts:["Non, je n’ai entendu rien.","Non, je n’ai rien entendu.","Non, je rien n’ai entendu."],a:"Non, je n’ai rien entendu.",fb:"rien steht vor dem Partizip."},
+  {q:"Tu as parlé à quelqu’un ?",opts:["Non, je n’ai parlé à personne.","Non, je n’ai personne parlé.","Non, je n’ai à personne parlé."],a:"Non, je n’ai parlé à personne.",fb:"Mit Präposition: personne steht hinter à."},
+  {q:"Tu t’es disputée avec quelqu’un ?",opts:["Non, je ne me suis personne disputée.","Non, je ne me suis disputée avec personne.","Non, je me ne suis disputée avec personne."],a:"Non, je ne me suis disputée avec personne.",fb:"ne vor dem Reflexivpronomen, personne ganz hinten nach avec."},
+  {q:"Tu as déjà fait du canoë avant ?",opts:["Non, je n’ai jamais fait de canoë.","Non, je n’ai fait jamais de canoë.","Non, je jamais n’ai fait de canoë."],a:"Non, je n’ai jamais fait de canoë.",fb:"jamais steht vor dem Partizip, wie pas."},
+  {q:"Il y avait quelqu’un dans le canoë quand vous êtes arrivés ?",opts:["Oui, Djem et Élodie.","Non, il n’y avait personne.","Non, il n’y avait rien."],a:"Oui, Djem et Élodie.",fb:"Kleine Falle: Djem und Élodie warteten schon im Kanu!"}]},
+ s5:{kind:"input",items:[
+  {q:"Nous ___ jusqu’à la rivière. (présent)",a:["courons"]},
+  {q:"Ils ___ très vite. (présent)",a:["courent"]},
+  {q:"Tu ___ tous les matins ? (présent)",a:["cours"]},
+  {q:"Mathilde et moi, nous ___ jusqu’au canoë. (passé composé)",a:["avons couru"],fb:"courir bildet das passé composé mit avoir!"},
+  {q:"Victor ___ vers la grotte. (passé composé)",a:["a couru"]},
+  {q:"Avant, je ___ souvent au bord de la mer. (imparfait)",a:["courais"]},
+  {q:"Vous ___ ensemble le dimanche ? (imparfait)",a:["couriez"]},
+  {q:"« ___ ! » crie Mathilde à Victor. (impératif, tu)",a:["cours"]}]},
+ s6:{kind:"input2",items:[
+  {q:"Les jeunes (jouer) ___ aux cartes quand l’animatrice (entrer) ___ .",a:[["jouaient"],["est entrée"]]},
+  {q:"Il (faire) ___ beau. Tout à coup, un chat (monter) ___ sur la table.",a:[["faisait"],["est monté"]]},
+  {q:"Nous (se baigner) ___ quand Léo (voir) ___ un poisson gigantesque.",a:[["nous baignions"],["a vu"]]},
+  {q:"Mathilde (être) ___ de mauvaise humeur. Tout à coup, elle (crier) ___ : « Il y a quelqu’un ? »",a:[["était"],["a crié"]]},
+  {q:"On (chercher) ___ le chemin quand on (entendre) ___ un bruit bizarre.",a:[["cherchait"],["a entendu"]]}]}
+};
+const MAX={s1:5,s2:6,s3:10,s4:6,s5:8,s6:10};
+const store={get(){try{return JSON.parse(localStorage.getItem('victor9e')||'{}')}catch(e){return {}}},set(v){try{localStorage.setItem('victor9e',JSON.stringify(v))}catch(e){}}};
+let state=store.get();
+const norm=s=>s.toLowerCase().replace(/[’`´]/g,"'").replace(/\s+/g,' ').replace(/[!.?«»]/g,'').trim();
+let lastInput=null;
+document.addEventListener('focusin',e=>{if(e.target.matches('input[type=text]'))lastInput=e.target});
+document.querySelectorAll('[data-ins]').forEach(b=>b.addEventListener('click',()=>{if(!lastInput)return;const c=b.dataset.ins,i=lastInput.selectionStart??lastInput.value.length;lastInput.value=lastInput.value.slice(0,i)+c+lastInput.value.slice(i);lastInput.focus();lastInput.setSelectionRange(i+1,i+1)}));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(key){
+  const ul=document.querySelector(`[data-key="${key}"]`);ul.innerHTML='';
+  const d=DATA[key];
+  d.items.forEach((it,i)=>{
+    const li=document.createElement('li');li.className='item';li.dataset.i=i;
+    if(d.kind==='select'){
+      li.innerHTML=`<span class="q"></span><select id="${key}-${i}" aria-label="Antwort ${i+1}"><option value="">— choisis —</option></select><span class="fb"></span>`;
+      li.querySelector('.q').textContent=it.q;
+      const sel=li.querySelector('select');it.opts.forEach(o=>{const op=document.createElement('option');op.value=o;op.textContent=o;sel.appendChild(op)});
+    } else if(d.kind==='opts'){
+      li.innerHTML=`<span class="q"></span><span class="opts" role="group"></span><span class="fb"></span>`;
+      li.querySelector('.q').textContent=it.q;
+      const g=li.querySelector('.opts');shuffle(it.opts).forEach(o=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{g.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true')});g.appendChild(b)});
+    } else if(d.kind==='input'){
+      li.innerHTML=`<span class="q"></span><input type="text" id="${key}-${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Form ${i+1}"><span class="fb"></span>`;
+      li.querySelector('.q').textContent=it.q;
+    } else {
+      li.innerHTML=`<span class="q"></span><span class="row"><input type="text" id="${key}-${i}a" placeholder="imparfait" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="imparfait"><input type="text" id="${key}-${i}b" placeholder="passé composé" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="passé composé"></span><span class="fb"></span>`;
+      li.querySelector('.q').textContent=it.q;
+    }
+    ul.appendChild(li);
+  });
+  document.getElementById('r-'+key).textContent='';
+}
+function check(key){
+  const d=DATA[key];let pts=0;
+  document.querySelectorAll(`[data-key="${key}"] .item`).forEach(li=>{
+    const it=d.items[li.dataset.i];const fb=li.querySelector('.fb');let ok=false,shown='';
+    if(d.kind==='select'){ok=li.querySelector('select').value===it.a;shown=it.a}
+    else if(d.kind==='opts'){const p=li.querySelector('[aria-pressed="true"]');ok=!!p&&p.textContent===it.a;shown=it.a}
+    else if(d.kind==='input'){ok=it.a.some(a=>norm(a)===norm(li.querySelector('input').value));shown=it.a[0]}
+    else{const ins=li.querySelectorAll('input');const o1=it.a[0].some(a=>norm(a)===norm(ins[0].value)),o2=it.a[1].some(a=>norm(a)===norm(ins[1].value));pts+=(o1?1:0)+(o2?1:0);ok=o1&&o2;shown=it.a[0][0]+' · '+it.a[1][0];li.classList.toggle('ok',ok);li.classList.toggle('bad',!ok);fb.textContent=ok?'Très bien !':'Richtig: '+shown;return}
+    if(ok)pts++;li.classList.toggle('ok',ok);li.classList.toggle('bad',!ok);
+    fb.textContent=ok?(it.fb?'✓ '+it.fb:'Très bien !'):('Richtig: '+shown+(it.fb?' — '+it.fb:''));
+  });
+  document.getElementById('r-'+key).textContent=`${pts} / ${MAX[key]} ★`;
+  state[key]=Math.max(state[key]||0,pts);store.set(state);render();
+}
+function render(){
+  let t=0,all=true;Object.keys(MAX).forEach((k,i)=>{const v=state[k]||0;t+=v;const c=document.getElementById('c'+(i+1));c.classList.toggle('done',v>0);if(!(k in state))all=false});
+  document.getElementById('total').textContent=`${t} / 45 ★`;
+  document.getElementById('finale').hidden=!all;
+}
+Object.keys(DATA).forEach(build);
+document.querySelectorAll('[data-check]').forEach(b=>b.addEventListener('click',()=>check(b.dataset.check)));
+document.querySelectorAll('[data-reset]').forEach(b=>b.addEventListener('click',()=>build(b.dataset.reset)));
+render();
+})();
+</script>

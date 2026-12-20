@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übungsklausur Chemie EF – Oxidationsreihe der Alkohole (interaktiv)</title><style>
+:root { --ink:#1b1f23; --muted:#5b636b; --line:#d6d9dc; --paper:#fbfaf7; --card:#ffffff; --mat:#f2f1ec;
+  --acc:#0e5c58; --acc2:#e3efee; --ok:#1d7a3a; --okbg:#e6f4ea; --part:#9a6200; --partbg:#fdf3dc; --no:#b3261e; --nobg:#fbe9e7; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 84px; }
+body { margin:0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--paper); }
+.top { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
+.top .in { max-width: 980px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.top .ttl { font-weight: 700; font-size: 15px; flex: 1 1 260px; line-height: 1.3; }
+.top .ttl small { display:block; font-weight: 400; color: var(--muted); }
+.top nav { display: flex; gap: 4px; }
+.top nav a { text-decoration: none; color: var(--acc); padding: 4px 10px; border-radius: 6px; font-size: 14px; font-weight: 600; }
+.top nav a:hover { background: var(--acc2); }
+.clock { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+#timer { font-weight: 700; font-size: 18px; min-width: 64px; text-align: right; }
+#timer.over { color: var(--no); }
+main { max-width: 980px; margin: 0 auto; padding: 24px 20px 120px; }
+h1 { font-size: 26px; margin: 8px 0 4px; letter-spacing: -.01em; }
+h2 { font-size: 21px; margin: 48px 0 14px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); display: flex; justify-content: space-between; gap: 16px; }
+h3 { font-size: 17px; margin: 22px 0 10px; }
+.lead { color: var(--muted); margin: 0 0 18px; }
+.namefld { display: flex; gap: 10px; align-items: center; margin: 12px 0 4px; }
+.namefld input { max-width: 320px; }
+.hinweise { padding-left: 20px; } .hinweise li { margin-bottom: 4px; }
+table { border-collapse: collapse; }
+table.uebersicht { width: 100%; margin: 10px 0; font-size: 15px; }
+table.uebersicht th, table.uebersicht td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; }
+table.uebersicht td:last-child, table.uebersicht th:last-child { text-align: right; }
+table.uebersicht tr.sum td { font-weight: 700; border-top: 2px solid var(--ink); }
+.intro { border-left: 4px solid var(--acc); padding: 4px 0 4px 14px; font-style: italic; }
+details.mats { margin: 10px 0 18px; }
+details.mats > summary { cursor: pointer; font-weight: 700; color: var(--acc); padding: 6px 0; }
+.mat { background: var(--mat); border: 1px solid #dcdad2; border-radius: 10px; padding: 14px 18px; margin: 12px 0; }
+.mat h4 { margin: 0 0 8px; font-size: 16px; }
+.mat p { margin: 0 0 8px; }
+.mat ul { margin: 0 0 8px; padding-left: 20px; }
+table.data { width: 100%; font-size: 14.5px; background: #fff; margin: 6px 0; }
+table.data th, table.data td { border: 1px solid #cfcfc8; padding: 6px 8px; text-align: left; vertical-align: top; }
+table.data th { background: #e8e7e0; }
+.eq { text-align: center; }
+.quelle { font-size: 12px; color: var(--muted); }
+.kandidaten { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kand { background: #fff; border: 1px solid #cfcfc8; border-radius: 8px; padding: 8px 12px; display: flex; gap: 12px; align-items: center; min-height: 86px; }
+.kand .nr { font-weight: 700; }
+table.sf td { padding: 0 2px; text-align: center; line-height: 1.1; font-size: 15px; }
+svg.apparatur { width: 100%; background: #fff; border: 1px solid #ddd; border-radius: 8px; margin: 4px 0 10px; }
+.task { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 16px 0; }
+.task > header { display: grid; grid-template-columns: 40px 1fr auto; gap: 8px; align-items: start; }
+.task .tn { font-weight: 800; color: var(--acc); font-size: 17px; }
+.task .tt { margin: 0; }
+.task .be { font-weight: 700; white-space: nowrap; background: var(--acc2); color: var(--acc); padding: 2px 8px; border-radius: 999px; font-size: 14px; }
+.inputs { margin-top: 12px; }
+input[type=text], input[type=number], select, textarea { font: inherit; border: 1px solid #b9bec3; border-radius: 6px; padding: 6px 8px; background: #fff; color: var(--ink); }
+input[type=text], textarea { width: 100%; }
+textarea { resize: vertical; line-height: 1.5; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--acc); outline-offset: 1px; border-color: var(--acc); }
+input:disabled, select:disabled, textarea:disabled { background: #f4f4f2; color: #333; opacity: 1; }
+.fld { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; font-size: 15px; }
+.fld > span:first-child { font-weight: 600; font-size: 14px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+.row4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.fprev { font-size: 14px; color: var(--muted); min-height: 1.2em; }
+.help { font-size: 13.5px; color: var(--muted); margin: 6px 0; }
+code { background: #f0f0ec; padding: 1px 5px; border-radius: 4px; font-size: 13.5px; }
+table.inp { width: 100%; font-size: 15px; margin: 4px 0 8px; }
+table.inp th, table.inp td { border-bottom: 1px solid var(--line); padding: 6px; text-align: left; vertical-align: middle; }
+table.inp td.c { text-align: center; }
+table.inp td.cbs label { margin-right: 12px; white-space: nowrap; }
+table.inp select { max-width: 100%; }
+select.ox { min-width: 76px; }
+.blab { font-weight: 600; font-size: 14px; margin: 12px 0 4px; }
+.builder { display: flex; flex-direction: column; gap: 6px; background: #f7f8f8; border: 1px dashed #c6cbcf; border-radius: 8px; padding: 8px 10px; }
+.brow { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.blbl { width: 72px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.term { display: inline-flex; gap: 2px; }
+.coef { width: 46px; text-align: center; padding: 5px 2px !important; }
+.sp { width: 128px; }
+.plus, .arrow { font-weight: 700; color: var(--muted); }
+.arrow { font-size: 20px; padding: 0 6px; }
+.bprev { flex-basis: 100%; font-size: 14px; color: var(--muted); }
+.corr { margin-top: 16px; border-top: 2px solid var(--acc); padding-top: 10px; }
+.corr h4 { margin: 0 0 8px; display: flex; justify-content: space-between; font-size: 15px; color: var(--acc); }
+ol.crit { padding-left: 20px; margin: 0; }
+ol.crit li { margin: 0 0 12px; }
+.ce { font-size: 15px; }
+.afb { font-size: 11.5px; font-weight: 700; background: #eceef0; color: var(--muted); padding: 1px 6px; border-radius: 4px; margin-right: 8px; vertical-align: 1px; }
+.fb { font-size: 14px; margin-top: 4px; padding: 6px 10px; border-radius: 6px; }
+.fb.ok { background: var(--okbg); color: var(--ok); }
+.fb.part { background: var(--partbg); color: var(--part); }
+.fb.no { background: var(--nobg); color: var(--no); }
+.fb.self { background: #eef2f6; color: #33424f; }
+.fb .eqs { color: var(--ink); }
+.rate { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; font-size: 14px; }
+.rate label { border: 1px solid #c2c7cc; border-radius: 6px; padding: 3px 9px; cursor: pointer; background: #fff; }
+.rate label.sug { border-color: var(--acc); box-shadow: inset 0 0 0 1px var(--acc); }
+.rate label:has(input:checked) { background: var(--acc); color: #fff; border-color: var(--acc); }
+.rate input { position: absolute; opacity: 0; pointer-events: none; }
+.rate .unit { color: var(--muted); }
+.linkbtn { background: none; border: none; color: var(--acc); text-decoration: underline; cursor: pointer; font: inherit; font-size: 13.5px; }
+.tip { font-size: 14px; background: #fff8e6; border-left: 4px solid #e3a008; padding: 8px 12px; border-radius: 0 6px 6px 0; }
+.bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--line); z-index: 10; }
+.bar .in { max-width: 980px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.bar .grow { flex: 1; color: var(--muted); font-size: 14px; }
+#scorebar { font-weight: 700; color: var(--ink); }
+#progress:empty { display: none; }
+button.btn { font: inherit; font-weight: 700; border-radius: 8px; padding: 8px 16px; cursor: pointer; border: 1px solid var(--acc); background: #fff; color: var(--acc); }
+button.btn.primary { background: var(--acc); color: #fff; }
+button.btn:hover { filter: brightness(.95); }
+table.res { width: 100%; font-size: 14.5px; margin: 10px 0 18px; background: #fff; }
+table.res th, table.res td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+table.res td:nth-child(n+3), table.res th:nth-child(n+3) { text-align: right; white-space: nowrap; }
+table.res tr.low td:last-child { color: var(--no); font-weight: 700; }
+table.res tr.high td:last-child { color: var(--ok); font-weight: 700; }
+table.res tr.sub td { font-weight: 700; background: #f6f6f3; }
+table.res tr.tot td { font-weight: 800; border-top: 2px solid var(--ink); }
+.open { color: var(--part); font-weight: 600; font-size: 13px; }
+.gradebox { display: flex; gap: 14px; flex-wrap: wrap; margin: 8px 0 16px; }
+.gradebox > div { background: var(--acc); color: #fff; border-radius: 12px; padding: 12px 22px; display: flex; flex-direction: column; align-items: center; min-width: 120px; }
+.gradebox .big { font-size: 34px; font-weight: 800; line-height: 1.1; }
+.gradebox.pending { display: block; background: var(--partbg); border-radius: 10px; padding: 10px 14px; color: var(--part); }
+.gradebox.pending p { margin: 4px 0; }
+.small { font-size: 13px; color: var(--muted); }
+ul.weak li { margin-bottom: 6px; font-size: 15px; }
+.note-sub { background: var(--acc2); border-radius: 10px; padding: 10px 14px; font-size: 14.5px; }
+body:not(.submitted) .after { display: none; }
+.dlg { position: fixed; inset: 0; background: rgba(20,24,28,.45); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+.dlg[hidden] { display: none; }
+.dlgbox { background: #fff; border-radius: 14px; padding: 20px 22px; max-width: 440px; box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+.dlgbox p { margin: 0 0 16px; font-size: 16px; }
+.dlgbtns { display: flex; gap: 10px; justify-content: flex-end; }
+button[hidden] { display: none; }
+.peek { margin-top: 12px; }
+.peekbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.peekBtn { font-size: 14px; padding: 5px 12px; font-weight: 600; }
+.peekWarn { font-size: 13.5px; color: var(--muted); }
+.peekbox { margin-top: 10px; background: #fff8e6; border: 1px solid #f0d48a; border-radius: 10px; padding: 10px 14px; }
+.peekNote { margin: 0 0 8px; font-size: 14.5px; color: var(--part); }
+.peekbar[hidden] { display: none; }
+body.submitted .peek { display: none; }
+@media (max-width: 720px) {
+  .grid2, .row4, .kandidaten { grid-template-columns: 1fr; }
+  .top nav { display: none; }
+  table.inp, table.data { font-size: 13.5px; }
+}
+@media print {
+  .top, .bar, .linkbtn, .namefld button { display: none !important; }
+  body { background: #fff; font-size: 12px; }
+  main { padding: 0; max-width: none; }
+  .task, .mat { break-inside: avoid; }
+  details.mats:not([open]) { display: none; }
+}
+</style></head>
+<body>
+<div class="top"><div class="in">
+  <div class="ttl">Übungsklausur Chemie EF · Oxidationsreihe der Alkohole<small>Alkohol im Tank – Qualitätskontrolle in einer Bioethanol-Anlage</small></div>
+  <nav><a href="#start">Start</a><a href="#a1">A1</a><a href="#a2">A2</a><a href="#a3">A3</a><a href="#results" class="after">Ergebnis</a></nav>
+  <div class="clock"><span id="timer" aria-live="off">90:00</span><button type="button" class="btn" id="timerBtn">Zeit starten</button></div>
+</div></div>
+<main>
+<section id="start">
+  <h1>Übungsklausur Chemie – Einführungsphase</h1>
+  <p class="lead">Thema: Oxidationsreihe der Alkohole · Kontext: Alkohol im Tank – Qualitätskontrolle in einer Bioethanol-Anlage · 90 Minuten · 50 BE</p>
+  <div class="namefld"><label for="name"><b>Name:</b></label><input type="text" id="name" autocomplete="off"></div>
+  <h3>Hinweise</h3>
+  
+<ul class="hinweise">
+  <li><b>Bearbeitungszeit:</b> 90 Minuten · <b>Gesamtpunktzahl:</b> 50 Bewertungseinheiten (BE): 45 BE inhaltliche Leistung, 5 BE Darstellungsleistung</li>
+  <li><b>Hilfsmittel:</b> Periodensystem der Elemente, Wörterbuch zur deutschen Rechtschreibung</li>
+  <li>Bearbeite alle drei Aufgaben. Die Aufgaben können unabhängig voneinander bearbeitet werden.</li>
+  <li>Bei Strukturformeln sind Halbstrukturformeln zulässig; die Atome der funktionellen Gruppen müssen vollständig angegeben werden.</li>
+  <li>Oxidationszahlen werden mit römischen Ziffern über den Atomsymbolen angegeben.</li>
+  <li><b>Darstellungsleistung (5 BE):</b> Fachsprache (2 BE), Aufbau und Schlüssigkeit der Darstellung mit Bezug auf die Materialien (2 BE), formale Richtigkeit von Formeln, Gleichungen und Sprache (1 BE).</li>
+</ul>
+
+  <div class="note-sub"><b>So funktioniert die Selbstkorrektur:</b> Bearbeite alle Aufgaben direkt hier (oder auf Papier) und klicke am Ende auf
+  „Abgeben und korrigieren“. Danach erscheint zu jeder Teilaufgabe der Erwartungshorizont. Formeln, Namen, Zuordnungen,
+  Oxidationszahlen und Gleichungen werden automatisch geprüft. Für Erklärungen und Beurteilungen bewertest du dich selbst anhand
+  der Kriterien; ein Stichwort-Vorschlag hilft dabei. Deine Eingaben werden gespeichert.<br><b>Lösungsvorschlag:</b> Wenn du nicht weiterkommst,
+  kannst du dir unter jeder Teilaufgabe den Lösungsvorschlag ansehen. Diese Teilaufgabe zählt dann aber 0 BE.</div>
+  
+<table class="uebersicht">
+  <thead><tr><th>Aufgabe</th><th>Thema</th><th>BE</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Pentanole als Kraftstoffzusatz – Eingangskontrolle mit Kupfer(II)-oxid</td><td>15</td></tr>
+    <tr><td>2</td><td>Gärkontrolle mit der Fehling-Probe</td><td>13</td></tr>
+    <tr><td>3</td><td>Wenn die Maische sauer wird – Essigstich</td><td>17</td></tr>
+    <tr><td></td><td>Darstellungsleistung</td><td>5</td></tr>
+    <tr class="sum"><td></td><td>Summe</td><td>50</td></tr>
+  </tbody>
+</table>
+
+  <h3>Kontext</h3>
+  
+<p class="intro">Bioethanol wird durch alkoholische Gärung aus Zuckerrüben oder Getreide gewonnen und zum Beispiel
+als E10 dem Ottokraftstoff beigemischt. Das Betriebslabor einer Bioethanol-Anlage prüft angelieferte
+Kraftstoffzusätze, überwacht die Gärung in den Gärtanks und untersucht Proben, wenn bei der Produktion
+etwas schiefläuft.</p>
+
+</section>
+
+<section id="a1">
+  <h2><span>Aufgabe 1: Pentanole als Kraftstoffzusatz – Eingangskontrolle mit Kupfer(II)-oxid</span><span>15 BE</span></h2>
+  <details class="mats" open><summary>Materialien M1 und M2</summary>
+<div class="mat" id="M1">
+<h4>M1 – Pentanole als Kraftstoffzusatz</h4>
+<p>Neben Ethanol werden auch Alkohole mit längeren Kohlenstoffketten als Kraftstoffzusätze erprobt. Pentanole
+(Summenformel C<sub>5</sub>H<sub>12</sub>O) enthalten pro Liter mehr Energie als Ethanol und nehmen weniger Wasser aus der
+Luft auf. Das Labor erhält von einem Lieferanten drei Chargen <b>X</b>, <b>Y</b> und <b>Z</b>. Laut Begleitschreiben
+enthält jede Charge einen <i>anderen</i> der vier folgenden Alkohole. Welche Charge welchen Alkohol enthält, ist nicht
+dokumentiert.</p>
+<div class="kandidaten">
+  <div class="kand"><span class="nr">(1)</span><span class="kn">3-Methylbutan-1-ol</span></div>
+  <div class="kand"><span class="nr">(2)</span><span class="kn">Pentan-2-ol</span></div>
+  <div class="kand"><span class="nr">(3)</span><table class="sf"><tr><td></td><td></td><td></td><td></td><td>OH</td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td>|</td><td></td><td></td></tr><tr><td>CH<sub>3</sub></td><td>–</td><td>CH<sub>2</sub></td><td>–</td><td>C</td><td>–</td><td>CH<sub>3</sub></td></tr><tr><td></td><td></td><td></td><td></td><td>|</td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td>CH<sub>3</sub></td><td></td><td></td></tr></table></div>
+  <div class="kand"><span class="nr">(4)</span><table class="sf"><tr><td></td><td></td><td></td><td></td><td>OH</td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td>|</td><td></td><td></td></tr><tr><td>CH<sub>3</sub></td><td>–</td><td>CH</td><td>–</td><td>CH</td><td>–</td><td>CH<sub>3</sub></td></tr><tr><td></td><td></td><td>|</td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td>CH<sub>3</sub></td><td></td><td></td><td></td><td></td></tr></table></div>
+</div>
+</div>
+
+<div class="mat" id="M2">
+<h4>M2 – Versuch: Alkoholdampf über Kupfer(II)-oxid</h4>
+
+<svg class="apparatur" viewBox="0 0 620 190" role="img" aria-label="Versuchsaufbau: Rundkolben mit siedender Probe, Glasrohr mit erhitztem Kupfer(II)-oxid, eisgekühltes Reagenzglas">
+  <g fill="none" stroke="#222" stroke-width="1.6">
+    <!-- Rundkolben -->
+    <circle cx="70" cy="118" r="34"/>
+    <path d="M62 86 V60 M78 86 V60"/>
+    <!-- Glasrohr -->
+    <path d="M62 60 Q62 46 76 46 H470 M78 60 Q78 62 82 62 H470"/>
+    <path d="M470 46 Q492 46 492 68 V128 M470 62 Q476 62 476 70 V128"/>
+    <!-- Reagenzglas -->
+    <path d="M462 92 V150 Q462 162 484 162 Q506 162 506 150 V92"/>
+    <!-- Becherglas Eis -->
+    <path d="M440 108 V176 H530 V108"/>
+    <!-- Brenner -->
+    <path d="M262 150 H288 L284 112 H266 Z"/>
+    <path d="M254 176 H296 M262 150 V176 M288 150 V176" />
+  </g>
+  <!-- Fluessigkeit im Kolben -->
+  <path d="M40 126 A34 34 0 0 0 100 126 Z" fill="#cfe3f3" stroke="none"/>
+  <!-- Kupferoxid -->
+  <g fill="#222">
+    <rect x="215" y="49" width="120" height="10" rx="2"/>
+  </g>
+  <!-- Flamme -->
+  <path d="M275 108 Q262 92 275 70 Q288 92 275 108 Z" fill="#7fb2e5" stroke="#3a7bc8" stroke-width="1"/>
+  <!-- Kondensat und Eis -->
+  <path d="M463 140 V150 Q463 161 484 161 Q505 161 505 150 V140 Z" fill="#cfe3f3"/>
+  <g fill="#e9f2fa" stroke="#9bbcd8" stroke-width="1">
+    <rect x="446" y="150" width="12" height="10"/><rect x="510" y="140" width="12" height="10"/>
+    <rect x="514" y="160" width="10" height="9"/><rect x="448" y="128" width="10" height="10"/>
+  </g>
+  <!-- Heizquelle Kolben -->
+  <rect x="36" y="156" width="68" height="16" rx="3" fill="#ddd" stroke="#222" stroke-width="1.2"/>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#222">
+    <text x="110" y="128">Probe, siedend</text>
+    <text x="40" y="186">Heizquelle</text>
+    <text x="190" y="30">Kupfer(II)-oxid (Drahtform), erhitzt</text>
+    <path d="M275 34 V47" stroke="#222" stroke-width="1"/>
+    <text x="300" y="132">Brenner</text>
+    <text x="540" y="120">eisgekühltes</text>
+    <text x="540" y="135">Reagenzglas</text>
+    <text x="540" y="150">(Kondensat)</text>
+  </g>
+</svg>
+
+<p><b>Durchführung:</b> In einem schwer schmelzbaren Glasrohr liegt eine Schicht aus schwarzem Kupfer(II)-oxid in Drahtform,
+die mit dem Brenner kräftig erhitzt wird. Die Probe wird in einem Rundkolben zum Sieden erhitzt; ihr Dampf strömt durch das
+Glasrohr über das heiße Kupfer(II)-oxid. Die austretenden Dämpfe werden in einem eisgekühlten Reagenzglas kondensiert. Das
+Kondensat wird anschließend mit zwei Nachweisreagenzien geprüft. Für jede Charge wird frisches Kupfer(II)-oxid verwendet.</p>
+<p><b>Informationen zu den Nachweisreagenzien:</b></p>
+<ul>
+  <li><b>DNPH-Lösung</b> (2,4-Dinitrophenylhydrazin-Lösung, klar, gelb-orange): Mit Aldehyden und mit Ketonen bildet sich ein
+  gelb-oranger Niederschlag. Alkohole und Wasser bilden keinen Niederschlag.</li>
+  <li><b>Schiff-Reagenz</b> (farblos): Mit Aldehyden färbt es sich innerhalb weniger Minuten rotviolett. Ketone, Alkohole und
+  Wasser verändern die Farbe nicht.</li>
+</ul>
+<p><b>Beobachtungen:</b></p>
+<table class="data">
+  <thead><tr><th>Probe im Rundkolben</th><th>Kupfer(II)-oxid im Glasrohr</th><th>DNPH-Probe des Kondensats</th><th>Schiff-Probe des Kondensats</th></tr></thead>
+  <tbody>
+    <tr><td>Charge X</td><td>schwarz → rotbraun, metallisch glänzend</td><td>gelb-oranger Niederschlag</td><td>bleibt farblos</td></tr>
+    <tr><td>Charge Y</td><td>bleibt schwarz</td><td>kein Niederschlag</td><td>bleibt farblos</td></tr>
+    <tr><td>Charge Z</td><td>schwarz → rotbraun, metallisch glänzend</td><td>gelb-oranger Niederschlag</td><td>rotviolett</td></tr>
+  </tbody>
+</table>
+</div>
+</details>
+  <article class="task" id="t-1-1">
+  <header><span class="tn">1.1</span><p class="tt"><b>Stelle</b> die Strukturformeln der Alkohole (1) und (2) <b>auf</b> und <b>nenne</b> die systematischen Namen der Alkohole (3) und (4) (M1). <b>Ordne</b> alle vier Alkohole jeweils den primären, sekundären oder tertiären Alkoholen <b>zu</b> und <b>nenne</b> die Art der Isomerie, die zwischen ihnen vorliegt.</p><span class="be">6 BE</span></header>
+  <div class="inputs" id="inp-1-1"></div>
+  <div id="corr-1-1"></div>
+</article>
+<article class="task" id="t-1-2">
+  <header><span class="tn">1.2</span><p class="tt"><b>Ermittle</b> mithilfe der Nachweisreaktionen (M2), welcher Stoffklasse das Oxidationsprodukt der Chargen X, Y und Z jeweils angehört, und <b>ordne</b> den Chargen begründet die infrage kommenden Alkohole aus M1 <b>zu</b>.</p><span class="be">5 BE</span></header>
+  <div class="inputs" id="inp-1-2"></div>
+  <div id="corr-1-2"></div>
+</article>
+<article class="task" id="t-1-3">
+  <header><span class="tn">1.3</span><p class="tt">Im Laborbericht steht: „Mit dem Versuch aus M2 ist der Inhalt aller drei Chargen eindeutig identifiziert.“ <b>Beurteile</b> diese Aussage und <b>schlage</b> ein Vorgehen <b>vor</b>, mit dem verbleibende Unsicherheiten ausgeräumt werden können.</p><span class="be">4 BE</span></header>
+  <div class="inputs" id="inp-1-3"></div>
+  <div id="corr-1-3"></div>
+</article>
+</section>
+
+<section id="a2">
+  <h2><span>Aufgabe 2: Gärkontrolle mit der Fehling-Probe</span><span>13 BE</span></h2>
+  <details class="mats" open><summary>Materialien M3 und M4</summary>
+<div class="mat" id="M3">
+<h4>M3 – Von der Glucose zum Ethanol</h4>
+<p>Bei der alkoholischen Gärung bauen Hefezellen Glucose zu Ethanol und Kohlenstoffdioxid ab:</p>
+<p class="eq">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> &nbsp;→&nbsp; 2 C<sub>2</sub>H<sub>5</sub>OH + 2 CO<sub>2</sub></p>
+<p>Im letzten Schritt wird in der Hefezelle Ethanal zu Ethanol umgesetzt. Geringe Mengen Ethanal gelangen dabei in die
+<b>Maische</b> (das gärende Gemisch aus zerkleinertem Getreide, Wasser und Hefe).</p>
+<p>Glucose-Moleküle liegen in wässriger Lösung zum größten Teil ringförmig vor, zu einem kleinen Teil aber auch in einer
+offenkettigen Form:</p>
+<p class="eq">O=CH–CH(OH)–CH(OH)–CH(OH)–CH(OH)–CH<sub>2</sub>–OH</p>
+<p>Zu Beginn der Gärung enthält die Maische etwa 15&nbsp;% Zucker, vor allem Glucose. Nach vollständiger Gärung sollte
+praktisch keine Glucose mehr vorhanden sein.</p>
+</div>
+
+<div class="mat" id="M4">
+<h4>M4 – Fehling-Probe im Betriebslabor</h4>
+<p><b>Durchführung:</b> Je 2&nbsp;mL Fehling-Lösung I (hellblaue Kupfer(II)-sulfat-Lösung) und Fehling-Lösung II
+(farblose, stark alkalische Kaliumnatriumtartrat-Lösung) werden gemischt; die Mischung ist tiefblau. Nach Zugabe von
+1&nbsp;mL der Probe wird 5&nbsp;Minuten im Wasserbad bei 60&nbsp;°C erwärmt. Maischeproben werden vorher filtriert; das
+Filtrat ist gelblich und leicht trüb.</p>
+<p><b>Information:</b> Bei einer positiven Probe werden Kupfer(II)-Ionen zu ziegelrotem Kupfer(I)-oxid reduziert:</p>
+<p class="eq">2 Cu<sup>2+</sup> + 2 OH<sup>−</sup> + 2 e<sup>−</sup> &nbsp;→&nbsp; Cu<sub>2</sub>O + H<sub>2</sub>O</p>
+<p>In der alkalischen Lösung liegen Carbonsäuren als Carboxylat-Ionen (R–COO<sup>−</sup>) vor. Ladungen werden in
+alkalischer Lösung mit Hydroxid-Ionen ausgeglichen.</p>
+<p><b>Ergebnisse einer Untersuchungsreihe:</b></p>
+<table class="data">
+  <thead><tr><th>Nr.</th><th>Probe</th><th>Beobachtung nach 5 min bei 60 °C</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Glucose-Lösung, <i>w</i> = 1 %</td><td>ziegelroter Niederschlag</td></tr>
+    <tr><td>2</td><td>Ethanal-Lösung, <i>w</i> = 0,1 %</td><td>wenig orange-roter Niederschlag</td></tr>
+    <tr><td>3</td><td>Maische aus Gärtank 2, Tag 1</td><td>viel ziegelroter Niederschlag</td></tr>
+    <tr><td>4</td><td>Maische aus Gärtank 2, Tag 5</td><td>Lösung grünlich, geringe orange-braune Trübung</td></tr>
+  </tbody>
+</table>
+</div>
+</details>
+  <article class="task" id="t-2-1">
+  <header><span class="tn">2.1</span><p class="tt"><b>Ermittle</b> die Oxidationszahlen aller C-Atome im Ethanal- und im Ethanol-Molekül. <b>Ordne</b> die Umwandlung von Ethanal zu Ethanol in der Hefezelle (M3) begründet einer Oxidation oder einer Reduktion <b>zu</b>.</p><span class="be">3 BE</span></header>
+  <div class="inputs" id="inp-2-1"></div>
+  <div id="corr-2-1"></div>
+</article>
+<article class="task" id="t-2-2">
+  <header><span class="tn">2.2</span><p class="tt"><b>Stelle</b> für die Reaktion von Ethanal mit Fehling-Lösung (Probe 2, M4) das vollständige Redoxschema <b>auf</b>: Oxidations- und Reduktionsteilgleichung, Gesamtgleichung sowie die Oxidationszahlen aller Atome, deren Oxidationszahl sich ändert. <b>Nenne</b> das Oxidations- und das Reduktionsmittel.</p><span class="be">6 BE</span></header>
+  <div class="inputs" id="inp-2-2"></div>
+  <div id="corr-2-2"></div>
+</article>
+<article class="task" id="t-2-3">
+  <header><span class="tn">2.3</span><p class="tt">Die Betriebsleitung möchte künftig mit der Fehling-Probe prüfen, ob die Gärung abgeschlossen ist und die Maische destilliert werden kann. <b>Beurteile</b> die Eignung der Fehling-Probe für diesen Zweck unter Einbeziehung der Proben 2 bis 4 (M4) und <b>schlage</b> eine Verbesserung des Prüfverfahrens <b>vor</b>.</p><span class="be">4 BE</span></header>
+  <div class="inputs" id="inp-2-3"></div>
+  <div id="corr-2-3"></div>
+</article>
+</section>
+
+<section id="a3">
+  <h2><span>Aufgabe 3: Wenn die Maische sauer wird – Essigstich</span><span>17 BE</span></h2>
+  <details class="mats" open><summary>Materialien M5 und M6</summary>
+<div class="mat" id="M5">
+<h4>M5 – Siedetemperaturen ausgewählter Stoffe</h4>
+<p>Beim Destillieren der Maische wird Ethanol von Begleitstoffen getrennt. Dafür sind die Siedetemperaturen wichtig.
+Propan ist als Vergleichsstoff aufgeführt.</p>
+<table class="data">
+  <thead><tr><th>Stoff</th><th>Halbstrukturformel</th><th>Molare Masse in g/mol</th><th>Siedetemperatur in °C (1013 hPa)</th></tr></thead>
+  <tbody>
+    <tr><td>Propan</td><td>CH<sub>3</sub>–CH<sub>2</sub>–CH<sub>3</sub></td><td>44</td><td>−42</td></tr>
+    <tr><td>Ethanal</td><td>CH<sub>3</sub>–CHO</td><td>44</td><td>20</td></tr>
+    <tr><td>Ethanol</td><td>CH<sub>3</sub>–CH<sub>2</sub>–OH</td><td>46</td><td>78</td></tr>
+    <tr><td>Methansäure</td><td>H–COOH</td><td>46</td><td>101</td></tr>
+  </tbody>
+</table>
+<p class="quelle">Werte gerundet nach GESTIS-Stoffdatenbank (IFA).</p>
+</div>
+
+<div class="mat" id="M6">
+<h4>M6 – Essigstich in der Maische</h4>
+<p>Bleibt vergorene Maische (Massenanteil Ethanol etwa 10&nbsp;%) offen an der Luft stehen, können Essigsäurebakterien
+das Ethanol mit dem Sauerstoff der Luft über Ethanal zu Ethansäure (Essigsäure) oxidieren. Sauerstoff wird dabei zu Wasser
+reduziert. Dieser <b>Essigstich</b> verringert die Ethanolausbeute.</p>
+<p><b>Untersuchung:</b> Am Ende der Gärung werden aus Gärtank 3 drei Proben entnommen und unterschiedlich behandelt.
+Anschließend werden jeweils 5&nbsp;mL der Probe mit drei Tropfen Bromthymolblau-Lösung (BTB) versetzt; zusätzlich wird
+der pH-Wert gemessen.</p>
+<p><b>Information:</b> BTB ist gelb bei pH &lt; 6,0, grün bei pH 6,0 bis 7,6 und blau bei pH &gt; 7,6.</p>
+<table class="data">
+  <thead><tr><th>Probe</th><th>Behandlung</th><th>Geruch</th><th>Farbe mit BTB</th><th>pH</th></tr></thead>
+  <tbody>
+    <tr><td>A</td><td>7 Tage bei 30 °C in einem offenen Gefäß gelagert</td><td>stechend-säuerlich, nach Essig</td><td>gelb</td><td>3,3</td></tr>
+    <tr><td>B</td><td>direkt nach der Entnahme untersucht</td><td>hefig, alkoholisch</td><td>gelb</td><td>4,4</td></tr>
+    <tr><td>C</td><td>7 Tage bei 30 °C in einer Flasche mit Gärröhrchen gelagert (keine Luft kann eindringen)</td><td>hefig, alkoholisch</td><td>gelb</td><td>4,3</td></tr>
+  </tbody>
+</table>
+</div>
+</details>
+  <article class="task" id="t-3-1">
+  <header><span class="tn">3.1</span><p class="tt"><b>Ordne</b> den Stoffen in M5 jeweils die Stoffklasse und die funktionelle Gruppe <b>zu</b>. <b>Erkläre</b> die Unterschiede der Siedetemperaturen bei den Stoffpaaren Propan/Ethanal, Ethanal/Ethanol und Ethanol/Methansäure (M5) mit den zwischenmolekularen Wechselwirkungen.</p><span class="be">8 BE</span></header>
+  <div class="inputs" id="inp-3-1"></div>
+  <div id="corr-3-1"></div>
+</article>
+<article class="task" id="t-3-2">
+  <header><span class="tn">3.2</span><p class="tt"><b>Stelle</b> für den Essigstich (M6) die Oxidations- und die Reduktionsteilgleichung sowie die Gesamtgleichung <b>auf</b>. <b>Ermittle</b> dazu die Oxidationszahlen des reagierenden C-Atoms in Ethanol, Ethanal und Ethansäure. <b>Erkläre</b> die Gelbfärbung von BTB in Probe A.<br><i>Hinweis:</i> Die Reaktion läuft in saurer Lösung ab. Gleiche die Teilgleichungen deshalb mit H<sup>+</sup>-Ionen aus.</p><span class="be">5 BE</span></header>
+  <div class="inputs" id="inp-3-2"></div>
+  <div id="corr-3-2"></div>
+</article>
+<article class="task" id="t-3-3">
+  <header><span class="tn">3.3</span><p class="tt">Ein Auszubildender folgert aus der Gelbfärbung von Probe A: „In Gärtank 3 ist ein Essigstich aufgetreten – die Maische enthält Ethansäure.“ <b>Beurteile</b> diese Schlussfolgerung unter Einbeziehung der Vergleichsproben B und C (M6). <b>Schlage</b> ein Verfahren <b>vor</b>, mit dem Ethansäure in der Maische zuverlässiger nachgewiesen werden kann.</p><span class="be">4 BE</span></header>
+  <div class="inputs" id="inp-3-3"></div>
+  <div id="corr-3-3"></div>
+</article>
+</section>
+
+<section id="dl" hidden>
+  <h2><span>Darstellungsleistung</span><span>5 BE</span></h2>
+  <div id="dl-corr"></div>
+</section>
+
+<section id="results" hidden>
+  <h2><span>Ergebnis</span><span></span></h2>
+  <p><button type="button" class="btn" id="takeAll">Alle Vorschläge übernehmen</button>
+  <span class="small">Setzt bei allen Freitext-Kriterien den Stichwort-Vorschlag ein. Bitte danach prüfen; die Darstellungsleistung bewertest du selbst.</span></p>
+  <div id="grade"></div>
+  <div id="restable"></div>
+</section>
+</main>
+<div class="bar"><div class="in">
+  <span class="grow"><span id="progress"></span><span id="scorebar"></span></span>
+  <button type="button" class="btn" id="print">Drucken</button>
+  <button type="button" class="btn" id="reset">Neu beginnen</button>
+  <button type="button" class="btn primary" id="submit">Abgeben und korrigieren</button>
+</div></div>
+<div id="dlg" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgMsg"><div class="dlgbox"><p id="dlgMsg"></p>
+<div class="dlgbtns"><button type="button" class="btn" id="dlgNo">Abbrechen</button><button type="button" class="btn primary" id="dlgYes">Ja</button></div></div></div>
+<script>"use strict";
+/* Übungsklausur EF – Oxidationsreihe der Alkohole · interaktive, selbstkorrigierende Fassung */
+
+const STORE = "uek-ef-oxreihe-bioethanol-v2";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const fmt = n => (Math.round(n * 2) / 2).toLocaleString("de-DE");
+
+/* ---------- Spezies für den Gleichungsbaukasten ---------- */
+const SPECIES = {
+  ethanol:   { l: "CH<sub>3</sub>–CH<sub>2</sub>–OH", t: "CH3–CH2–OH", c: { C: 2, H: 6, O: 1 }, q: 0 },
+  ethanal:   { l: "CH<sub>3</sub>–CHO", t: "CH3–CHO", c: { C: 2, H: 4, O: 1 }, q: 0 },
+  saeure:    { l: "CH<sub>3</sub>–COOH", t: "CH3–COOH", c: { C: 2, H: 4, O: 2 }, q: 0 },
+  ethanoat:  { l: "CH<sub>3</sub>–COO<sup>−</sup>", t: "CH3–COO⁻", c: { C: 2, H: 3, O: 2 }, q: -1 },
+  co2:       { l: "CO<sub>2</sub>", t: "CO2", c: { C: 1, O: 2 }, q: 0 },
+  o2:        { l: "O<sub>2</sub>", t: "O2", c: { O: 2 }, q: 0 },
+  h2o:       { l: "H<sub>2</sub>O", t: "H2O", c: { H: 2, O: 1 }, q: 0 },
+  hplus:     { l: "H<sup>+</sup>", t: "H⁺", c: { H: 1 }, q: 1 },
+  h3o:       { l: "H<sub>3</sub>O<sup>+</sup>", t: "H3O⁺", c: { H: 3, O: 1 }, q: 1 },
+  oh:        { l: "OH<sup>−</sup>", t: "OH⁻", c: { O: 1, H: 1 }, q: -1 },
+  e:         { l: "e<sup>−</sup>", t: "e⁻", c: {}, q: -1 },
+  cu2:       { l: "Cu<sup>2+</sup>", t: "Cu²⁺", c: { Cu: 1 }, q: 2 },
+  cu1:       { l: "Cu<sup>+</sup>", t: "Cu⁺", c: { Cu: 1 }, q: 1 },
+  cu2o:      { l: "Cu<sub>2</sub>O", t: "Cu2O", c: { Cu: 2, O: 1 }, q: 0 },
+  cuo:       { l: "CuO", t: "CuO", c: { Cu: 1, O: 1 }, q: 0 },
+  cu:        { l: "Cu", t: "Cu", c: { Cu: 1 }, q: 0 },
+};
+const SP_ORDER = ["ethanol", "ethanal", "saeure", "ethanoat", "co2", "o2", "h2o", "hplus", "h3o", "oh", "e", "cu2", "cu1", "cu2o", "cuo", "cu"];
+
+const OXN = [["", "–"], ["-4", "−IV"], ["-3", "−III"], ["-2", "−II"], ["-1", "−I"], ["0", "0"], ["1", "+I"], ["2", "+II"], ["3", "+III"], ["4", "+IV"]];
+const roman = v => (OXN.find(o => o[0] === String(v)) || ["", "?"])[1];
+
+/* ---------- Bausteine für Eingaben ---------- */
+function oxSelect(id) {
+  return `<select id="${id}" class="ox" aria-label="Oxidationszahl">${OXN.map(o => `<option value="${o[0]}">${o[1]}</option>`).join("")}</select>`;
+}
+function select(id, opts, label) {
+  return `<select id="${id}" aria-label="${label || ""}"><option value="">– bitte wählen –</option>${opts.map(o => `<option value="${o[0]}">${o[1]}</option>`).join("")}</select>`;
+}
+function builder(id, nl = 4, nr = 4) {
+  const slot = (side, i) => `<span class="term"><input type="number" min="1" max="20" step="1" id="${id}_${side}${i}c" class="coef" placeholder="1" aria-label="Koeffizient">` +
+    `<select id="${id}_${side}${i}s" class="sp" aria-label="Teilchen"><option value=""></option>${SP_ORDER.map(k => `<option value="${k}">${SPECIES[k].t}</option>`).join("")}</select></span>`;
+  const side = (s, n) => Array.from({ length: n }, (_, i) => slot(s, i)).join('<span class="plus">+</span>');
+  return `<div class="builder" id="${id}"><div class="brow"><span class="blbl">links</span>${side("L", nl)}</div><div class="brow"><span class="blbl">→ rechts</span>${side("R", nr)}</div>` +
+    `<div class="bprev" id="${id}_prev"></div></div>`;
+}
+function textarea(id, rows = 6, ph = "") {
+  return `<textarea id="${id}" rows="${rows}" placeholder="${ph}"></textarea>`;
+}
+
+/* ---------- Eingabebereiche je Teilaufgabe ---------- */
+const KLASSEN = [["prim", "primär"], ["sek", "sekundär"], ["tert", "tertiär"]];
+const INPUTS = {
+  "1.1": () => `
+    <div class="grid2">
+      <label class="fld"><span>Halbstrukturformel von (1) 3-Methylbutan-1-ol</span><input type="text" id="f1" class="formula" autocomplete="off" spellcheck="false"><span class="fprev" id="f1_prev"></span></label>
+      <label class="fld"><span>Halbstrukturformel von (2) Pentan-2-ol</span><input type="text" id="f2" class="formula" autocomplete="off" spellcheck="false"><span class="fprev" id="f2_prev"></span></label>
+      <label class="fld"><span>Systematischer Name von (3)</span><input type="text" id="n3" autocomplete="off" spellcheck="false"></label>
+      <label class="fld"><span>Systematischer Name von (4)</span><input type="text" id="n4" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <p class="help">Schreibweise für Formeln: z. B. <code>CH3-CH(CH3)-CH2-OH</code> – Verzweigungen in Klammern, Bindungsstriche optional. Auf Papier gezeichnete Strukturformeln kannst du nach der Abgabe selbst vergleichen.</p>
+    <div class="row4">
+      ${[1, 2, 3, 4].map(i => `<label class="fld"><span>Alkohol (${i}) ist …</span>${select("k" + i, KLASSEN, "Einteilung")}</label>`).join("")}
+    </div>
+    <label class="fld"><span>Art der Isomerie</span>${select("iso", [["konst", "Konstitutionsisomerie"], ["stereo", "cis-trans-Isomerie (Stereoisomerie)"], ["meso", "Mesomerie"], ["keine", "keine Isomerie, da es verschiedene Stoffe sind"]], "Isomerie")}</label>`,
+  "1.2": () => `
+    <table class="inp"><thead><tr><th>Charge</th><th>Stoffklasse des Oxidationsprodukts</th><th>infrage kommende Alkohole aus M1</th></tr></thead><tbody>
+    ${["X", "Y", "Z"].map(c => `<tr><td><b>${c}</b></td><td>${select("p" + c, [["aldehyd", "Alkanal (Aldehyd)"], ["keton", "Alkanon (Keton)"], ["saeure", "Alkansäure (Carbonsäure)"], ["kein", "kein Oxidationsprodukt"]], "Stoffklasse")}</td>
+      <td class="cbs">${[1, 2, 3, 4].map(i => `<label><input type="checkbox" id="a${c}${i}"> (${i})</label>`).join("")}</td></tr>`).join("")}
+    </tbody></table>
+    <p class="help">Bei den Alkoholen können ein oder mehrere Kästchen richtig sein.</p>
+    ${textarea("t12", 5, "Begründung deiner Zuordnung …")}`,
+  "1.3": () => textarea("t13", 8, "Beurteilung … Vorschlag …"),
+  "2.1": () => `
+    <table class="inp"><thead><tr><th>Molekül</th><th>C-Atom der funktionellen Gruppe</th><th>C-Atom der Methylgruppe</th></tr></thead><tbody>
+      <tr><td>Ethanal CH<sub>3</sub>–CHO</td><td>${oxSelect("o21a")}</td><td>${oxSelect("o21b")}</td></tr>
+      <tr><td>Ethanol CH<sub>3</sub>–CH<sub>2</sub>–OH</td><td>${oxSelect("o21c")}</td><td>${oxSelect("o21d")}</td></tr>
+    </tbody></table>
+    <label class="fld"><span>Die Umwandlung von Ethanal zu Ethanol ist eine …</span>${select("r21", [["ox", "Oxidation"], ["red", "Reduktion"], ["keine", "weder noch (keine Redoxreaktion)"]], "Redox")}</label>
+    ${textarea("t21", 3, "Begründung …")}`,
+  "2.2": () => `
+    <table class="inp"><thead><tr><th>Atom</th><th>vorher</th><th>nachher</th></tr></thead><tbody>
+      <tr><td>C-Atom der funktionellen Gruppe (Ethanal → Produkt)</td><td>${oxSelect("o22a")}</td><td>${oxSelect("o22b")}</td></tr>
+      <tr><td>Kupfer (Kupfer(II)-Ionen → Kupfer(I)-oxid)</td><td>${oxSelect("o22c")}</td><td>${oxSelect("o22d")}</td></tr>
+    </tbody></table>
+    <p class="blab">Oxidation:</p>${builder("e22o")}
+    <p class="blab">Reduktion:</p>${builder("e22r")}
+    <p class="blab">Gesamtgleichung (Redoxreaktion):</p>${builder("e22g")}
+    <div class="grid2">
+      <label class="fld"><span>Oxidationsmittel</span>${select("om22", [["cu2", "Kupfer(II)-Ionen"], ["ethanal", "Ethanal"], ["oh", "Hydroxid-Ionen"], ["cu2o", "Kupfer(I)-oxid"], ["ethanoat", "Ethanoat-Ionen"]], "OM")}</label>
+      <label class="fld"><span>Reduktionsmittel</span>${select("rm22", [["cu2", "Kupfer(II)-Ionen"], ["ethanal", "Ethanal"], ["oh", "Hydroxid-Ionen"], ["cu2o", "Kupfer(I)-oxid"], ["ethanoat", "Ethanoat-Ionen"]], "RM")}</label>
+    </div>
+    <p class="help">Leere Koeffizientenfelder zählen als 1. Nicht benötigte Felder bleiben leer.</p>`,
+  "2.3": () => textarea("t23", 8, "Beurteilung … Vorschlag …"),
+  "3.1": () => {
+    const KL = [["alkan", "Alkan"], ["alkanol", "Alkanol"], ["alkanal", "Alkanal"], ["alkanon", "Alkanon"], ["alkansaeure", "Alkansäure"]];
+    const FG = [["keine", "keine"], ["hydroxy", "Hydroxygruppe"], ["aldehyd", "Aldehydgruppe"], ["keto", "Ketogruppe"], ["carboxy", "Carboxygruppe"]];
+    const st = [["prop", "Propan"], ["al", "Ethanal"], ["ol", "Ethanol"], ["meth", "Methansäure"]];
+    return `<table class="inp"><thead><tr><th>Stoff</th><th>Stoffklasse</th><th>funktionelle Gruppe</th></tr></thead><tbody>
+      ${st.map(s => `<tr><td>${s[1]}</td><td>${select("kl_" + s[0], KL, "Stoffklasse")}</td><td>${select("fg_" + s[0], FG, "funktionelle Gruppe")}</td></tr>`).join("")}
+      </tbody></table>
+      <label class="fld"><span>Erklärung der Siedetemperaturen</span>${textarea("t31", 9, "Propan/Ethanal … Ethanal/Ethanol … Ethanol/Methansäure …")}</label>`;
+  },
+  "3.2": () => `
+    <table class="inp"><thead><tr><th></th><th>Ethanol</th><th>Ethanal</th><th>Ethansäure</th></tr></thead><tbody>
+      <tr><td>Oxidationszahl des reagierenden C-Atoms</td><td>${oxSelect("o32a")}</td><td>${oxSelect("o32b")}</td><td>${oxSelect("o32c")}</td></tr>
+    </tbody></table>
+    <p class="blab">Oxidation (Ethanol → Ethansäure):</p>${builder("e32o")}
+    <p class="blab">Reduktion:</p>${builder("e32r")}
+    <p class="blab">Gesamtgleichung:</p>${builder("e32g")}
+    <label class="fld"><span>Erklärung der Gelbfärbung von BTB in Probe A</span>${textarea("t32", 4)}</label>`,
+  "3.3": () => textarea("t33", 8, "Beurteilung … Vorschlag …"),
+};
+
+/* ---------- Formel-Parser (Halbstrukturformeln) ---------- */
+function normFormula(s) {
+  const sub = "₀₁₂₃₄₅₆₇₈₉";
+  return s.replace(/[₀-₉]/g, ch => String(sub.indexOf(ch)))
+    .replace(/[–—−‒‑-]/g, "").replace(/[\s|=·.]/g, "").replace(/\[/g, "(").replace(/\]/g, ")");
+}
+function parseFormula(raw) {
+  const s = normFormula(raw);
+  if (!s) return null;
+  const atoms = [], bonds = [];
+  let p = 0;
+  const num = () => { let m = ""; while (p < s.length && /\d/.test(s[p])) m += s[p++]; return m ? parseInt(m, 10) : null; };
+  const atom = () => {
+    const ch = s[p];
+    if (ch === "C" || ch === "c") {
+      p++; let h = 0;
+      if (s[p] === "H" || s[p] === "h") { p++; h = num() ?? 1; }
+      atoms.push({ el: "C", h }); return atoms.length - 1;
+    }
+    if (ch === "O" || ch === "o") {
+      p++; let h = 0;
+      if (s[p] === "H" || s[p] === "h") { p++; h = num() ?? 1; }
+      atoms.push({ el: "O", h }); return atoms.length - 1;
+    }
+    if (ch === "H" || ch === "h") {
+      p++; const h = num() ?? 1;
+      const el = s[p];
+      if (el === "C" || el === "c" || el === "O" || el === "o") { p++; atoms.push({ el: el.toUpperCase(), h }); return atoms.length - 1; }
+      throw new Error("H ohne Bindungspartner");
+    }
+    throw new Error("unbekanntes Zeichen „" + ch + "“");
+  };
+  // chain: gibt [erstes, letztes] Atom zurück
+  const chain = () => {
+    let first = null, last = null, pending = [];
+    while (p < s.length && s[p] !== ")") {
+      if (s[p] === "(") {
+        const start = p;
+        p++; const g = chain(); if (s[p] !== ")") throw new Error("Klammer nicht geschlossen"); p++;
+        const k = num() ?? 1;
+        const end = p;
+        const copies = [g.first];
+        for (let i = 1; i < k; i++) { p = start + 1; const g2 = chain(); copies.push(g2.first); }
+        p = end;
+        if (last === null) pending.push(...copies);
+        else copies.forEach(c => bonds.push([last, c]));
+        continue;
+      }
+      const a = atom();
+      if (first === null) first = a;
+      if (last !== null) bonds.push([last, a]);
+      pending.forEach(c => bonds.push([a, c])); pending = [];
+      last = a;
+    }
+    if (first === null) throw new Error("leere Gruppe");
+    return { first, last };
+  };
+  try {
+    chain();
+    if (p !== s.length) throw new Error("überzählige Klammer");
+  } catch (e) { return { error: e.message }; }
+  const deg = atoms.map(() => 0);
+  bonds.forEach(([a, b]) => { deg[a]++; deg[b]++; });
+  const val = { C: 4, O: 2 };
+  for (let i = 0; i < atoms.length; i++) {
+    if (atoms[i].h + deg[i] !== val[atoms[i].el]) return { error: `${atoms[i].el}-Atom Nr. ${i + 1} hat ${atoms[i].h + deg[i]} statt ${val[atoms[i].el]} Bindungen`, atoms, bonds };
+  }
+  return { atoms, bonds };
+}
+function isomorphic(g1, g2) {
+  const n = g1.atoms.length;
+  if (n !== g2.atoms.length || g1.bonds.length !== g2.bonds.length) return false;
+  const adj = g => { const m = Array.from({ length: n }, () => new Array(n).fill(0)); g.bonds.forEach(([a, b]) => { m[a][b] = m[b][a] = 1; }); return m; };
+  const A = adj(g1), B = adj(g2), map = new Array(n).fill(-1), used = new Array(n).fill(false);
+  const rec = i => {
+    if (i === n) return true;
+    for (let j = 0; j < n; j++) {
+      if (used[j] || g1.atoms[i].el !== g2.atoms[j].el || g1.atoms[i].h !== g2.atoms[j].h) continue;
+      let ok = true;
+      for (let k = 0; k < i; k++) if (A[i][k] !== B[j][map[k]]) { ok = false; break; }
+      if (!ok) continue;
+      map[i] = j; used[j] = true;
+      if (rec(i + 1)) return true;
+      used[j] = false;
+    }
+    return false;
+  };
+  return rec(0);
+}
+function prettyFormula(s) {
+  return s.replace(/-/g, "–").replace(/([A-Za-z\)])(\d+)/g, "$1<sub>$2</sub>");
+}
+const TARGET = {
+  f1: parseFormula("CH3-CH(CH3)-CH2-CH2-OH"),
+  f2: parseFormula("CH3-CH(OH)-CH2-CH2-CH3"),
+};
+
+/* ---------- Gleichungen auswerten ---------- */
+function readEq(id) {
+  const m = { L: {}, R: {} }; let used = false, bad = false;
+  ["L", "R"].forEach(side => {
+    for (let i = 0; i < 6; i++) {
+      const s = $(`#${id}_${side}${i}s`); if (!s) continue;
+      const sp = s.value; const cRaw = $(`#${id}_${side}${i}c`).value.trim();
+      if (!sp) { if (cRaw) bad = true; continue; }
+      const c = cRaw === "" ? 1 : Number(cRaw);
+      if (!Number.isInteger(c) || c < 1) bad = true;
+      m[side][sp] = (m[side][sp] || 0) + c; used = true;
+    }
+  });
+  return { m, used, bad };
+}
+function eqHtml(m) {
+  const side = o => Object.entries(o).map(([k, c]) => (c === 1 ? "" : c + " ") + SPECIES[k].l).join(" + ") || "…";
+  return side(m.L) + " &nbsp;→&nbsp; " + side(m.R);
+}
+function balance(m) {
+  const tot = o => { const a = {}; let q = 0; Object.entries(o).forEach(([k, c]) => { const sp = SPECIES[k]; Object.entries(sp.c).forEach(([el, n]) => a[el] = (a[el] || 0) + n * c); q += sp.q * c; }); return { a, q }; };
+  const L = tot(m.L), R = tot(m.R);
+  const els = new Set([...Object.keys(L.a), ...Object.keys(R.a)]);
+  const wrong = [...els].filter(el => (L.a[el] || 0) !== (R.a[el] || 0));
+  return { wrong, qL: L.q, qR: R.q, ok: wrong.length === 0 && L.q === R.q };
+}
+function sameEq(m, t) {
+  const keys = s => Object.keys(s).sort().join(",");
+  if (keys(m.L) !== keys(t.L) || keys(m.R) !== keys(t.R)) return false;
+  let ratio = null;
+  for (const side of ["L", "R"]) for (const k in t[side]) {
+    const r = m[side][k] / t[side][k];
+    if (ratio === null) ratio = r; else if (Math.abs(r - ratio) > 1e-9) return false;
+  }
+  return true;
+}
+function sameSpecies(m, t) {
+  const keys = s => Object.keys(s).sort().join(",");
+  return keys(m.L) === keys(t.L) && keys(m.R) === keys(t.R);
+}
+function eqFeedback(id, targets) {
+  const { m, used, bad } = readEq(id);
+  if (!used) return { m, used, txt: "keine Gleichung eingegeben" };
+  const b = balance(m);
+  let txt = `Deine Gleichung: <span class="eqs">${eqHtml(m)}</span><br>`;
+  txt += b.ok ? "Atom- und Ladungsbilanz: ausgeglichen." :
+    `Bilanz: ${b.wrong.length ? "nicht ausgeglichen bei " + b.wrong.join(", ") : "Atome ausgeglichen"}${b.qL !== b.qR ? `; Ladung links ${b.qL}, rechts ${b.qR}` : ""}.`;
+  if (bad) txt += " Achtung: ungültiger Koeffizient.";
+  const hit = targets.find(t => sameEq(m, t.eq));
+  return { m, used, b, hit, txt };
+}
+
+/* ---------- Hilfen für die Auswertung ---------- */
+const val = id => { const el = $("#" + id); if (!el) return ""; return el.type === "checkbox" ? el.checked : el.value; };
+const txt = id => (val(id) || "").toLowerCase();
+const res = (pts, ok, fb) => ({ pts, ok: ok === undefined ? (pts > 0 ? "part" : "no") : ok, fb });
+function partCount(n, total, be) { return n === total ? be : (n >= total - 1 && total > 2 ? be / 2 : 0); }
+
+function formulaItem(fid, label) {
+  const raw = val(fid).trim();
+  if (!raw) return { self: true, fb: "Keine Formel eingegeben. Hast du auf Papier gezeichnet? Vergleiche selbst und bewerte unten." };
+  const g = parseFormula(raw);
+  if (!g || g.error) return { self: true, fb: `Die Formel „${raw}“ konnte nicht automatisch geprüft werden (${g ? g.error : "leer"}). Vergleiche selbst mit der Lösung und bewerte.` };
+  const ok = isomorphic(g, TARGET[fid]);
+  return res(ok ? 1 : 0, ok ? "ok" : "no", ok ? `${label}: richtig.` : `${label}: Deine Formel beschreibt ein anderes Molekül (Kettenlänge, Verzweigung oder Stellung der OH-Gruppe prüfen).`);
+}
+function normName(s) { return s.toLowerCase().replace(/[\s\-–—‑]/g, ""); }
+
+/* ---------- Erwartungshorizont ---------- */
+const TASKS = [
+  { id: "1.1", a: 1, title: "Isomere Pentanole: Strukturformeln, Namen, Einteilung, Isomerieart", tip: "Nomenklatur wiederholen: längste Kette, die das C-Atom mit der OH-Gruppe enthält; Nummerierung so, dass die OH-Gruppe die kleinste Nummer erhält. Einteilung primär/sekundär/tertiär nach der Zahl der C-Atome, die an das C-Atom mit der OH-Gruppe gebunden sind.",
+    items: [
+      { be: 1, afb: "I", e: "(1) 3-Methylbutan-1-ol: CH<sub>3</sub>–CH(CH<sub>3</sub>)–CH<sub>2</sub>–CH<sub>2</sub>–OH", auto: () => formulaItem("f1", "Formel (1)") },
+      { be: 1, afb: "I", e: "(2) Pentan-2-ol: CH<sub>3</sub>–CH(OH)–CH<sub>2</sub>–CH<sub>2</sub>–CH<sub>3</sub>", auto: () => formulaItem("f2", "Formel (2)") },
+      { be: 1, afb: "I", e: "(3) 2-Methylbutan-2-ol", auto: () => { const n = normName(val("n3")); if (n === "2methylbutan2ol") return res(1, "ok", "richtig"); if (n === "2methyl2butanol") return res(1, "ok", "richtig (ältere Schreibweise; nach IUPAC: 2-Methylbutan-2-ol)"); return res(0, "no", n ? `„${val("n3")}“ ist nicht korrekt.` : "kein Name eingegeben"); } },
+      { be: 1, afb: "I", e: "(4) 3-Methylbutan-2-ol", auto: () => { const n = normName(val("n4")); if (n === "3methylbutan2ol") return res(1, "ok", "richtig"); if (n === "3methyl2butanol") return res(1, "ok", "richtig (ältere Schreibweise; nach IUPAC: 3-Methylbutan-2-ol)"); if (n === "2methylbutan3ol") return res(0, "no", "Nummerierung falsch: Die OH-Gruppe muss die kleinere Nummer erhalten."); return res(0, "no", n ? `„${val("n4")}“ ist nicht korrekt.` : "kein Name eingegeben"); } },
+      { be: 1, afb: "I", e: "Einteilung: (1) primär; (2) und (4) sekundär; (3) tertiär", auto: () => { const soll = { k1: "prim", k2: "sek", k3: "tert", k4: "sek" }; const n = Object.keys(soll).filter(k => val(k) === soll[k]).length; return res(n === 4 ? 1 : n === 3 ? 0.5 : 0, n === 4 ? "ok" : undefined, `${n} von 4 Zuordnungen richtig.`); } },
+      { be: 1, afb: "I", e: "Konstitutionsisomerie: gleiche Summenformel C<sub>5</sub>H<sub>12</sub>O, unterschiedliche Verknüpfung der Atome (Gerüst- bzw. Stellungsisomerie)", auto: () => val("iso") === "konst" ? res(1, "ok", "richtig") : res(0, "no", val("iso") ? "nicht korrekt" : "keine Auswahl") },
+    ] },
+  { id: "1.2", a: 1, title: "Zuordnung der Chargen X, Y, Z", tip: "Entscheidungsweg als Tabelle üben: Reaktion mit CuO ja/nein → Carbonylverbindung (DNPH) ja/nein → Aldehyd (Schiff) ja/nein → primär/sekundär/tertiär.",
+    items: [
+      { be: 2, afb: "II", e: "Z: DNPH positiv und Schiff positiv → Aldehyd (Alkanal) → primärer Alkohol → (1) 3-Methylbutan-1-ol", auto: () => { let p = 0; const fb = []; if (val("pZ") === "aldehyd") p++; else fb.push("Stoffklasse falsch"); const set = [1, 2, 3, 4].filter(i => val("aZ" + i)); if (set.join() === "1") p++; else fb.push("Alkoholauswahl falsch"); return res(p, p === 2 ? "ok" : undefined, fb.join("; ") || "richtig"); } },
+      { be: 2, afb: "II", e: "X: DNPH positiv, Schiff negativ → Keton (Alkanon) → sekundärer Alkohol → (2) Pentan-2-ol <i>oder</i> (4) 3-Methylbutan-2-ol", auto: () => { let p = 0; const fb = []; if (val("pX") === "keton") p++; else fb.push("Stoffklasse falsch"); const set = [1, 2, 3, 4].filter(i => val("aX" + i)).join(); if (set === "2,4") p++; else if (set === "2" || set === "4") { p += 0.5; fb.push("Beide sekundären Alkohole kommen infrage – die Nachweise unterscheiden sie nicht"); } else fb.push("Alkoholauswahl falsch"); return res(p, p === 2 ? "ok" : undefined, fb.join("; ") || "richtig"); } },
+      { be: 1, afb: "II", e: "Y: keine Reaktion mit Kupfer(II)-oxid, kein Carbonylnachweis → tertiärer Alkohol → (3) 2-Methylbutan-2-ol", auto: () => { let p = 0; const fb = []; if (val("pY") === "kein") p += 0.5; else fb.push("Stoffklasse: Es entsteht kein Oxidationsprodukt"); const set = [1, 2, 3, 4].filter(i => val("aY" + i)).join(); if (set === "3") p += 0.5; else fb.push("Alkoholauswahl falsch"); return res(p, p === 1 ? "ok" : undefined, fb.join("; ") || "richtig"); } },
+    ] },
+  { id: "1.3", a: 1, title: "Beurteilung: Sind die Chargen eindeutig identifiziert?", tip: "Ein Nachweis zeigt eine funktionelle Gruppe bzw. einen Alkoholtyp, nicht ein bestimmtes Molekül. Prüfe immer: Welche anderen Stoffe würden dasselbe Ergebnis liefern?",
+    items: [
+      { be: 1, afb: "III", src: "t13", e: "Charge X ist nicht eindeutig: (2) und (4) sind beide sekundär und liefern beide Ketone; die Nachweise erfassen nur die funktionelle Gruppe, nicht das Kohlenstoffgerüst.", kw: [/\bx\b/, /pentan-?2-?ol|\(2\)/, /3-?methylbutan-?2-?ol|\(4\)/, /beide|sekundär|nicht eindeutig|nicht unterscheid/] },
+      { be: 1, afb: "III", src: "t13", e: "Y und Z sind nur unter der Annahme eindeutig, dass die Angaben des Lieferanten stimmen und Reinstoffe vorliegen. Ein anderer primärer Alkohol C<sub>5</sub>H<sub>12</sub>O (z. B. Pentan-1-ol) würde wie Z reagieren; das negative Ergebnis bei Y ist kein positiver Nachweis (auch z. B. ein Ether C<sub>5</sub>H<sub>12</sub>O würde nicht reagieren).", kw: [/annahme|lieferant|begleitschreiben|angabe|vorausgesetzt|nur wenn/, /andere|pentan-?1-?ol|ether|verunreinig|rein|negativ/] },
+      { be: 1, afb: "III", src: "t13", e: "Begründetes Urteil: Die Aussage trifft nicht zu (höchstens für Y und Z unter Vorbehalt).", kw: [/trifft.{0,15}nicht|stimmt.{0,15}nicht|falsch|nur teilweise|nicht (alle|vollständig|eindeutig)|nicht zutreffend|eingeschränkt/] },
+      { be: 1, afb: "III", src: "t13", e: "Vorschlag: z. B. Siedetemperatur von Charge X bestimmen und mit Literaturwerten vergleichen (Pentan-2-ol 119 °C, 3-Methylbutan-2-ol 113 °C) oder Vergleichsversuche mit Referenzproben der Reinstoffe durchführen.", kw: [/siede|referenz|vergleichs(probe|substanz|versuch)|reinstoff|reinsubstanz|dichte|brechungsindex/] },
+    ] },
+  { id: "2.1", a: 2, title: "Oxidationszahlen in Ethanal und Ethanol", tip: "Oxidationszahlen in organischen Molekülen: Jede Bindung zu O zählt +I, jede Bindung zu H −I, Bindungen zu C zählen 0. Steigt die Oxidationszahl, liegt eine Oxidation vor; sinkt sie, eine Reduktion.",
+    items: [
+      { be: 1, afb: "I", e: "Ethanal: C-Atom der Aldehydgruppe +I, C-Atom der Methylgruppe −III", auto: () => { const ok = val("o21a") === "1" && val("o21b") === "-3"; return res(ok ? 1 : 0, ok ? "ok" : "no", ok ? "richtig" : `deine Angabe: ${roman(val("o21a"))} / ${roman(val("o21b"))}`); } },
+      { be: 1, afb: "I", e: "Ethanol: C-Atom mit Hydroxygruppe −I, C-Atom der Methylgruppe −III", auto: () => { const ok = val("o21c") === "-1" && val("o21d") === "-3"; return res(ok ? 1 : 0, ok ? "ok" : "no", ok ? "richtig" : `deine Angabe: ${roman(val("o21c"))} / ${roman(val("o21d"))}`); } },
+      { be: 1, afb: "I", e: "Reduktion: Die Oxidationszahl des C-Atoms der funktionellen Gruppe sinkt von +I auf −I; Ethanal nimmt Elektronen auf.", auto: () => val("r21") === "red" ? res(1, "ok", "richtig") : res(0, "no", val("r21") ? "nicht korrekt – vergleiche die Oxidationszahlen vorher und nachher" : "keine Auswahl") },
+    ] },
+  { id: "2.2", a: 2, title: "Redoxschema der Fehling-Probe mit Ethanal", tip: "Reihenfolge beim Aufstellen: Oxidationszahlen → Zahl der Elektronen → Ladungsausgleich (sauer: H⁺, alkalisch: OH⁻) → Stoffausgleich mit H₂O → Elektronenausgleich → Teilgleichungen addieren und kürzen.",
+    items: [
+      { be: 1, afb: "II", e: "Oxidationszahlen: C-Atom der funktionellen Gruppe +I → +III; Kupfer +II → +I", auto: () => { const n = [["o22a", "1"], ["o22b", "3"], ["o22c", "2"], ["o22d", "1"]].filter(([k, v]) => val(k) === v).length; return res(n === 4 ? 1 : n === 3 ? 0.5 : 0, n === 4 ? "ok" : undefined, `${n} von 4 Oxidationszahlen richtig.`); } },
+      { be: 2, afb: "II", e: "Oxidation: CH<sub>3</sub>–CHO + 3 OH<sup>−</sup> → CH<sub>3</sub>–COO<sup>−</sup> + 2 H<sub>2</sub>O + 2 e<sup>−</sup>", auto: () => {
+        const T = { L: { ethanal: 1, oh: 3 }, R: { ethanoat: 1, h2o: 2, e: 2 } };
+        const f = eqFeedback("e22o", [{ eq: T }]);
+        if (!f.used) return res(0, "no", f.txt);
+        if (f.hit) return res(2, "ok", f.txt + " Richtig.");
+        if (sameEq(f.m, { L: { ethanal: 1, h2o: 1 }, R: { ethanoat: 1, hplus: 3, e: 2 } })) return res(1, "part", f.txt + " Ausgeglichen, aber in alkalischer Lösung (M4) wird mit OH⁻ statt H⁺ ausgeglichen.");
+        if (sameEq(f.m, { L: { ethanal: 1, h2o: 1 }, R: { saeure: 1, hplus: 2, e: 2 } })) return res(1, "part", f.txt + " Für saure Lösung richtig – in der alkalischen Fehling-Lösung entsteht aber das Ethanoat-Ion, ausgeglichen wird mit OH⁻.");
+        const ok1 = f.m.L.ethanal && (f.m.R.ethanoat || f.m.R.saeure) && f.m.R.e;
+        return res(ok1 ? 1 : 0, ok1 ? "part" : "no", f.txt + (ok1 ? " Edukt, Produkt und Elektronen stehen richtig; der Ausgleich stimmt noch nicht." : " Prüfe Edukt, Produkt und die Seite der Elektronen."));
+      } },
+      { be: 1, afb: "II", e: "Reduktion (aus M4): 2 Cu<sup>2+</sup> + 2 OH<sup>−</sup> + 2 e<sup>−</sup> → Cu<sub>2</sub>O + H<sub>2</sub>O; beide Teilgleichungen enthalten 2 e<sup>−</sup>, ein Elektronenausgleich durch Multiplizieren ist nicht nötig.", auto: () => {
+        const f = eqFeedback("e22r", [{ eq: { L: { cu2: 2, oh: 2, e: 2 }, R: { cu2o: 1, h2o: 1 } } }]);
+        if (!f.used) return res(0, "no", f.txt);
+        return f.hit ? res(1, "ok", f.txt + " Richtig.") : res(0, "no", f.txt);
+      } },
+      { be: 1, afb: "II", e: "Gesamtgleichung: CH<sub>3</sub>–CHO + 2 Cu<sup>2+</sup> + 5 OH<sup>−</sup> → CH<sub>3</sub>–COO<sup>−</sup> + Cu<sub>2</sub>O + 3 H<sub>2</sub>O", auto: () => {
+        const f = eqFeedback("e22g", [{ eq: { L: { ethanal: 1, cu2: 2, oh: 5 }, R: { ethanoat: 1, cu2o: 1, h2o: 3 } } }]);
+        if (!f.used) return res(0, "no", f.txt);
+        if (f.hit) return res(1, "ok", f.txt + " Richtig.");
+        if (f.m.R.e || f.m.L.e) return res(0, "no", f.txt + " In der Gesamtgleichung dürfen keine Elektronen mehr stehen.");
+        return res(0, "no", f.txt + (f.b && f.b.ok ? " Ausgeglichen, aber nicht die erwartete Reaktion (Stoffe prüfen bzw. kürzen)." : ""));
+      } },
+      { be: 1, afb: "II", e: "Oxidationsmittel: Kupfer(II)-Ionen; Reduktionsmittel: Ethanal", auto: () => { const n = (val("om22") === "cu2") + (val("rm22") === "ethanal"); return res(n === 2 ? 1 : n === 1 ? 0.5 : 0, n === 2 ? "ok" : undefined, `${n} von 2 richtig.`); } },
+    ] },
+  { id: "2.3", a: 2, title: "Beurteilung: Fehling-Probe als Gärkontrolle", tip: "Bei jedem Nachweis fragen: Spezifität (welche Stoffe reagieren außerdem?), Empfindlichkeit (Nachweisgrenze), Störungen (Eigenfarbe, Trübung).",
+    items: [
+      { be: 1, afb: "III", src: "t23", e: "Die Fehling-Probe weist Aldehydgruppen allgemein nach, nicht gezielt Glucose.", kw: [/aldehyd/, /nicht.{0,20}(spezifisch|gezielt|nur)|allgemein|alle|auch/] },
+      { be: 1, afb: "III", src: "t23", e: "Ethanal (Zwischenprodukt der Gärung, Probe 2 positiv) kann das schwach positive Ergebnis von Probe 4 verursachen → falsch-positiver Befund möglich; Eigenfarbe und Trübung der Maische erschweren die Beobachtung; geringe Glucosereste liegen ggf. unter der Nachweisgrenze.", kw: [/ethanal/, /probe 4|tag 5|schwach|falsch.?positiv|trüb|farbe|nachweisgrenze|probe 2/] },
+      { be: 1, afb: "III", src: "t23", e: "Begründetes Urteil: Als Vorprobe geeignet (deutlich positives Ergebnis wie Probe 3 zeigt sicher: Gärung nicht beendet), für die Entscheidung „Gärung abgeschlossen“ allein nicht ausreichend.", kw: [/bedingt|eingeschränkt|nicht geeignet|nur.{0,15}geeignet|vorprobe|nicht ausreich|teilweise|nicht zuverlässig|ungeeignet/] },
+      { be: 1, afb: "III", src: "t23", e: "Vorschlag: z. B. Ethanal vorher durch Erwärmen austreiben (Siedetemperatur 20 °C) und Probe wiederholen; glucosespezifischer Nachweis (z. B. enzymatischer Glucose-Teststreifen); Vergleichsreihe mit Glucose-Lösungen bekannter Konzentration.", kw: [/austreib|erwärm|erhitz|abdestill|teststreifen|enzym|glucose-?spezifisch|spezifisch|vergleichsreihe|konzentrationsreihe|referenz/] },
+    ] },
+  { id: "3.1", a: 3, title: "Stoffklassen, funktionelle Gruppen und Siedetemperaturen", tip: "Tabelle der Stoffklassen mit funktioneller Gruppe und Namensendung wiederholen. Nur Stoffe mit ähnlicher Molekülgröße vergleichen: unpolare Moleküle nur Van-der-Waals-Kräfte; polare Gruppe zusätzlich Dipol-Dipol-Kräfte; O–H-Gruppe zusätzlich Wasserstoffbrücken. Je stärker die Wechselwirkungen, desto mehr Energie ist zum Sieden nötig.",
+    items: [
+      { be: 1, afb: "I", e: "Stoffklassen: Propan Alkan; Ethanal Alkanal; Ethanol Alkanol; Methansäure Alkansäure (Carbonsäure)", auto: () => { const soll = { prop: "alkan", al: "alkanal", ol: "alkanol", meth: "alkansaeure" }; const n = Object.keys(soll).filter(k => val("kl_" + k) === soll[k]).length; return res(n === 4 ? 1 : n === 3 ? 0.5 : 0, n === 4 ? "ok" : undefined, `${n} von 4 richtig.`); } },
+      { be: 1, afb: "I", e: "Funktionelle Gruppen: Propan keine; Ethanal Aldehydgruppe (Carbonylgruppe am Kettenende); Ethanol Hydroxygruppe; Methansäure Carboxygruppe", auto: () => { const soll = { prop: "keine", al: "aldehyd", ol: "hydroxy", meth: "carboxy" }; const n = Object.keys(soll).filter(k => val("fg_" + k) === soll[k]).length; return res(n === 4 ? 1 : n === 3 ? 0.5 : 0, n === 4 ? "ok" : undefined, `${n} von 4 richtig.`); } },
+      { be: 2, afb: "II", src: "t31", e: "Propan/Ethanal (gleiche molare Masse, vergleichbare Van-der-Waals-Kräfte): Ethanal besitzt die polare Carbonylgruppe; zwischen seinen Molekülen wirken zusätzlich Dipol-Dipol-Kräfte → Ethanal siedet 62 K höher.", kw: [/propan/, /ethanal/, /dipol/, /carbonyl|polar/] },
+      { be: 2, afb: "II", src: "t31", e: "Ethanal/Ethanol: Ethanol-Moleküle bilden über die Hydroxygruppe Wasserstoffbrücken, die stärker sind als Dipol-Dipol-Kräfte; Ethanal-Moleküle können untereinander keine Wasserstoffbrücken bilden → Ethanol siedet 58 K höher.", kw: [/ethanol/, /wasserstoffbrücke|h-brücke/, /stärker|hydroxy/] },
+      { be: 2, afb: "II", src: "t31", e: "Ethanol/Methansäure (gleiche molare Masse): Die Carboxygruppe ist stärker polar; je zwei Säure-Moleküle bilden über zwei Wasserstoffbrücken Doppelmoleküle (Dimere) → Methansäure siedet höher.", kw: [/methansäure|carbonsäure|carboxy/, /zwei|doppel|dimer|mehr(ere)? wasserstoff|stärker polar/] },
+    ] },
+  { id: "3.2", a: 3, title: "Essigstich: Redoxgleichungen und Farbänderung", tip: "Oxidation zur Carbonsäure: zwei Oxidationsschritte (−I → +I → +III), insgesamt 4 Elektronen. Ein Sauerstoff-Molekül nimmt 4 Elektronen auf. Säuren bilden in Wasser Oxonium-Ionen.",
+    items: [
+      { be: 1, afb: "II", e: "Oxidationszahlen des reagierenden C-Atoms: Ethanol −I → Ethanal +I → Ethansäure +III", auto: () => { const n = [["o32a", "-1"], ["o32b", "1"], ["o32c", "3"]].filter(([k, v]) => val(k) === v).length; return res(n === 3 ? 1 : n === 2 ? 0.5 : 0, n === 3 ? "ok" : undefined, `${n} von 3 richtig.`); } },
+      { be: 1, afb: "II", e: "Oxidation: CH<sub>3</sub>–CH<sub>2</sub>–OH + H<sub>2</sub>O → CH<sub>3</sub>–COOH + 4 H<sup>+</sup> + 4 e<sup>−</sup>", auto: () => {
+        const f = eqFeedback("e32o", [{ eq: { L: { ethanol: 1, h2o: 1 }, R: { saeure: 1, hplus: 4, e: 4 } } }, { eq: { L: { ethanol: 1, h2o: 5 }, R: { saeure: 1, h3o: 4, e: 4 } } }]);
+        if (!f.used) return res(0, "no", f.txt);
+        if (f.hit) return res(1, "ok", f.txt + " Richtig.");
+        if (sameEq(f.m, { L: { ethanol: 1 }, R: { ethanal: 1, hplus: 2, e: 2 } })) return res(0.5, "part", f.txt + " Das ist nur der erste Schritt (zum Ethanal). Gefragt ist die Oxidation bis zur Ethansäure.");
+        return res(0, "no", f.txt);
+      } },
+      { be: 1, afb: "II", e: "Reduktion: O<sub>2</sub> + 4 H<sup>+</sup> + 4 e<sup>−</sup> → 2 H<sub>2</sub>O", auto: () => {
+        const f = eqFeedback("e32r", [{ eq: { L: { o2: 1, hplus: 4, e: 4 }, R: { h2o: 2 } } }, { eq: { L: { o2: 1, h3o: 4, e: 4 }, R: { h2o: 6 } } }]);
+        if (!f.used) return res(0, "no", f.txt);
+        return f.hit ? res(1, "ok", f.txt + " Richtig.") : res(0, "no", f.txt);
+      } },
+      { be: 1, afb: "II", e: "Gesamtgleichung: CH<sub>3</sub>–CH<sub>2</sub>–OH + O<sub>2</sub> → CH<sub>3</sub>–COOH + H<sub>2</sub>O", auto: () => {
+        const f = eqFeedback("e32g", [{ eq: { L: { ethanol: 1, o2: 1 }, R: { saeure: 1, h2o: 1 } } }]);
+        if (!f.used) return res(0, "no", f.txt);
+        if (f.hit) return res(1, "ok", f.txt + " Richtig.");
+        if (f.m.R.e || f.m.L.e || f.m.R.hplus || f.m.L.hplus) return res(0, "no", f.txt + " Elektronen (und H⁺, die auf beiden Seiten gleich oft vorkommen) müssen sich in der Gesamtgleichung herauskürzen.");
+        return res(0, "no", f.txt);
+      } },
+      { be: 1, afb: "II", src: "t32", e: "Ethansäure ist eine Säure: CH<sub>3</sub>–COOH + H<sub>2</sub>O ⇌ CH<sub>3</sub>–COO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup>. Durch die Oxonium-Ionen sinkt der pH-Wert unter 6 → BTB wird gelb.", kw: [/säure|oxonium|h3o|h\+|proton/, /ph|sauer/, /gelb|unter 6|< ?6/] },
+    ] },
+  { id: "3.3", a: 3, title: "Beurteilung: Gelbfärbung als Nachweis für Ethansäure", tip: "Eine Vergleichsprobe zeigt, ob ein Ergebnis auch ohne den gesuchten Stoff auftritt. Ein pH-Indikator zeigt nur „sauer“, nicht welche Säure.",
+    items: [
+      { be: 1, afb: "III", src: "t33", e: "BTB zeigt nur, dass die Lösung sauer ist (pH &lt; 6), nicht welche Säure vorliegt; der Nachweis ist unspezifisch.", kw: [/nur|lediglich|unspezifisch|nicht spezifisch|jede säure|welche säure|irgendeine/, /sauer|säure|ph/] },
+      { be: 1, afb: "III", src: "t33", e: "Die Vergleichsproben B und C sind ebenfalls gelb: Die Maische ist schon durch die Gärung sauer (z. B. gelöstes Kohlenstoffdioxid, weitere Gärungssäuren). Die Gelbfärbung von A ist daher kein Beleg für Ethansäure.", kw: [/\bb\b|\bc\b|vergleichsprobe/, /auch|ebenfalls|genauso|alle/, /gelb|sauer|kohlensäure|co2|kohlenstoffdioxid/] },
+      { be: 1, afb: "III", src: "t33", e: "Abwägung: Der deutlich niedrigere pH-Wert von A (3,3 gegenüber 4,4 bzw. 4,3) tritt nur bei Luftzutritt auf, dazu kommt der Essiggeruch – das macht einen Essigstich wahrscheinlich, beweist Ethansäure aber nicht. Die Schlussfolgerung ist so, nur mit der Gelbfärbung begründet, nicht zulässig.", kw: [/3,3|ph-?wert|niedriger|geruch|essig|luft/, /wahrscheinlich|plausibel|hinweis|nicht bewiesen|kein beweis|nicht eindeutig|nicht zulässig|nicht ausreich/] },
+      { be: 1, afb: "III", src: "t33", e: "Vorschlag: z. B. flüchtige Säure abdestillieren und das Destillat untersuchen (Geruch, pH-Wert, Titration) oder mit einer Referenzprobe Ethansäure vergleichen; Ethanolgehalt von A und C vergleichen.", kw: [/titr|destill|referenz|vergleich.{0,20}ethansäure|ethanolgehalt|ester/] },
+    ] },
+];
+const DL = [
+  { id: "dl1", be: 2, e: "Fachsprache: Fachbegriffe werden korrekt und präzise verwendet; Beobachtung und Deutung sowie Alltags- und Fachsprache werden getrennt." },
+  { id: "dl2", be: 2, e: "Aufbau und Schlüssigkeit: Die Darstellung ist strukturiert und schlüssig; Begründungen beziehen sich erkennbar auf die Materialien." },
+  { id: "dl3", be: 1, e: "Form: Formeln, Strukturformeln und Gleichungen sind eindeutig und lesbar (Indizes, Ladungen, Oxidationszahlen); die Sprache ist richtig." },
+];
+TASKS.forEach(t => { t.max = t.items.reduce((s, i) => s + i.be, 0); t.items.forEach((it, k) => { it.id = t.id + String.fromCharCode(97 + k); it.task = t.id; }); });
+const NOTEN = [[0, "6", 0], [1, "5−", .20], [2, "5", .27], [3, "5+", .33], [4, "4−", .40], [5, "4", .45], [6, "4+", .50], [7, "3−", .55], [8, "3", .60], [9, "3+", .65], [10, "2−", .70], [11, "2", .75], [12, "2+", .80], [13, "1−", .85], [14, "1", .90], [15, "1+", .95]];
+const MAXALL = 50;
+const DLMAX = DL.reduce((s, i) => s + i.be, 0), INHALTMAX = MAXALL - DLMAX;
+/* Leistungskonzept: Notenstufe ab dem jeweiligen Prozentsatz der Gesamtpunkte (bei 50 BE liegen alle Grenzen auf halben BE). */
+const notenpunkte = be => { let np = 0; NOTEN.forEach(([p, , q]) => { if (be >= q * MAXALL - 1e-9) np = p; }); return np; };
+
+/* ---------- Moodle / SCORM 1.2 (nur aktiv, wenn die Seite im LMS läuft) ----------
+   Im LMS wird der Stand in cmi.suspend_data gespeichert (nicht im allgemeinen Browserspeicher),
+   damit an gemeinsam genutzten Rechnern kein fremder Stand geladen wird. SCORM 1.2 erlaubt dort
+   nur 4096 Zeichen: Sind die Freitexte länger, werden sie in suspend_data gekürzt und vollständig
+   zusätzlich im Browser unter der Moodle-Nutzer-ID gesichert. */
+const SC = { api: null, ok: false, fin: false, t0: Date.now(), sid: "" };
+function findAPI(w) { let n = 0; try { while (w && !w.API && w.parent && w.parent !== w && n++ < 12) w = w.parent; return (w && w.API) || null; } catch (e) { return null; } }
+(function () {
+  let api = findAPI(window);
+  if (!api) { try { if (window.opener) api = findAPI(window.opener); } catch (e) { } }
+  if (!api) return;
+  try { const r = api.LMSInitialize(""); SC.api = api; SC.ok = (r === true || r === "true"); } catch (e) { }
+  if (SC.ok) { try { SC.sid = String(api.LMSGetValue("cmi.core.student_id") || ""); } catch (e) { } }
+})();
+const scGet = k => { try { return SC.api.LMSGetValue(k) || ""; } catch (e) { return ""; } };
+const scSet = (k, v) => { try { SC.api.LMSSetValue(k, String(v)); } catch (e) { } };
+let _scc = null;
+function scCommit(now) {
+  if (!SC.ok) return;
+  clearTimeout(_scc);
+  if (now) { try { SC.api.LMSCommit(""); } catch (e) { } }
+  else _scc = setTimeout(() => { try { SC.api.LMSCommit(""); } catch (e) { } }, 4000);
+}
+function scTime() { let t = Math.round((Date.now() - SC.t0) / 1000); const h = Math.floor(t / 3600); t -= h * 3600; const m = Math.floor(t / 60); t -= m * 60; return `${String(h).padStart(4, "0")}:${String(m).padStart(2, "0")}:${String(t).padStart(2, "0")}`; }
+function scFinish() {
+  if (!SC.ok || SC.fin) return;
+  SC.fin = true;
+  scSet("cmi.core.session_time", scTime()); scSet("cmi.core.exit", "suspend");
+  try { SC.api.LMSCommit(""); SC.api.LMSFinish(""); } catch (e) { }
+}
+window.addEventListener("pagehide", scFinish);
+window.addEventListener("beforeunload", scFinish);
+const SD_MAX = 4000;
+const BACKUP = () => STORE + "-lms-" + SC.sid;
+
+/* ---------- Zustand ---------- */
+const freshState = () => ({ v: {}, submitted: false, rating: {}, name: "", timerEnd: null, viewed: {} });
+let state = freshState();
+function pack(st) {
+  const v = {};
+  Object.entries(st.v).forEach(([k, x]) => { if (x === false || x === "" || x == null) return; v[k] = x === true ? 1 : x; });
+  return { k: 2, v, s: st.submitted ? 1 : 0, r: st.rating, n: st.name, t: st.timerEnd, w: st.viewed || {} };
+}
+function unpack(o) {
+  const st = freshState();
+  Object.entries(o.v || {}).forEach(([k, x]) => { st.v[k] = x === 1 ? true : x; });
+  st.submitted = !!o.s; st.rating = o.r || {}; st.name = o.n || ""; st.timerEnd = o.t || null; st.viewed = o.w || {};
+  return st;
+}
+function fitSuspend(p) {
+  let j = JSON.stringify(p);
+  if (j.length <= SD_MAX) return j;
+  const q = JSON.parse(j); q.tr = 1;
+  const tk = Object.keys(q.v).filter(k => /^t\d/.test(k) && typeof q.v[k] === "string");
+  let lim = 600;
+  while (lim > 0) {
+    tk.forEach(k => { q.v[k] = p.v[k].slice(0, lim); });
+    j = JSON.stringify(q);
+    if (j.length <= SD_MAX) return j;
+    lim -= 50;
+  }
+  tk.forEach(k => { q.v[k] = ""; });
+  return JSON.stringify(q);
+}
+function save() {
+  if (SC.ok) {
+    const p = pack(state), sd = fitSuspend(p);
+    scSet("cmi.suspend_data", sd);
+    if (sd.indexOf('"tr":1') >= 0) { try { localStorage.setItem(BACKUP(), JSON.stringify(p)); } catch (e) { } }
+    scCommit(false);
+    return;
+  }
+  try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { }
+}
+function load() {
+  if (SC.ok) {
+    const sd = scGet("cmi.suspend_data");
+    if (sd) {
+      try {
+        const o = JSON.parse(sd);
+        if (o && o.k === 2) {
+          let st = unpack(o);
+          if (o.tr) { try { const b = JSON.parse(localStorage.getItem(BACKUP()) || "null"); if (b && b.k === 2) { const full = unpack(b); Object.keys(full.v).forEach(k => { if (/^t\d/.test(k)) st.v[k] = full.v[k]; }); } } catch (e) { } }
+          state = st;
+        }
+      } catch (e) { }
+    }
+    if (!state.name) { const n = scGet("cmi.core.student_name"); if (n) state.name = n.includes(",") ? n.split(",").map(x => x.trim()).reverse().join(" ") : n; }
+    if (scGet("cmi.core.lesson_status") === "not attempted") { scSet("cmi.core.lesson_status", "incomplete"); scCommit(true); }
+    return;
+  }
+  try { const s = JSON.parse(localStorage.getItem(STORE)); if (s) state = Object.assign(state, s); } catch (e) { }
+}
+function scReport(ges, open) {
+  if (!SC.ok) return;
+  scSet("cmi.core.score.min", 0); scSet("cmi.core.score.max", 100);
+  scSet("cmi.core.score.raw", Math.round(ges / MAXALL * 100));
+  scSet("cmi.core.lesson_status", state.submitted && !open ? "completed" : "incomplete");
+  const seen = Object.keys(state.viewed || {}).filter(k => state.viewed[k]).sort();
+  scSet("cmi.comments", `Übungsklausur Bioethanol: ${fmt(ges)} von ${MAXALL} BE` + (open ? ` (vorläufig, ${open} Kriterien offen)` : ` · ${String(notenpunkte(ges)).padStart(2, "0")} Punkte (${NOTEN[notenpunkte(ges)][1]})`) + (seen.length ? ` · Lösung angesehen: ${seen.join(", ")}` : ""));
+  scCommit(true);
+}
+function collect() {
+  $$("main input, main select, main textarea").forEach(el => { if (!el.id || el.closest(".corr")) return; state.v[el.id] = el.type === "checkbox" ? el.checked : el.value; });
+  state.name = $("#name").value;
+}
+function restore() {
+  Object.entries(state.v).forEach(([id, v]) => { const el = document.getElementById(id); if (!el) return; if (el.type === "checkbox") el.checked = !!v; else el.value = v; });
+  $("#name").value = state.name || "";
+}
+
+/* ---------- Aufbau ---------- */
+function build() {
+  TASKS.forEach(t => {
+    const host = $(`#inp-${t.id.replace(".", "-")}`);
+    host.innerHTML = INPUTS[t.id]();
+    host.insertAdjacentHTML("afterend", `<div class="peek" id="peek-${t.id.replace(".", "-")}"><div class="peekbar"><button type="button" class="btn peekBtn" data-t="${t.id}">Lösungsvorschlag ansehen</button><span class="peekWarn">Danach zählt Teilaufgabe ${t.id} mit 0 BE.</span></div><div class="peekbox" hidden></div></div>`);
+  });
+  load(); restore();
+  if (!state.viewed) state.viewed = {};
+  renderPeeks();
+  document.addEventListener("click", e => { const b = e.target.closest(".peekBtn"); if (b) peek(b.dataset.t); });
+  $$(".formula").forEach(updatePreview);
+  $$(".builder").forEach(b => updateEqPreview(b.id));
+  document.addEventListener("input", e => {
+    if (e.target.classList.contains("formula")) updatePreview(e.target);
+    const b = e.target.closest(".builder"); if (b) updateEqPreview(b.id);
+    if (!e.target.closest(".corr")) { collect(); save(); }
+    updateProgress();
+  });
+  document.addEventListener("change", e => {
+    const b = e.target.closest(".builder"); if (b) updateEqPreview(b.id);
+    if (!e.target.closest(".corr")) { collect(); save(); }
+    updateProgress();
+  });
+  $("#submit").addEventListener("click", submit);
+  $("#reset").addEventListener("click", resetAll);
+  if (window.self !== window.top && !SC.ok) $("#print").hidden = true;
+  $("#print").addEventListener("click", () => window.print());
+  $("#timerBtn").addEventListener("click", toggleTimer);
+  if (state.submitted) showCorrection();
+  updateProgress(); tick(); setInterval(tick, 1000);
+}
+function updatePreview(inp) {
+  const pv = $("#" + inp.id + "_prev"); if (!pv) return;
+  pv.innerHTML = inp.value.trim() ? "Vorschau: " + prettyFormula(inp.value.trim()) : "";
+}
+function updateEqPreview(id) {
+  const { m, used } = readEq(id);
+  $("#" + id + "_prev").innerHTML = used ? "Vorschau: " + eqHtml(m) : "";
+}
+function updateProgress() {
+  if (state.submitted) { $("#progress").textContent = ""; return; }
+  const started = $$("main .inputs").filter(box => $$("input, select, textarea", box).some(f => f.type === "checkbox" ? f.checked : (f.value && f.value.trim()))).length;
+  $("#progress").textContent = `${started} von ${TASKS.length} Teilaufgaben begonnen`;
+}
+
+/* ---------- Dialog (ersetzt confirm, das in eingebetteten Ansichten blockiert ist) ---------- */
+function ask(msg, yes = "Ja", no = "Abbrechen") {
+  return new Promise(resolve => {
+    const d = $("#dlg");
+    $("#dlgMsg").textContent = msg; $("#dlgYes").textContent = yes; $("#dlgNo").textContent = no;
+    d.hidden = false; $("#dlgYes").focus();
+    const done = v => { d.hidden = true; $("#dlgYes").onclick = $("#dlgNo").onclick = null; document.removeEventListener("keydown", esc); resolve(v); };
+    const esc = e => { if (e.key === "Escape") done(false); };
+    document.addEventListener("keydown", esc);
+    $("#dlgYes").onclick = () => done(true); $("#dlgNo").onclick = () => done(false);
+  });
+}
+
+/* ---------- Lösungsvorschlag ansehen ---------- */
+function renderPeek(t) {
+  const wrap = $(`#peek-${t.id.replace(".", "-")}`); if (!wrap) return;
+  const seen = !!(state.viewed && state.viewed[t.id]);
+  $(".peekbar", wrap).hidden = seen;
+  const box = $(".peekbox", wrap);
+  box.hidden = !seen;
+  box.innerHTML = seen ? `<p class="peekNote"><b>Lösungsvorschlag angesehen:</b> Teilaufgabe ${t.id} wird mit 0 BE gewertet. Du kannst deine Antwort trotzdem zum Üben ergänzen.</p>` +
+    `<ol class="crit">${t.items.map(it => `<li><div class="ce"><span class="afb">AFB ${it.afb} · ${fmt(it.be)} BE</span>${it.e}</div></li>`).join("")}</ol>` : "";
+}
+function renderPeeks() { TASKS.forEach(renderPeek); }
+async function peek(id) {
+  if (state.submitted || (state.viewed && state.viewed[id])) return;
+  const t = TASKS.find(x => x.id === id);
+  if (!(await ask(`Lösungsvorschlag zu ${id} ansehen? Diese Teilaufgabe wird dann mit 0 von ${t.max} BE gewertet – auch wenn du sie danach richtig löst.`, "Lösung ansehen"))) return;
+  state.viewed[id] = true; collect(); save(); renderPeek(t);
+}
+
+/* ---------- Timer ---------- */
+async function toggleTimer() {
+  if (state.timerEnd) { if (!(await ask("Timer zurücksetzen?", "Zurücksetzen"))) return; state.timerEnd = null; }
+  else state.timerEnd = Date.now() + 90 * 60 * 1000;
+  save(); tick();
+}
+function tick() {
+  const el = $("#timer"), btn = $("#timerBtn");
+  if (!state.timerEnd) { el.textContent = "90:00"; btn.textContent = "Zeit starten"; el.classList.remove("over"); return; }
+  btn.textContent = "Zurücksetzen";
+  const r = Math.round((state.timerEnd - Date.now()) / 1000);
+  const a = Math.abs(r);
+  el.textContent = (r < 0 ? "+" : "") + String(Math.floor(a / 60)).padStart(2, "0") + ":" + String(a % 60).padStart(2, "0");
+  el.classList.toggle("over", r < 0);
+}
+
+/* ---------- Korrektur ---------- */
+async function submit() {
+  if (!(await ask("Klausur abgeben? Danach sind deine Antworten gesperrt und der Erwartungshorizont wird angezeigt.", "Abgeben"))) return;
+  collect(); state.submitted = true; save(); showCorrection(); scCommit(true);
+  $("#a1").scrollIntoView({ behavior: "smooth" });
+}
+async function resetAll() {
+  if (!(await ask("Alle Eingaben und die Bewertung löschen und neu beginnen?", "Alles löschen"))) return;
+  const name = $("#name").value;
+  state = freshState(); state.name = name;
+  try { localStorage.removeItem(STORE); if (SC.ok) localStorage.removeItem(BACKUP()); } catch (e) { }
+  $$("main .inputs input, main .inputs select, main .inputs textarea").forEach(el => { el.disabled = false; if (el.type === "checkbox") el.checked = false; else el.value = ""; });
+  $$('[id^="corr-"]').forEach(c => { c.innerHTML = ""; });
+  $("#dl-corr").innerHTML = ""; $("#dl").hidden = true; $("#results").hidden = true;
+  $("#grade").innerHTML = ""; $("#restable").innerHTML = ""; $("#scorebar").textContent = "";
+  document.body.classList.remove("submitted"); $("#submit").hidden = false;
+  TASKS.forEach(t => t.items.forEach(it => { delete it._pts; delete it._self; }));
+  $$(".formula").forEach(updatePreview); $$(".builder").forEach(b => updateEqPreview(b.id));
+  renderPeeks();
+  save();
+  if (SC.ok) { scSet("cmi.core.lesson_status", "incomplete"); scCommit(true); }
+  updateProgress(); tick();
+  $("#start").scrollIntoView({ behavior: "smooth" });
+}
+function suggestion(it) {
+  const t = txt(it.src);
+  if (!t.trim()) return { s: 0, hits: [], miss: it.kw.length };
+  const hits = it.kw.map(r => { const m = t.match(r); return m ? m[0] : null; });
+  const n = hits.filter(Boolean).length;
+  const s = n === it.kw.length ? it.be : n >= Math.ceil(it.kw.length / 2) ? Math.min(it.be, Math.max(0.5, it.be / 2)) : 0;
+  return { s, hits: hits.filter(Boolean), miss: it.kw.length - n };
+}
+function stepsFor(be) { const a = []; for (let x = 0; x <= be + 1e-9; x += 0.5) a.push(x); return a; }
+
+function showCorrection() {
+  document.body.classList.add("submitted");
+  $$("main .inputs input, main .inputs select, main .inputs textarea").forEach(el => el.disabled = true);
+  $("#submit").hidden = true;
+  TASKS.forEach(t => {
+    const host = $(`#corr-${t.id.replace(".", "-")}`);
+    const seen = !!state.viewed[t.id];
+    let h = `<div class="corr"><h4>Erwartungshorizont ${t.id} <span class="tsum" id="sum-${t.id.replace(".", "-")}"></span></h4>` +
+      (seen ? `<p class="fb part">Du hast dir den Lösungsvorschlag vor der Abgabe angesehen. Diese Teilaufgabe wird deshalb mit 0 BE gewertet.</p>` : "") + `<ol class="crit">`;
+    t.items.forEach(it => {
+      h += `<li id="c-${it.id.replace(".", "-")}"><div class="ce"><span class="afb">AFB ${it.afb}</span>${it.e}</div>`;
+      if (seen) {
+        it._self = false; it._pts = 0;
+        h += `<div class="fb no"><b>0 / ${fmt(it.be)} BE</b> · Lösungsvorschlag angesehen</div>`;
+      } else if (it.auto) {
+        const r = it.auto();
+        if (r.self) {
+          it._self = true;
+          h += `<div class="fb self">${r.fb}</div>` + rateHtml(it, null);
+        } else {
+          it._self = false;
+          h += `<div class="fb ${r.ok}"><b>${fmt(r.pts)} / ${fmt(it.be)} BE</b> · ${r.fb}</div>`;
+          it._pts = r.pts;
+        }
+      } else {
+        it._self = true;
+        const sg = suggestion(it);
+        const kwInfo = sg.hits.length ? `In deiner Antwort gefunden: <i>${sg.hits.map(x => "„" + x + "“").join(", ")}</i>. ` : (txt(it.src).trim() ? "Keine passenden Schlüsselbegriffe gefunden. " : "Keine Antwort. ");
+        h += `<div class="fb self">${kwInfo}Vergleiche deine Antwort mit dem Erwartungshorizont und bewerte dich ehrlich. Vorschlag nach Stichworten: <b>${fmt(sg.s)} BE</b>.</div>` + rateHtml(it, sg.s);
+      }
+      h += `</li>`;
+    });
+    h += `</ol><p class="tip"><b>Tipp zur Nachbereitung:</b> ${t.tip}</p></div>`;
+    host.innerHTML = h;
+  });
+  // Darstellungsleistung
+  let d = `<div class="corr"><p>Bewerte deine Darstellung insgesamt. Lies dazu deine Antworten noch einmal durch.</p><ol class="crit">`;
+  DL.forEach(it => { it._self = true; d += `<li><div class="ce">${it.e}</div>${rateHtml(it, null)}</li>`; });
+  d += `</ol></div>`;
+  $("#dl-corr").innerHTML = d;
+  $("#dl").hidden = false; $("#results").hidden = false; updateProgress();
+  $$(".rate input").forEach(r => r.addEventListener("change", () => { state.rating[r.name] = Number(r.value); save(); score(); }));
+  $$(".takeSug").forEach(b => b.addEventListener("click", () => {
+    const name = b.dataset.for, v = b.dataset.v; const r = $(`input[name="${name}"][value="${v}"]`); if (r) { r.checked = true; state.rating[name] = Number(v); save(); score(); }
+  }));
+  $("#takeAll").onclick = () => { $$(".takeSug").forEach(b => b.click()); };
+  score();
+}
+function rateHtml(it, sug) {
+  const name = "r_" + it.id;
+  const cur = state.rating[name];
+  let h = `<div class="rate" role="radiogroup" aria-label="Selbstbewertung">`;
+  stepsFor(it.be).forEach(x => {
+    h += `<label class="${sug !== null && x === sug ? "sug" : ""}"><input type="radio" name="${name}" value="${x}" ${cur === x ? "checked" : ""}> ${fmt(x)}</label>`;
+  });
+  h += `<span class="unit">von ${fmt(it.be)} BE</span>`;
+  if (sug !== null) h += `<button type="button" class="takeSug linkbtn" data-for="${name}" data-v="${sug}">Vorschlag übernehmen</button>`;
+  return h + `</div>`;
+}
+function itemPts(it) {
+  if (!it._self) return it._pts;
+  const v = state.rating["r_" + it.id];
+  return v === undefined ? null : v;
+}
+function score() {
+  let open = 0, total = 0;
+  const afb = { I: [0, 0], II: [0, 0], III: [0, 0] };
+  const rows = TASKS.map(t => {
+    let s = 0, o = 0;
+    t.items.forEach(it => { const p = itemPts(it); afb[it.afb][1] += it.be; if (p === null) o++; else { s += p; afb[it.afb][0] += p; } });
+    open += o; total += s;
+    const el = $(`#sum-${t.id.replace(".", "-")}`); if (el) el.textContent = `${fmt(s)} / ${t.max} BE` + (o ? ` · ${o} offen` : "");
+    return { t, s, o, seen: !!state.viewed[t.id] };
+  });
+  let dls = 0, dlo = 0; DL.forEach(it => { const p = itemPts(it); if (p === null) dlo++; else dls += p; });
+  open += dlo;
+  const inhalt = total, ges = total + dls;
+  const pct = ges / MAXALL;
+  const np = notenpunkte(ges);
+  const note = NOTEN[np][1];
+  const cls = q => q < .5 ? "low" : q >= .75 ? "high" : "mid";
+  let h = `<table class="res"><thead><tr><th>Teilaufgabe</th><th>Inhalt</th><th>erreicht</th><th>max.</th><th>Anteil</th></tr></thead><tbody>`;
+  [1, 2, 3].forEach(a => {
+    const rs = rows.filter(r => r.t.a === a);
+    rs.forEach(r => { const q = r.s / r.t.max; h += `<tr class="${cls(q)}"><td>${r.t.id}</td><td>${r.t.title}${r.seen ? ' <span class="open">(Lösung angesehen)</span>' : ""}${r.o ? ' <span class="open">(' + r.o + " offen)</span>" : ""}</td><td>${fmt(r.s)}</td><td>${r.t.max}</td><td>${Math.round(q * 100)} %</td></tr>`; });
+    const s = rs.reduce((x, r) => x + r.s, 0), m = rs.reduce((x, r) => x + r.t.max, 0);
+    h += `<tr class="sub"><td>Σ A${a}</td><td></td><td>${fmt(s)}</td><td>${m}</td><td>${Math.round(s / m * 100)} %</td></tr>`;
+  });
+  h += `<tr class="sub"><td>DL</td><td>Darstellungsleistung${dlo ? ' <span class="open">(' + dlo + " offen)</span>" : ""}</td><td>${fmt(dls)}</td><td>${DLMAX}</td><td>${Math.round(dls / DLMAX * 100)} %</td></tr>`;
+  h += `<tr class="tot"><td>Gesamt</td><td>Inhalt ${fmt(inhalt)} / ${INHALTMAX} · Darstellung ${fmt(dls)} / ${DLMAX}</td><td>${fmt(ges)}</td><td>${MAXALL}</td><td>${Math.round(pct * 100)} %</td></tr></tbody></table>`;
+  h += `<table class="res afb"><thead><tr><th>AFB</th><th>Anforderungsbereich</th><th>erreicht</th><th>max.</th><th>Anteil</th></tr></thead><tbody>`;
+  [["I", "Wiedergeben, Beschreiben"], ["II", "Anwenden, Erklären, Übertragen"], ["III", "Beurteilen, Reflektieren"]].forEach(([k, n]) => {
+    const q = afb[k][0] / afb[k][1]; h += `<tr class="${cls(q)}"><td>${k}</td><td>${n}</td><td>${fmt(afb[k][0])}</td><td>${afb[k][1]}</td><td>${Math.round(q * 100)} %</td></tr>`;
+  });
+  h += `</tbody></table>`;
+  const weak = rows.filter(r => r.s / r.t.max < .5);
+  if (!open) {
+    $("#grade").innerHTML = `<div class="gradebox"><div><span class="big">${note}</span><span>Note</span></div><div><span class="big">${String(np).padStart(2, "0")}</span><span>Notenpunkte</span></div><div><span class="big">${fmt(ges)}</span><span>von ${MAXALL} BE</span></div></div>`;
+  } else {
+    $("#grade").innerHTML = `<div class="gradebox pending"><p>Die Note erscheint, sobald alle Kriterien bewertet sind. Noch offen: <b>${open}</b>. Mit „Alle Vorschläge übernehmen“ werden die Stichwort-Vorschläge eingesetzt – prüfe sie trotzdem.</p><p>Vorläufig: <b>${fmt(ges)} BE</b></p></div>`;
+  }
+  $("#restable").innerHTML = h + (weak.length ? `<h4>Gezielt nachbereiten</h4><ul class="weak">${weak.map(r => `<li><b>${r.t.id} ${r.t.title}:</b> ${r.t.tip}</li>`).join("")}</ul>` : "") +
+    `<p class="small">Rot: unter 50 % · Grün: ab 75 %. Notenschlüssel gemäß Leistungskonzept Chemie S II (Prozentstufen der Abiturbewertung). Halbe BE sind möglich.</p>`;
+  $("#scorebar").textContent = open ? `${fmt(ges)} BE · ${open} Kriterien offen` : `${fmt(ges)} / ${MAXALL} BE · ${String(np).padStart(2, "0")} Punkte (${note})`;
+  scReport(ges, open);
+}
+
+document.addEventListener("DOMContentLoaded", build);
+</script>
+</body></html>

@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dunkel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Keine Verbindung nach außen: Der Browser blockiert jeden Netzwerkzugriff dieser Seite. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' blob:; worker-src blob:; img-src data:">
+<title>Klausurtimer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232443a6'/%3E%3Cpath d='M16 8v8l5 4' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<script>
+"use strict";
+/* ======================================================================
+   ZEITTABELLEN – hier (oder per Import aus der CLAUDE.md) pflegen
+   ====================================================================== */
+
+/* ---- SEKUNDARSTUFE I (Klassenarbeiten) -------------------------------
+   Klausurlängen variieren (45–90 Minuten). Es sind keine festen Zeiten
+   vorgegeben, deshalb ist die Tabelle leer und die Dauer wird gewählt.
+   Eintrag ergänzen, z. B.:  7: { "Mathematik": 45 }                      */
+const SEK1_ZEITEN = { 5: {}, 6: {}, 7: {}, 8: {}, 9: {}, 10: {} };
+const SEK1_GRENZEN = { min: 45, max: 90, schritt: 5, schnellwahl: [45, 60, 90] };
+
+/* Fächerauswahl Sek I („ab“ = erster Jahrgang). Weitere Fächer kommen über
+   CLAUDE.md-Einträge oder in der App über „Anderes Fach …“ dazu.          */
+const SEK1_FAECHER = [
+  { name: "Deutsch", ab: 5 }, { name: "Mathematik", ab: 5 }, { name: "Englisch", ab: 5 },
+  { name: "Französisch", ab: 7 }, { name: "Chemie", ab: 7 }
+];
+
+/* ---- SEKUNDARSTUFE II (Klausuren) ------------------------------------
+   Quelle: Klausurzeiten.pdf, gültig ab Januar 2026. Minuten.
+   „A+B“ = Grundzeit + Zusatzzeit, „---“ = Kursart existiert nicht.       */
+const SEK2_SPALTEN =
+       ["EF1", "EF2", "Q1,1 GK", "Q1,1 LK", "Q1,2 GK", "Q1,2 LK", "Q2,1 GK", "Q2,1 LK", "Q2,2 GK", "Q2,2 LK"];
+const SEK2_ZEITEN = {
+  D:   "90    | 90    | 135    | 180    | 135    | 180    | 180    | 225    | 225+30    | 285+30",
+  F6:  "90    | 90    | 135    | 180    | 135    | 180    | 180    | 225    | 255+30    | 285+30",
+  E:   "90    | 90    | 90     | 135    | 135    | 180    | 180    | 225    | 255+30    | 285+30",
+  S8:  "90    | 90    | 90     | 135    | 135    | 180    | 180    | 225    | 255+30    | 285+30",
+  F0:  "90    | 90    | 90     | ---    | 135    | ---    | 180    | ---    | 225+30    | ---",
+  S0:  "90    | 90    | 90     | ---    | 135    | ---    | 180    | ---    | 225+30    | ---",
+  R0:  "90    | 90    | 90     | ---    | 90     | ---    | 135    | ---    | 225+30    | ---",
+  I0:  "90    | 90    | 90     | ---    | 90     | ---    | 135    | ---    | 225+30    | ---",
+  KU:  "90+45 | 90+45 | 135+60 | 180+60 | 135+60 | 180+60 | 135+60 | 225+60 | 210+30+60 | 270+30+60",
+  MU:  "90+45 | 90+45 | 90+60  | 135+60 | 90+60  | 135+60 | 135+60 | 225+60 | 210+30+60 | 270+30+60",
+  GE:  "90    | 90    | 90     | 135    | 135    | 180    | 180    | 225    | 210+30    | 270+30",
+  GG:  "90    | 90    | 90     | 135    | 135    | 180    | 180    | 225    | 210+30    | 270+30",
+  PL:  "90    | 90    | 90     | 135    | 135    | 180    | 180    | 225    | 210+30    | 270+30",
+  EW:  "90    | 90    | 90     | 135    | 90     | 135    | 135    | 225    | 210+30    | 270+30",
+  PS:  "90    | 90    | 90     | 135    | 90     | 180    | 135    | 225    | 210+30    | 270+30",
+  RK:  "90    | 90    | 90     | ---    | 90     | ---    | 135    | ---    | 210+30    | ---",     // kein LK
+  SP:  "90    | 90    | ---    | 135    | ---    | 180    | ---    | 225    | ---       | 270+30",  // kein GK
+  KR:  "90    | 90    | 135    | ---    | 135    | ---    | 180    | ---    | 210+30    | 270+30",  // LK nur in Q2,2 belegt
+  ER:  "90    | 90    | 135    | ---    | 135    | ---    | 180    | ---    | 210+30    | 270+30",  // LK nur in Q2,2 belegt
+  SW:  "90    | 90    | 90     | 135    | 90     | 135    | 180    | 225    | 210+30    | 270+30",
+  M:   "90    | 90    | 90     | 135    | 90     | 135    | 135    | 225    | 225+30    | 270+30",
+  CH:  "90    | 90    | 90     | 135    | 90     | 135    | 135    | 225    | 225+30    | 270+30",
+  PH:  "90    | 90    | 90     | 135    | 90     | 135    | 135    | 225    | 225+30    | 270+30",
+  BI:  "90    | 90    | 90     | 135    | 90     | 135    | 135    | 225    | 225+30    | 270+30",
+  BIe: "90    | 90    | 90     | 135    | 90     | 135    | 135    | 225    | 225+30    | 270+30",
+  TC:  "90    | 90    | 90     | 135    | 90     | 135    | 135    | 225    | 225       | 270",
+  IF:  "90    | 90    | 90     | 135    | 90     | 135    | 135    | 225    | 225       | 270"
+};
+/* Ausgeschriebene Namen zu den Kürzeln (nur Anzeige, Kürzel bleibt sichtbar). */
+const SEK2_NAMEN = {
+  D: "Deutsch", F6: "Französisch", E: "Englisch", S8: "Spanisch", F0: "Französisch (neu)", S0: "Spanisch (neu)",
+  R0: "Russisch (neu)", I0: "Italienisch (neu)", KU: "Kunst", MU: "Musik", GE: "Geschichte", GG: "Geografie",
+  PL: "Philosophie", EW: "Erziehungswissenschaft", PS: "Psychologie", RK: "Rechtskunde", SP: "Sport",
+  KR: "Kath. Religion", ER: "Ev. Religion", SW: "Sozialwissenschaften", M: "Mathematik", CH: "Chemie",
+  PH: "Physik", BI: "Biologie", BIe: "Biologie (engl.)", TC: "Technik", IF: "Informatik"
+};
+/* Moderne Fremdsprachen: Orga-Zeit bei Hör-/Sehverstehen */
+const FREMDSPRACHEN = ["F6", "E", "S8", "F0", "S0", "R0", "I0"];
+const ORGA_MIN = 15;
+/* Hinweise zu Abweichungen zwischen den Quellen */
+const SEK2_HINWEISE = {
+  "CH Q2,2": "Das Leistungskonzept Chemie (2020) in der CLAUDE.md nennt 225 Min. (GK) und 270 Min. (LK) ohne Zusatzzeit. Die Tabelle ab Januar 2026 ergänzt 30 Min. Bei Bedarf oben ausschalten."
+};
+
+/* ---- WARNSCHWELLEN (Standard, in den Einstellungen änderbar) --------- */
+const SCHWELLEN_STANDARD = {
+  ersteMin: 60,    // erste Warnstufe bei Dauern ab 90 Min.: Minuten vor Ende
+  ersteProzent: 40, // … bei kürzeren Dauern: Prozent der Dauer
+  zweiteMin: 15,   // zweite Stufe: Minuten vor Ende
+  zweiteProzent: 25, // … bei Dauern unter 45 Min.: Prozent der Dauer
+  dritteMin: 5     // dritte Stufe: Minuten vor Ende
+};
+const SIGNALE_MIN = [30, 15, 5, 1]; // Tonsignale (Minuten vor Ende), dazu der Ablauf
+const LESE_STANDARD = 20;           // Lesephase in Minuten, höchstens ein Drittel der Dauer
+const VERLAENGERUNG = 5;            // Minuten je Klick
+/* ================== Ende der Zeittabellen ============================= */
+</script>
+
+<style>
+/* ---------- Farben und Grundwerte ---------- */
+:root{
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable","Segoe UI",Roboto,"Noto Sans",sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+html[data-theme=dunkel]{
+  color-scheme:dark;
+  --ground:#0c131d;--sheet:#151e2a;--sheet-2:#1d2836;--line:#2a3746;--line-2:#4a5b6e;
+  --ink:#eaf0f6;--ink-2:#b6c2cf;--ink-3:#93a2b2;
+  --blau:#8fa9ff;--blau-flaeche:#3f62d8;--blau-hover:#5273e2;--blau-soft:#1c2a52;--auf-blau:#fff;
+  --cover:#0a1121;--cover-2:#1c2c4c;--cover-ink:#eef2f9;--cover-muted:#aab7cd;
+  --warn:#ffcf70;--warn-bg:#33270d;--fehler:#ffaaa2;--fehler-bg:#3b1a1a;
+  --s1:#f5bd4f;--s2:#ff9355;--s3:#ff6a60;--auf-s:#14100a;
+  --rahmen:#4a5b6e;--g1:#14151a;--g2:#1d1512;--g3:#2a1113;
+}
+html[data-theme=hell]{
+  color-scheme:light;
+  --ground:#edf0f3;--sheet:#fff;--sheet-2:#f4f6f8;--line:#d8dee4;--line-2:#8693a0;
+  --ink:#16202a;--ink-2:#44505c;--ink-3:#5a6672;
+  --blau:#2443a6;--blau-flaeche:#2443a6;--blau-hover:#1b3488;--blau-soft:#e6ebf9;--auf-blau:#fff;
+  --cover:#13203a;--cover-2:#263a62;--cover-ink:#eef2f9;--cover-muted:#aab7cd;
+  --warn:#7a4f00;--warn-bg:#fff5dc;--fehler:#9c1f1b;--fehler-bg:#fdeceb;
+  --s1:#946000;--s2:#b4450c;--s3:#b81d19;--auf-s:#fff;
+  --rahmen:#2b3846;--g1:#faf3e2;--g2:#fcebe0;--g3:#fbdcda;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.45 var(--font);font-variant-numeric:tabular-nums;
+  display:flex;flex-direction:column;min-height:100dvh;-webkit-font-smoothing:antialiased}
+::selection{background:var(--blau-flaeche);color:#fff}
+h1,h2,p{margin:0}
+h1,h2{letter-spacing:-.02em;font-weight:650;line-height:1.2;text-wrap:balance}
+h2{font-size:18px}
+svg.i{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--blau);outline-offset:2px}
+
+/* ---------- Bedienelemente ---------- */
+button,input,select,textarea{font:inherit;color:inherit;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 15px;border-radius:8px;
+  border:1px solid var(--line-2);background:var(--sheet);color:var(--ink);font-weight:550;cursor:pointer;text-align:center;
+  transition:background-color .15s,border-color .15s}
+.btn:hover{background:var(--sheet-2)}
+.btn:active{background:var(--line)}
+.btn[aria-pressed=true]{background:var(--blau-soft);border-color:var(--blau);color:var(--ink)}
+.btn.haupt{background:var(--blau-flaeche);border-color:var(--blau-flaeche);color:var(--auf-blau);font-weight:650}
+.btn.haupt:hover{background:var(--blau-hover);border-color:var(--blau-hover)}
+.btn.leise{border-color:transparent;background:transparent;color:var(--ink-2)}
+.btn.leise:hover{background:var(--sheet-2);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.klein{min-height:36px;padding:0 11px;font-size:14.5px}
+label.feld,.feld{display:grid;gap:6px;align-content:start}
+.feld>span:first-child{font-size:14px;font-weight:600;color:var(--ink-2)}
+input[type=text],input[type=number],select,textarea{width:100%;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line-2);
+  background:var(--sheet);color:var(--ink)}
+textarea{padding:10px 12px;min-height:110px;resize:vertical;line-height:1.4}
+input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--blau);outline-offset:0;border-color:var(--blau)}
+select:disabled{opacity:.55}
+input[type=range]{width:100%;accent-color:var(--blau-flaeche);min-height:32px}
+.schalter{display:flex;align-items:flex-start;gap:11px;padding:8px 0;cursor:pointer}
+.schalter input{width:21px;height:21px;margin:1px 0 0;accent-color:var(--blau-flaeche);flex:none}
+.hinweis{display:flex;gap:10px;padding:11px 13px;border-radius:10px;background:var(--blau-soft);font-size:15px}
+.hinweis.warn{background:var(--warn-bg);color:var(--warn)}
+.hinweis.fehler{background:var(--fehler-bg);color:var(--fehler)}
+.hinweis svg{margin-top:2px}
+.klein{font-size:14.5px;color:var(--ink-2)}
+
+/* ---------- Kopfleiste (nur Lehrermodus) ---------- */
+.kopf{background:var(--cover);color:var(--cover-ink);display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:9px 22px}
+.kopf strong{font-size:17px;letter-spacing:-.01em}
+.kopf nav,.kopf .werkzeuge{display:flex;gap:4px;flex-wrap:wrap}
+.kopf .werkzeuge{margin-left:auto}
+.kopf button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border:0;border-radius:8px;background:transparent;
+  color:var(--cover-muted);font-size:15px;font-weight:550;cursor:pointer;transition:background-color .15s}
+.kopf button:hover{background:var(--cover-2);color:var(--cover-ink)}
+.kopf button[aria-current=page]{background:var(--cover-2);color:var(--cover-ink)}
+.kopf :focus-visible{outline-color:#8fa9ff}
+
+main{flex:1;display:flex;flex-direction:column;min-height:0}
+.seite{width:100%;max-width:1180px;margin:0 auto;padding:30px 24px 44px}
+
+/* ---------- Einrichten ---------- */
+.einrichten{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,430px);gap:44px;align-items:start}
+.einrichten h1{font-size:26px;margin-bottom:22px}
+.gruppe{display:grid;gap:15px;padding-bottom:26px}
+.gruppe+.gruppe{border-top:1px solid var(--line);padding-top:22px}
+.reihe{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.wahl{display:flex;gap:8px;flex-wrap:wrap}
+.wahl .btn{min-width:84px}
+.mitEinheit{display:flex;align-items:center;gap:10px}
+.mitEinheit input{width:110px;font-weight:650;font-size:19px}
+.pflicht{outline:2px dashed var(--s1);outline-offset:10px;border-radius:4px}
+.ergebnis{position:sticky;top:20px;background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;gap:17px}
+.ergebnis h2{font-size:22px}
+.ergebnis .dauer{font-size:60px;font-weight:700;letter-spacing:-.035em;line-height:1}
+.ergebnis .dauer small{font-size:24px;font-weight:600;letter-spacing:-.01em;color:var(--ink-2);margin-left:8px}
+.ergebnis .formel{font-size:18px;font-weight:600}
+.ergebnis .start{min-height:74px;font-size:25px;border-radius:12px}
+.ergebnis .neben{display:flex;gap:8px;flex-wrap:wrap}
+.ergebnis .neben .btn{flex:1}
+
+/* ---------- Timer ---------- */
+.timer{--s:var(--blau);--g:var(--ground);flex:1;display:grid;grid-template-rows:auto 1fr auto;min-height:0;background:var(--g);transition:background-color 1.2s var(--ease)}
+.timer[data-stufe="1"]{--s:var(--s1);--g:var(--g1)}
+.timer[data-stufe="2"]{--s:var(--s2);--g:var(--g2)}
+.timer[data-stufe="3"],.timer[data-stufe="4"]{--s:var(--s3);--g:var(--g3)}
+.arbeit{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:4px 40px;padding:clamp(14px,2.6vh,34px) clamp(20px,3.4vw,64px) 0}
+.arbeit h1{font-size:clamp(24px,3.1vw,58px)}
+.arbeit .ende{line-height:1.2;font-size:clamp(22px,2.9vw,54px);font-weight:650;letter-spacing:-.02em;white-space:nowrap}
+.uhren{display:grid;grid-template-columns:auto auto;grid-template-rows:minmax(0,1fr);justify-content:center;align-items:center;gap:clamp(18px,3vw,60px);padding:clamp(8px,1.5vh,24px) clamp(16px,2.5vw,48px);min-height:0}
+.zifferblatt{width:min(38vw,60dvh);height:auto;display:block}
+.digital{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(6px,1.5vh,18px);width:min-content;height:100%;min-height:0}
+.digital>*{flex:none}
+.ziffern{font-size:min(12vw,36dvh);font-weight:700;letter-spacing:-.035em;line-height:.95;white-space:nowrap}
+.timer[data-stufe="3"] .ziffern,.timer[data-stufe="4"] .ziffern{color:var(--s)}
+.timer.pausiert .ziffern{color:var(--ink-3)}
+/* Statusmarke: Form, Symbol und Text ändern sich je Stufe, nicht nur die Farbe */
+.status{white-space:nowrap;display:inline-flex;align-items:center;gap:.45em;font-size:clamp(20px,2.5vw,46px);font-weight:650;letter-spacing:-.015em;line-height:1.15;
+  border:max(2px,.07em) solid transparent;border-radius:.25em;padding:.16em 0}
+.timer[data-stufe="1"] .status{border-color:var(--s);color:var(--s);padding-inline:.5em;border-radius:2em}
+.timer[data-stufe="2"] .status{background:var(--s);color:var(--auf-s);padding-inline:.5em}
+.timer[data-stufe="3"] .status{background:var(--s);color:var(--auf-s);padding-inline:.6em;border-radius:0;outline:max(2px,.07em) solid var(--s);outline-offset:.12em}
+.timer[data-stufe="4"] .status{background:var(--s);color:var(--auf-s);padding-inline:.6em;border-radius:0}
+.notiz{min-height:1.35em;font-size:clamp(18px,2.1vw,40px);font-weight:550;color:var(--ink-2);line-height:1.25}
+.angaben{font-size:clamp(15px,1.45vw,27px);color:var(--ink-2);line-height:1.4}
+.angaben b{color:var(--ink);font-weight:650}
+.verl{display:inline-block;border:1.5px dashed currentColor;border-radius:6px;padding:0 .4em;color:var(--ink);font-weight:600}
+.steuerung{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;padding:12px 22px 18px}
+.steuerung .btn{min-height:50px;font-size:17px;padding:0 20px}
+.steuerung .haupt{min-width:168px}
+.steuerung .trenner{width:18px}
+
+/* Zifferblatt: rote Scheibe, die zur 0 hin kleiner wird. Der Rahmen zeigt die Warnstufe. */
+.gehaeuse{fill:#f8f9fa;stroke:none}
+.rahmen{fill:none;stroke:var(--rahmen);stroke-width:8;transition:stroke 1s var(--ease)}
+.timer[data-stufe="1"] .rahmen{stroke:var(--s);stroke-width:10}
+.timer[data-stufe="2"] .rahmen{stroke:var(--s);stroke-width:12;stroke-dasharray:34 12}
+.timer[data-stufe="3"] .rahmen,.timer[data-stufe="4"] .rahmen{stroke:var(--s);stroke-width:16}
+.scheibe{fill:none;stroke:#dc2f36;stroke-width:130}
+.kante{stroke:#9d1a20;stroke-width:3;stroke-linecap:round}
+.strich{stroke:#16202a;stroke-width:1.8}
+.strich.gross{stroke-width:4.5}
+.leseBogen{fill:none;stroke:#2443a6;stroke-width:6}
+.zahl{fill:#16202a;font-weight:650;text-anchor:middle;dominant-baseline:central;font-family:var(--font)}
+.einheit{fill:#5a6672;font:600 13px var(--font);text-anchor:end}
+.knopf{fill:#1d2733}
+.knopfRand{fill:none;stroke:#44505c;stroke-width:2}
+.kerbe{stroke:#f8f9fa;stroke-width:4;stroke-linecap:round}
+/* Fortschrittsbalken über die ganze Dauer */
+.balken{width:100%;height:clamp(8px,1.3vh,16px);border-radius:99px;background:var(--line);overflow:hidden}
+.balken i{display:block;height:100%;background:var(--s);transform-origin:left;transition:background-color 1s var(--ease)}
+/* Uhrzeit über der Endzeit */
+.zeiten{display:grid;justify-items:end;gap:.1em}
+.arbeit .uhrzeit{font-size:clamp(22px,2.9vw,54px);font-weight:550;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;color:var(--ink-2)}
+.uebersichtKopf .uhrzeit{font-size:22px;font-weight:650;margin-left:auto}
+.gesperrt .uebersichtKopf .uhrzeit,.gesperrt .uebersichtKopf h1{font-size:clamp(26px,2.9vw,54px)}
+/* Hoch- und Tiefstellung: verändert den Zeilenabstand nicht */
+sub,sup{font-size:.68em;line-height:0;position:relative;vertical-align:baseline}
+sub{bottom:-.28em}sup{top:-.48em}
+.formatLeiste{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vorschau{background:var(--sheet-2);border-radius:8px;padding:10px 12px;font-size:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.vorschau b{display:block;font-size:14px;color:var(--ink-2)}
+/* Notizen neben der Uhr */
+.digital>.info{width:100%;flex:0 1 auto;min-height:3.2em;overflow:auto;background:var(--sheet);border:1px solid var(--line-2);border-radius:12px;padding:.6em .8em;line-height:1.35}
+.info h2{font-size:.78em;letter-spacing:0;color:var(--ink-2);margin-bottom:.2em}
+.info p{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:550}
+@keyframes atmen{50%{opacity:.55}}
+@keyframes atmenStark{50%{opacity:.45;stroke-width:12}}
+.timer.laeuft[data-stufe="1"] .rahmen{animation:atmen 4s ease-in-out infinite}
+.timer.laeuft[data-stufe="2"] .rahmen{animation:atmen 3s ease-in-out infinite}
+.timer.laeuft[data-stufe="3"] .rahmen{animation:atmenStark 2s ease-in-out infinite}
+
+/* ---------- Übersicht ---------- */
+.uebersichtKopf{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.uebersichtKopf h1{font-size:26px}
+.breit{max-width:1500px}
+table.liste{width:100%;border-collapse:collapse;background:var(--sheet);border-radius:12px;overflow:hidden}
+.liste th{font-size:14px;text-align:left;color:var(--ink-2);font-weight:600;padding:12px 14px;border-bottom:1px solid var(--line-2)}
+.liste td{padding:14px;border-bottom:1px solid var(--line);vertical-align:middle}
+.liste tr:last-child td{border-bottom:0}
+.liste .gross{font-size:21px;font-weight:650;letter-spacing:-.015em;white-space:nowrap}
+.liste .akt{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.liste .stand{display:inline-flex;gap:7px;align-items:center;font-weight:600}
+.liste tr[data-stufe="1"] .stand{color:var(--s1)}
+.liste tr[data-stufe="2"] .stand{color:var(--s2)}
+.liste tr[data-stufe="3"] .stand,.liste tr[data-stufe="4"] .stand{color:var(--s3)}
+.leer{background:var(--sheet);border-radius:12px;padding:34px;display:grid;gap:16px;justify-items:start}
+
+/* ---------- Dialoge ---------- */
+dialog{border:0;border-radius:14px;padding:0;background:var(--sheet);color:var(--ink);width:min(640px,calc(100vw - 28px));max-height:calc(100dvh - 40px);box-shadow:0 18px 50px rgb(0 0 0/.35)}
+dialog.schmal{width:min(460px,calc(100vw - 28px))}
+dialog::backdrop{background:rgb(5 9 18/.62)}
+.dlg{padding:24px;display:grid;gap:17px}
+.dlg h2{font-size:21px}
+.dlg h3{margin:6px 0 0;font-size:16.5px;font-weight:650}
+.dlgFuss{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.verlauf{margin:0;padding:0;list-style:none}
+.verlauf li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.verlauf li:last-child{border:0}
+pre.format{margin:0;padding:13px;border-radius:8px;background:var(--sheet-2);font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ---------- Schüler- und Präsentationsmodus ---------- */
+.gesperrt .nurLehrer{display:none!important}
+.gesperrt .zifferblatt{width:min(40vw,74dvh)}
+.gesperrt .ziffern{font-size:min(12.6vw,40dvh)}
+.gesperrt .breit{max-width:none;padding-inline:clamp(20px,3vw,60px)}
+.gesperrt .liste td,.gesperrt .liste th{font-size:clamp(16px,1.6vw,28px)}
+.gesperrt .liste .gross{font-size:clamp(20px,2.4vw,44px)}
+#sperre{position:fixed;inset:0;z-index:50;cursor:none}
+#geheim{position:fixed;left:0;top:0;width:64px;height:64px;z-index:51;opacity:0;border:0;background:transparent;touch-action:none}
+.praesentation,.praesentation *{cursor:none!important}
+
+/* ---------- Schmale und hohe Bildschirme ---------- */
+@media (max-width:900px){
+  .einrichten{grid-template-columns:minmax(0,1fr);gap:8px}
+  .ergebnis{position:static}
+  .kopf{padding:8px 14px}
+}
+@media (min-width:1320px){.liste .akt{flex-wrap:nowrap}}
+@media (max-aspect-ratio:11/10){
+  main{min-height:auto;flex:1 0 auto}
+  .uhren{grid-template-columns:minmax(0,auto);grid-template-rows:auto auto;align-content:center;min-height:auto}
+  .zeiten{justify-items:start}
+  .arbeit .uhrzeit{font-size:clamp(20px,4.2vw,44px)}
+  .zifferblatt,.gesperrt .zifferblatt{width:min(74vw,46dvh);margin:auto}
+  .mitInfo .zifferblatt,.gesperrt .mitInfo .zifferblatt{width:min(74vw,33dvh)}
+  .mitInfo .notiz:empty{min-height:0}
+  .digital{align-items:center;text-align:center;height:auto;margin:auto}
+  .digital>.info{text-align:left;font-size:clamp(17px,3vw,30px);overflow:visible}
+  .ziffern,.gesperrt .ziffern{font-size:min(21vw,24dvh)}
+  .arbeit h1{font-size:clamp(22px,4.6vw,48px)}
+  .arbeit .ende{font-size:clamp(20px,4.2vw,44px)}
+  .status{font-size:clamp(19px,4.4vw,42px)}
+  .notiz{font-size:clamp(17px,3.6vw,34px)}
+}
+@media (max-width:860px){
+  .liste thead{display:none}
+  .liste,.liste tbody{display:block}
+  .liste tr{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:14px;border-bottom:1px solid var(--line-2)}
+  .liste td{display:block;padding:2px 0;border:0}
+  .liste td.ganz{grid-column:1/-1}
+  .liste .akt{justify-content:flex-start}
+}
+@media (max-width:560px){
+  .steuerung .btn{flex:1 1 44%;padding:0 10px}
+  .steuerung .trenner{display:none}
+  /* Handy: Werkzeuge nur als Symbole, Text bleibt für Screenreader erhalten */
+  .kopf .werkzeuge{margin-left:0}
+  .kopf .werkzeuge button{font-size:0;gap:0;padding:0 11px}
+  .kopf .werkzeuge svg{width:21px;height:21px}
+  .zifferblatt,.gesperrt .zifferblatt{width:min(70vw,38dvh)}
+  .steuerung{gap:8px;padding:8px 14px 14px}.steuerung .btn{min-height:46px}
+}
+@media (max-height:620px) and (min-aspect-ratio:11/10){
+  .steuerung{padding:6px 16px 10px}.steuerung .btn{min-height:42px;font-size:15.5px}
+  .zifferblatt{width:min(36vw,54dvh)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ---------- Druck ---------- */
+#druck{display:none}
+@media print{
+  @page{margin:18mm}
+  html,body{background:#fff!important;color:#000!important;height:auto;min-height:0}
+  body>*:not(#druck){display:none!important}
+  #druck{display:block;font-size:15pt}
+  #druck h1{font-size:30pt;margin-bottom:8mm}
+  #druck table{width:100%;border-collapse:collapse}
+  #druck th,#druck td{text-align:left;padding:3.2mm 2mm;border-bottom:.4pt solid #777;vertical-align:top}
+  #druck td{white-space:pre-wrap}
+  #druck .einzel th{width:38%;font-weight:600}
+  #druck .einzel .wichtig td{font-size:26pt;font-weight:700}
+  #druck .mehrere{font-size:12pt}
+}
+</style>
+</head>
+<body>
+
+<!-- Symbole: ein Satz, gleiche Strichstärke -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-uhr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-sand" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></symbol>
+  <symbol id="i-dreieck" viewBox="0 0 24 24"><path d="M12 3.5 22 20.5H2zM12 10v4.5M12 17.4v.1"/></symbol>
+  <symbol id="i-achteck" viewBox="0 0 24 24"><path d="M8 2.5h8L21.5 8v8L16 21.5H8L2.5 16V8zM12 7v6M12 16.4v.1"/></symbol>
+  <symbol id="i-stopp" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="m8.5 8.5 7 7M15.5 8.5l-7 7"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-start" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-zurueck" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10A8 8 0 1 1 4 14"/></symbol>
+  <symbol id="i-buch" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.600v.1"/></symbol>
+  <symbol id="i-ton" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-stumm" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></symbol>
+  <symbol id="i-regler" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-druck" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></symbol>
+  <symbol id="i-voll" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-auge" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></symbol>
+  <symbol id="i-schloss" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-fenster" viewBox="0 0 24 24"><path d="M13 5H4v14h15v-8M15 3h6v6M21 3l-9 9"/></symbol>
+  <symbol id="i-notiz" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19zM14 6.500 17.500 10"/></symbol>
+  <symbol id="i-liste" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.500 6v.1M4.500 12v.1M4.500 18v.1"/></symbol>
+</svg>
+
+<header class="kopf nurLehrer">
+  <strong>Klausurtimer</strong>
+  <nav aria-label="Ansichten">
+    <button data-ansicht="einrichten">Einrichten</button>
+    <button data-ansicht="timer">Timer</button>
+    <button data-ansicht="uebersicht">Übersicht <span id="anzahl"></span></button>
+  </nav>
+  <div class="werkzeuge">
+    <button id="btnSchueler" title="Nur Zeit und Hinweise zeigen, ohne Bedienung"><svg class="i"><use href="#i-auge"/></svg>Schülermodus</button>
+    <button id="btnPraes" title="Vollbild, alle Klicks gesperrt"><svg class="i"><use href="#i-schloss"/></svg>Präsentation</button>
+    <button id="btnFenster" title="Schüleransicht in einem zweiten Fenster für den Beamer"><svg class="i"><use href="#i-fenster"/></svg>Beamerfenster</button>
+    <button id="btnTon"></button>
+    <button id="btnEinst"><svg class="i"><use href="#i-regler"/></svg>Einstellungen</button>
+  </div>
+</header>
+
+<main>
+  <!-- ========== Einrichten ========== -->
+  <section id="v-einrichten" class="seite nurLehrer" hidden>
+    <div class="einrichten">
+      <form id="formular" autocomplete="off">
+        <h1>Klausur oder Klassenarbeit einrichten</h1>
+        <div class="gruppe">
+          <div class="reihe">
+            <label class="feld"><span>Stufe / Jahrgang</span><select id="fStufe"></select></label>
+            <label class="feld"><span>Fach</span><select id="fFach" disabled></select></label>
+            <label class="feld" id="wKurs" hidden><span>Kursart</span><select id="fKurs"></select></label>
+          </div>
+          <label class="feld" id="wAnderes" hidden><span>Name des Fachs</span><input type="text" id="fAnderes" maxlength="40" placeholder="z. B. Latein"></label>
+          <div id="kursHinweis" class="klein" hidden></div>
+          <label class="feld"><span>Raum (optional)</span><input type="text" id="fRaum" maxlength="30" list="raumListe"><datalist id="raumListe"></datalist></label>
+        </div>
+
+        <div class="gruppe" id="gDauer" hidden>
+          <h2>Dauer</h2>
+          <div id="wSek1" class="feld">
+            <div class="wahl" id="schnell" role="group" aria-label="Schnellwahl der Dauer"></div>
+            <label class="feld"><span id="reglerText">45 bis 90 Minuten in 5-Minuten-Schritten</span><input type="range" id="fRegler"></label>
+          </div>
+          <label class="feld"><span>Dauer in Minuten (überschreibbar)</span>
+            <span class="mitEinheit"><input type="number" id="fDauer" min="1" max="600" step="1" inputmode="numeric"> Minuten
+              <button type="button" class="btn klein leise" id="btnVorschlag" hidden></button></span></label>
+          <div id="zusatz"></div>
+          <div id="orga" hidden>
+            <label class="schalter"><input type="checkbox" id="fHoer"><span>Hör-/Sehverstehen (+15 Min. Orga)</span></label>
+            <label class="schalter"><input type="checkbox" id="fNach"><span>Nachschreiber/sehr wenige Schreibende (keine Orga-Zeit)</span></label>
+          </div>
+        </div>
+
+        <div class="gruppe" id="gLese" hidden>
+          <h2>Lesephase</h2>
+          <label class="schalter"><input type="checkbox" id="fLese"><span>Lesephase zu Beginn anzeigen<br><span class="klein">Der Timer läuft dabei normal weiter. Die Lesephase ist Teil der Dauer.</span></span></label>
+          <label class="feld" id="wLese" hidden><span id="leseText"></span><span class="mitEinheit"><input type="number" id="fLeseMin" min="1" step="1" inputmode="numeric"> Minuten</span></label>
+        </div>
+
+        <div class="gruppe" id="gInfo" hidden>
+          <h2>Hilfen und Hinweise</h2>
+          <label class="feld"><span>Notizen (optional)</span><textarea id="fInfo" maxlength="600" placeholder="z. B. erlaubte Hilfsmittel, Tipps, Vokabelhilfen"></textarea></label>
+          <label class="schalter"><input type="checkbox" id="fInfoZeigen" checked><span>Für Schüler:innen anzeigen<br><span class="klein">Erscheint groß neben dem Timer, auch im Beamerfenster. Ausgeschaltet siehst nur du den Text im Lehrermodus.</span></span></label>
+        </div>
+      </form>
+
+      <aside class="ergebnis" aria-live="polite">
+        <h2 id="eTitel"></h2>
+        <div id="eWerte">
+          <div class="dauer" id="eDauer"></div>
+        </div>
+        <div class="formel" id="eFormel"></div>
+        <div id="eHinweise" style="display:grid;gap:10px"></div>
+        <label class="schalter" id="wBestaetigt" hidden><input type="checkbox" id="fBestaetigt"><span>Diese Dauer trotzdem verwenden</span></label>
+        <div id="eEnde" class="klein" aria-live="off"></div>
+        <button class="btn haupt start" id="btnStart"><svg class="i"><use href="#i-start"/></svg>Start</button>
+        <div class="neben">
+          <button class="btn klein" id="btnBereit">Nur bereitstellen</button>
+          <button class="btn klein" id="btnDruckE"><svg class="i"><use href="#i-druck"/></svg>Drucken</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ========== Timer ========== -->
+  <section id="v-timer" class="timer" hidden>
+    <div class="arbeit"><h1 id="tTitel"></h1><div class="zeiten"><div class="uhrzeit" id="tUhrzeit"></div><div class="ende" id="tEnde"></div></div></div>
+    <div class="uhren">
+      <svg class="zifferblatt" id="zifferblatt" viewBox="-220 -220 440 440" role="img" aria-label="Zifferblatt mit der verbleibenden Zeit"></svg>
+      <div class="digital">
+        <div class="status" id="tStatus" role="status"></div>
+        <div class="ziffern" id="tZiffern" role="timer" aria-live="off"></div>
+        <div class="balken" aria-hidden="true"><i id="tBalken"></i></div>
+        <div class="notiz" id="tNotiz" role="status"></div>
+        <div class="angaben" id="tAngaben"></div>
+        <div class="info" id="tInfo" hidden><h2 id="tInfoT"></h2><p id="tInfoP"></p></div>
+      </div>
+    </div>
+    <div class="steuerung nurLehrer">
+      <button class="btn haupt" id="btnLauf"></button>
+      <button class="btn" id="btnPlus"><svg class="i"><use href="#i-plus"/></svg>5 Minuten</button>
+      <button class="btn" id="btnReset"><svg class="i"><use href="#i-zurueck"/></svg>Zurücksetzen</button>
+      <span class="trenner"></span>
+      <button class="btn" id="btnInfo"><svg class="i"><use href="#i-notiz"/></svg>Notizen</button>
+      <button class="btn leise" id="btnVerlauf"><svg class="i"><use href="#i-liste"/></svg>Verlauf</button>
+      <button class="btn leise" id="btnDruckT"><svg class="i"><use href="#i-druck"/></svg>Drucken</button>
+      <button class="btn leise" id="btnVoll"><svg class="i"><use href="#i-voll"/></svg>Vollbild</button>
+    </div>
+  </section>
+
+  <!-- ========== Übersicht ========== -->
+  <section id="v-uebersicht" class="seite breit" hidden>
+    <div class="uebersichtKopf"><h1>Laufende Klausuren und Arbeiten</h1><div class="uhrzeit" id="uUhrzeit"></div>
+      <div class="wahl nurLehrer"><button class="btn" id="btnNeu"><svg class="i"><use href="#i-plus"/></svg>Weitere einrichten</button>
+      <button class="btn" id="btnDruckU"><svg class="i"><use href="#i-druck"/></svg>Drucken</button></div></div>
+    <div id="uInhalt"></div>
+  </section>
+</main>
+
+<!-- ========== Dialoge ========== -->
+<dialog id="dFrage" class="schmal" aria-labelledby="dFrageT"><div class="dlg">
+  <h2 id="dFrageT"></h2><p id="dFrageP"></p>
+  <div class="dlgFuss"><button class="btn" data-zu autofocus>Abbrechen</button><button class="btn haupt" id="dFrageJa"></button></div>
+</div></dialog>
+
+<dialog id="dVerlauf" aria-labelledby="dVerlaufT"><div class="dlg">
+  <h2 id="dVerlaufT">Dauer und Verlauf</h2><p id="dVerlaufS"></p><ul class="verlauf" id="dVerlaufL"></ul>
+  <div class="dlgFuss"><button class="btn" id="btnPlusWeg">Letzte Verlängerung zurücknehmen</button><button class="btn" data-zu>Schließen</button></div>
+</div></dialog>
+
+<dialog id="dInfo" aria-labelledby="dInfoT"><div class="dlg">
+  <h2 id="dInfoT">Notizen zur Klausur</h2>
+  <label class="feld"><span>Notizen (optional)</span><textarea id="nInfo" maxlength="600" placeholder="z. B. erlaubte Hilfsmittel, Tipps, Vokabelhilfen"></textarea></label>
+          <label class="schalter"><input type="checkbox" id="nInfoZeigen" checked><span>Für Schüler:innen anzeigen<br><span class="klein">Erscheint groß neben dem Timer, auch im Beamerfenster. Ausgeschaltet siehst nur du den Text im Lehrermodus.</span></span></label>
+  <div class="dlgFuss"><button class="btn" data-zu>Abbrechen</button><button class="btn haupt" id="btnInfoJa">Übernehmen</button></div>
+</div></dialog>
+
+<dialog id="dSchueler" class="schmal" aria-labelledby="dSchuelerT"><div class="dlg">
+  <h2 id="dSchuelerT"></h2><p id="dSchuelerP"></p>
+  <p><b>Zurück in den Lehrermodus:</b> <b>Strg + Umschalt + L</b> drücken (am Mac auch mit ⌘) oder die linke obere Ecke zwei Sekunden gedrückt halten.</p>
+  <div class="dlgFuss"><button class="btn" data-zu>Abbrechen</button><button class="btn haupt" id="dSchuelerJa">Umschalten</button></div>
+</div></dialog>
+
+<dialog id="dEinst" aria-labelledby="dEinstT"><div class="dlg">
+  <h2 id="dEinstT">Einstellungen</h2>
+  <h3>Darstellung</h3>
+  <div class="wahl" id="wahlTheme"><button class="btn" data-theme-wahl="dunkel">Dunkel (Beamer)</button><button class="btn" data-theme-wahl="hell">Hell</button></div>
+  <h3>Ton</h3>
+  <label class="schalter"><input type="checkbox" id="cTon"><span>Signale bei 30, 15, 5 und 1 Minute vor Ende und beim Ablauf</span></label>
+  <div class="wahl" id="wahlLaut"><button class="btn" data-laut="leise">Leise</button><button class="btn" data-laut="mittel">Mittel</button><button class="btn" data-laut="laut">Laut</button><button class="btn leise" id="btnProbe"><svg class="i"><use href="#i-ton"/></svg>Probe hören</button></div>
+  <h3>Warnschwellen</h3>
+  <div class="reihe" id="cSchwellen"></div>
+  <p class="klein" id="cSchwellenInfo"></p>
+  <div><button class="btn klein" id="btnSchwellenStd">Standardschwellen</button></div>
+  <h3>Zeiten aus der CLAUDE.md</h3>
+  <p class="klein">Die Datei wird nur in diesem Browser gelesen. Nach Änderungen an der CLAUDE.md bitte erneut einlesen.</p>
+  <div class="wahl"><button class="btn" id="btnDatei">CLAUDE.md auswählen</button><button class="btn leise" id="btnImportWeg">Import verwerfen</button></div>
+  <input type="file" id="cDatei" accept=".md,.txt,text/markdown,text/plain" hidden>
+  <div id="cBericht" role="status"></div>
+  <details><summary>Format anzeigen</summary><pre class="format" id="cFormat"></pre></details>
+  <div class="dlgFuss"><button class="btn haupt" data-zu>Fertig</button></div>
+</div></dialog>
+
+<div id="sperre" hidden></div>
+<button id="geheim" tabindex="-1" aria-label="Sperre aufheben: zwei Sekunden gedrückt halten" hidden></button>
+<section id="druck"></section>
+
+<script>
+"use strict";
+/* ======================================================================
+   1. REINE LOGIK (ohne Oberfläche)
+   ====================================================================== */
+const $ = id => document.getElementById(id);
+const MINUTE = 60000;
+
+/* „90+45“ -> [90,45], „---“ -> null, sonst undefined (ungültig) */
+function zelle(t) {
+  t = String(t).replace(/\s|\*/g, "");
+  if (/^[-–—]+$/.test(t)) return null;
+  return /^\d+(\+\d+)*$/.test(t) ? t.split("+").map(Number) : undefined;
+}
+const zeile = t => t.split("|").map(zelle);
+
+/* Alle gültigen Sek-II-Zeilen: eingebaute Tabelle, überschrieben durch CLAUDE.md-Import */
+function sek2Tabelle() {
+  const t = {};
+  for (const k in SEK2_ZEITEN) t[k] = zeile(SEK2_ZEITEN[k]);
+  return Object.assign(t, daten.imp?.sek2 || {});
+}
+/* Teile [Grundzeit, Zusatz …], null = gibt es nicht, undefined = kein Eintrag */
+function sek2Zeit(stufe, fach, kurs) {
+  const z = sek2Tabelle()[fach];
+  return z ? z[SEK2_SPALTEN.indexOf(stufe.startsWith("EF") ? stufe : stufe + " " + kurs)] : undefined;
+}
+function sek1Eintraege(jg) { return Object.assign({}, SEK1_ZEITEN[jg], daten.imp?.sek1?.[jg] || {}); }
+function sek1Zeit(jg, fach) {
+  const e = sek1Eintraege(jg), k = Object.keys(e).find(n => n.toLowerCase() === fach.trim().toLowerCase());
+  return k === undefined ? undefined : e[k];
+}
+/* Anzeige mit tiefgestellter Quartalszahl: EF1 -> EF₁, Q1,1 -> Q1₁ (intern bleibt die Schreibweise der CLAUDE.md) */
+const tief = t => t.replace(/\b(EF|Q[12],)([12])\b/g, (_, s, q) => s.replace(",", "") + "₁₂"[q - 1]);
+const istSek1 = s => /^\d+$/.test(s);
+
+/* Warnstufen zur geplanten Dauer. Absteigend, ohne Überschneidung, nie >= Dauer. */
+function warnstufen(dauer, s) {
+  const roh = [
+    dauer >= 90 ? { nr: 1, min: s.ersteMin, text: s.ersteMin === 60 ? "Letzte Stunde" : `Letzte ${s.ersteMin} Minuten` }
+                : { nr: 1, min: dauer * s.ersteProzent / 100, text: "Letzte Phase" },
+    dauer >= 45 ? { nr: 2, min: s.zweiteMin, text: `Letzte ${s.zweiteMin} Minuten` }
+                : { nr: 2, min: dauer * s.zweiteProzent / 100, text: "Schlussphase" },
+    { nr: 3, min: s.dritteMin, text: `Letzte ${s.dritteMin} Minuten` }
+  ].filter(x => x.min > 0 && x.min < dauer);
+  // Eine frühere Stufe entfällt, wenn eine spätere gleich früh oder früher beginnen würde.
+  return roh.filter((x, i) => roh.slice(i + 1).every(y => y.min < x.min));
+}
+
+/* Ein Lauf = eine Klausur. Die Restzeit folgt immer aus Zeitstempeln. */
+const verlaengert = l => l.ext.reduce((a, e) => a + e.min, 0);
+const gesamtMin = l => l.min + verlaengert(l);
+function restMs(l, jetzt) {
+  if (l.status === "bereit") return gesamtMin(l) * MINUTE;
+  return Math.max(0, l.ende - (l.status === "pause" ? l.pauseSeit : jetzt));
+}
+const restSek = (l, jetzt) => Math.ceil(restMs(l, jetzt) / 1000);
+
+/* Genau ein Zustand je Zeitpunkt: 0 normal, 1–3 Warnstufe, 4 abgelaufen */
+function zustand(l, sek) {
+  if (l.status !== "bereit" && sek <= 0) return { nr: 4, text: "Zeit abgelaufen" };
+  let z = { nr: 0, text: "Arbeitszeit" };
+  if (l.status === "bereit") return { nr: 0, text: "Bereit" };
+  for (const w of warnstufen(l.min, daten.cfg.schwellen)) if (sek <= w.min * 60) z = w;
+  return z;
+}
+function leseRest(l, sek) { // verbleibende Sekunden der Lesephase
+  return l.lese && l.status !== "bereit" ? Math.max(0, l.lese * 60 - (gesamtMin(l) * 60 - sek)) : 0;
+}
+function notiz(l, sek, stufe) {
+  if (l.status === "bereit" || sek <= 0) return "";
+  const lr = leseRest(l, sek);
+  if (lr > 0) return `Lesephase: noch ${mmss(lr)}`;
+  if (l.min > 20) {
+    if (sek <= 600 && sek > 540) return "Noch 10 Minuten – Abgabe vorbereiten";
+    if (sek <= 540 && stufe < 3) return "Abgabe vorbereiten";
+  }
+  const halb = gesamtMin(l) * 30;
+  if (sek <= halb && sek > halb - 120) return "Halbzeit";
+  return "";
+}
+
+const zwei = n => String(n).padStart(2, "0");
+const hms = s => `${zwei(Math.floor(s / 3600))}:${zwei(Math.floor(s / 60) % 60)}:${zwei(s % 60)}`;
+const mmss = s => `${Math.floor(s / 60)}:${zwei(s % 60)}`;
+const uhr = t => new Date(t).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+const uhrS = t => new Date(t).toLocaleTimeString("de-DE");
+
+/* CLAUDE.md lesen. Erkannt werden nur die dokumentierten Zeilenformate. */
+function leseClaudeMd(text) {
+  const r = { sek1: {}, sek2: {}, raeume: [], schwellen: {}, fehler: [], n1: 0, n2: 0 };
+  let abschnitt = "", imCode = false;
+  for (const roh of text.split(/\r?\n/)) {
+    if (/^\s*```/.test(roh)) { imCode = !imCode; continue; }
+    if (imCode) continue;
+    const kopf = roh.match(/^#+\s*(.+)/);
+    if (kopf) { abschnitt = kopf[1].toLowerCase(); continue; }
+    const punkt = roh.match(/^\s*[-*]\s+(.+)/);
+    if (!punkt) continue;
+    const z = punkt[1].replace(/\*\*|`/g, "").trim();
+    let m;
+    // Sek I: „Jahrgang 7 – Mathematik: 45 Minuten“
+    if ((m = z.match(/^(?:Jahrgang|Klasse|Jg\.?)\s*(\d+)\s*[–—-]\s*([^:]+):\s*(\d+)\s*(?:Min|$)/i))) {
+      const jg = +m[1], d = +m[3];
+      if (jg < 5 || jg > 10 || d < 1 || d > 600) r.fehler.push(z);
+      else { (r.sek1[jg] ??= {})[m[2].trim()] = d; r.n1++; }
+    // Sek II: „E, S8: 90 | 90 | …“ (zehn Spalten)
+    } else if ((m = z.match(/^(\w{1,4}(?:\s*\([^)]*\))?(?:\s*,\s*\w{1,4}(?:\s*\([^)]*\))?)*)\s*:\s*([^|]+(?:\|[^|]+)+)$/))) {
+      const zellen = zeile(m[2]);
+      if (zellen.length !== SEK2_SPALTEN.length || zellen.includes(undefined)) { r.fehler.push(z); continue; }
+      for (const teil of m[1].split(",")) {
+        const c = teil.match(/^\s*(\w+)\s*(?:\(\s*kein\s+(GK|LK)\s*\))?\s*$/);
+        if (!c) { r.fehler.push(teil.trim()); continue; }
+        r.sek2[c[1]] = zellen.map((v, i) => c[2] && SEK2_SPALTEN[i].endsWith(c[2]) ? null : v);
+        r.n2++;
+      }
+    } else if (/warnschwelle/.test(abschnitt)) {
+      const s = [[/^erste warnstufe.*?(\d+)\s*%/i, "ersteProzent"], [/^erste warnstufe.*?(\d+)\s*min/i, "ersteMin"],
+        [/^zweite warnstufe.*?(\d+)\s*%/i, "zweiteProzent"], [/^zweite warnstufe.*?(\d+)\s*min/i, "zweiteMin"],
+        [/^dritte warnstufe.*?(\d+)\s*min/i, "dritteMin"]].find(([re]) => re.test(z.replace(/\([^)]*\)/g, "")));
+      if (s) r.schwellen[s[1]] = +z.replace(/\([^)]*\)/g, "").match(s[0])[1]; else r.fehler.push(z);
+    } else if (/^räume|^raum/.test(abschnitt)) r.raeume.push(z);
+  }
+  return r;
+}
+
+/* ======================================================================
+   2. SPEICHER (nur lokal im Browser)
+   ====================================================================== */
+const SCHLUESSEL = "klausurtimer.v1";
+const leereDaten = () => ({ laeufe: [], cfg: { theme: "dunkel", ton: true, laut: "mittel", schwellen: { ...SCHWELLEN_STANDARD } }, imp: null });
+let daten = leereDaten(), rohStand = null, speicherOk = true;
+
+function laden() {
+  try {
+    const roh = localStorage.getItem(SCHLUESSEL);
+    if (roh === rohStand) return false;
+    rohStand = roh;
+    const d = roh ? JSON.parse(roh) : {}, l = leereDaten();
+    daten = { laeufe: (d.laeufe || []).map(x => ({ ...x, titel: tief(x.titel), stufe: tief(x.stufe) })), imp: d.imp || null, cfg: { ...l.cfg, ...d.cfg, schwellen: { ...l.cfg.schwellen, ...d.cfg?.schwellen } } };
+    return true;
+  } catch (e) { speicherOk = false; return false; }
+}
+/* Erst neu lesen, dann ändern: So überschreiben sich zwei Fenster nicht. */
+function aendern(fn) {
+  laden(); fn(daten);
+  try { rohStand = JSON.stringify(daten); localStorage.setItem(SCHLUESSEL, rohStand); } catch (e) { speicherOk = false; }
+  zeichnen();
+}
+/* Ansicht und Modus gelten je Fenster und überstehen das Neuladen. */
+const fenster = { ansicht: "einrichten", id: null, modus: "lehrer", zweit: false };
+function fensterMerken() { try { sessionStorage.setItem(SCHLUESSEL, JSON.stringify(fenster)); } catch (e) {} }
+
+const aktiver = () => daten.laeufe.find(l => l.id === fenster.id) || null;
+const laufVon = id => daten.laeufe.find(l => l.id === id);
+
+/* ======================================================================
+   3. TIMER-AKTIONEN
+   ====================================================================== */
+const merke = (l, text) => l.log.push({ t: Date.now(), text });
+
+function laufStarten(id) {
+  tonBereit();
+  aendern(() => {
+    const l = laufVon(id); if (!l || l.status !== "bereit") return;
+    l.status = "laeuft"; l.start = Date.now(); l.ende = l.start + gesamtMin(l) * MINUTE;
+    merke(l, `Start, Dauer ${l.min} Min.`);
+  });
+}
+function laufUmschalten(id) { // Start / Pause / Weiter
+  const l = laufVon(id); if (!l) return;
+  tonBereit();
+  if (l.status === "bereit") return laufStarten(id);
+  if (restMs(l, Date.now()) <= 0) return;
+  aendern(() => {
+    const l = laufVon(id), jetzt = Date.now();
+    if (l.status === "laeuft") { l.status = "pause"; l.pauseSeit = jetzt; merke(l, "Pause"); }
+    else { l.ende += jetzt - l.pauseSeit; l.status = "laeuft"; l.pauseSeit = null; merke(l, `Weiter, neues Ende ${uhr(l.ende)} Uhr`); }
+  });
+}
+function laufVerlaengern(id) {
+  tonBereit();
+  aendern(() => {
+    const l = laufVon(id), jetzt = Date.now(); if (!l) return;
+    if (l.status !== "bereit") {
+      // Nach dem Ablauf zählt die Verlängerung ab jetzt.
+      if (l.status === "laeuft" && l.ende < jetzt) l.ende = jetzt;
+      l.ende += VERLAENGERUNG * MINUTE;
+    }
+    l.ext.push({ t: jetzt, min: VERLAENGERUNG });
+    merke(l, `+${VERLAENGERUNG} Min. Verlängerung` + (l.status === "laeuft" ? `, neues Ende ${uhr(l.ende)} Uhr` : ""));
+  });
+}
+function verlaengerungZurueck(id) {
+  aendern(() => {
+    const l = laufVon(id); if (!l || !verlaengerungRuecknehmbar(l)) return;
+    const e = l.ext.pop(); if (l.status !== "bereit") l.ende -= e.min * MINUTE;
+    merke(l, `Verlängerung um ${e.min} Min. zurückgenommen` + (l.status === "laeuft" ? `, neues Ende ${uhr(l.ende)} Uhr` : ""));
+  });
+}
+const verlaengerungRuecknehmbar = l => l.ext.length > 0 && (l.status === "bereit" || restMs(l, Date.now()) > l.ext.at(-1).min * MINUTE);
+function laufZuruecksetzen(id) {
+  const l = laufVon(id); if (!l) return;
+  frage("Timer zurücksetzen?", `${l.titel}: Die Zeit beginnt wieder bei ${l.min} Minuten. Verlauf und Verlängerungen werden gelöscht.`, "Zurücksetzen", () =>
+    aendern(() => { const l = laufVon(id); if (l) Object.assign(l, { status: "bereit", start: null, ende: null, pauseSeit: null, ext: [], log: [] }); }));
+}
+function laufEntfernen(id) {
+  const l = laufVon(id);
+  frage("Aus der Übersicht entfernen?", `${l.titel}${l.raum ? ", Raum " + l.raum : ""}: Der Timer wird beendet und gelöscht.`, "Entfernen", () =>
+    aendern(d => { d.laeufe = d.laeufe.filter(x => x.id !== id); }));
+}
+
+/* ======================================================================
+   4. TON
+   ====================================================================== */
+let audio = null;
+const LAUT = { leise: .07, mittel: .2, laut: .5 };
+function tonBereit() {
+  try { audio ??= new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === "suspended") audio.resume(); } catch (e) {}
+}
+function klang(hz, beginn, laenge) {
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + beginn;
+  o.type = "sine"; o.frequency.value = hz;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(LAUT[daten.cfg.laut], t + .03); g.gain.exponentialRampToValueAtTime(.0001, t + laenge);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + laenge + .05);
+}
+function signal(min) { // 30: ein Ton, 15: zwei, 5: drei, 1: vier, 0: Schlussakkord
+  if (!daten.cfg.ton || !audio || audio.state !== "running") return;
+  if (min === 0) [659, 523, 392].forEach((h, i) => klang(h, i * .45, 1.8));
+  else for (let i = 0; i < { 30: 1, 15: 2, 5: 3, 1: 4 }[min]; i++) klang(587, i * .42, .7);
+}
+/* Signal, sobald die Restzeit eine Marke überschreitet. Verpasste Marken (> 90 s) bleiben stumm. */
+const letzteSek = {};
+function signaleSpielen(laeufe, jetzt) {
+  for (const l of laeufe) {
+    if (l.status !== "laeuft") { delete letzteSek[l.id]; continue; }
+    const sek = restSek(l, jetzt), alt = letzteSek[l.id];
+    letzteSek[l.id] = sek;
+    if (alt === undefined || alt <= sek) continue;
+    const marke = signalMarken(l.min).filter(m => alt > m * 60 && sek <= m * 60).pop();
+    if (marke !== undefined && (jetzt - (l.ende - marke * MINUTE)) < 90000) signal(marke);
+  }
+}
+const signalMarken = dauer => [...SIGNALE_MIN.filter(m => m < dauer), 0];
+
+/* ======================================================================
+   5. EINRICHTEN
+   ====================================================================== */
+const entwurf = { stufe: "", fach: "", kurs: "", manuell: null, aus: {}, hoer: false, nach: false };
+const ANDERES = "__anderes";
+const option = (wert, text, aus) => { const o = new Option(text, wert); o.disabled = !!aus; return o; };
+const knoten = (tag, klasse, text) => { const e = document.createElement(tag); if (klasse) e.className = klasse; if (text != null) e.textContent = text; return e; };
+function symbol(name) {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), u = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  s.setAttribute("class", "i"); s.setAttribute("aria-hidden", "true"); u.setAttribute("href", "#i-" + name); s.append(u); return s;
+}
+const mitSymbol = (e, name, text) => e.replaceChildren(symbol(name), text);
+
+function stufenFuellen() {
+  const s = $("fStufe"), g1 = document.createElement("optgroup"), g2 = document.createElement("optgroup");
+  g1.label = "Sekundarstufe I (Klassenarbeiten)"; g2.label = "Sekundarstufe II (Klausuren)";
+  for (const j of [5, 6, 7, 8, 9, 10]) g1.append(option(String(j), "Jahrgang " + j));
+  for (const x of ["EF1", "EF2", "Q1,1", "Q1,2", "Q2,1", "Q2,2"]) g2.append(option(x, tief(x)));
+  s.replaceChildren(option("", "Bitte wählen"), g1, g2);
+}
+function faecherFuellen() {
+  const s = $("fFach"), alt = entwurf.fach;
+  s.replaceChildren(option("", "Bitte wählen"));
+  s.disabled = !entwurf.stufe;
+  if (!entwurf.stufe) return;
+  if (istSek1(entwurf.stufe)) {
+    const namen = SEK1_FAECHER.filter(f => +entwurf.stufe >= f.ab).map(f => f.name);
+    for (const n of Object.keys(sek1Eintraege(entwurf.stufe))) if (!namen.some(x => x.toLowerCase() === n.toLowerCase())) namen.push(n);
+    namen.forEach(n => s.append(option(n, n)));
+    s.append(option(ANDERES, "Anderes Fach …"));
+  } else {
+    // Nur Fächer, die in dieser Stufe mindestens eine Kursart haben
+    const t = sek2Tabelle();
+    Object.keys(t).filter(k => entwurf.stufe.startsWith("EF") ? sek2Zeit(entwurf.stufe, k) !== null : ["GK", "LK"].some(x => sek2Zeit(entwurf.stufe, k, x)))
+      .sort((a, b) => (SEK2_NAMEN[a] || a).localeCompare(SEK2_NAMEN[b] || b, "de"))
+      .forEach(k => s.append(option(k, SEK2_NAMEN[k] ? `${SEK2_NAMEN[k]} · ${k}` : k)));
+  }
+  entwurf.fach = [...s.options].some(o => o.value === alt) ? alt : "";
+  s.value = entwurf.fach;
+}
+function kursFuellen() {
+  const q = entwurf.stufe.startsWith("Q") && entwurf.fach;
+  $("wKurs").hidden = !q; $("kursHinweis").hidden = true;
+  if (!q) { entwurf.kurs = ""; return; }
+  const gibt = k => !!sek2Zeit(entwurf.stufe, entwurf.fach, k), da = ["GK", "LK"].filter(gibt), fehlt = ["GK", "LK"].filter(k => !gibt(k));
+  if (!da.includes(entwurf.kurs)) entwurf.kurs = da.length === 1 ? da[0] : "";
+  $("fKurs").replaceChildren(option("", "Bitte wählen"), ...["GK", "LK"].map(k => option(k, gibt(k) ? k : k + " (gibt es nicht)", !gibt(k))));
+  $("fKurs").value = entwurf.kurs;
+  if (fehlt.length) {
+    $("kursHinweis").hidden = false;
+    $("kursHinweis").textContent = `${SEK2_NAMEN[entwurf.fach] || entwurf.fach} gibt es in ${tief(entwurf.stufe)} laut Tabelle nicht als ${fehlt.join(" oder ")}.`;
+  }
+}
+
+/* Fasst die Auswahl zusammen: Titel, Vorschlag, Aufschlüsselung, Fehler */
+function auswertung() {
+  const e = entwurf, sek1 = istSek1(e.stufe), a = { sek1, fertig: false, hinweise: [], teile: null, vorschlag: null, formel: "" };
+  a.fach = e.fach === ANDERES ? $("fAnderes").value.trim() : sek1 ? e.fach : SEK2_NAMEN[e.fach] || e.fach;
+  if (!e.stufe || !e.fach) { a.titel = "Stufe und Fach wählen"; return a; }
+  if (!a.fach) { a.titel = "Name des Fachs eingeben"; return a; }
+  if (e.stufe.startsWith("Q") && !e.kurs) { a.titel = "Kursart wählen"; return a; }
+  a.fertig = true;
+  a.titel = `${sek1 ? "Jahrgang " : ""}${tief(e.stufe)} – ${a.fach}${e.kurs ? " " + e.kurs : ""}`;
+  a.abi = e.stufe === "Q2,2";
+  if (sek1) { const z = sek1Zeit(e.stufe, a.fach); if (z) { a.vorschlag = z; } }
+  else {
+    a.teile = sek2Zeit(e.stufe, e.fach, e.kurs) || null;
+    if (a.teile) {
+      const glieder = [a.teile[0]], worte = [String(a.teile[0])];
+      a.teile.slice(1).forEach((z, i) => { if (!e.aus[i]) { glieder.push(z); worte.push(String(z)); } });
+      if (FREMDSPRACHEN.includes(e.fach) && e.hoer && !e.nach) { glieder.push(ORGA_MIN); worte.push(`${ORGA_MIN} (Orga)`); }
+      a.vorschlag = glieder.reduce((x, y) => x + y, 0);
+      a.formel = worte.length > 1 ? `${worte.join(" + ")} = ${a.vorschlag} Min.` : "";
+    }
+  }
+  a.dauer = e.manuell !== null ? e.manuell : a.vorschlag;
+  a.istManuell = e.manuell !== null && e.manuell !== a.vorschlag;
+  if (a.istManuell) a.formel = a.vorschlag ? `Manuell gewählt (Vorschlag: ${a.vorschlag} Min.)` : "Manuell gewählt";
+  a.gueltig = Number.isInteger(a.dauer) && a.dauer >= 1 && a.dauer <= 600;
+  a.ausserhalb = sek1 && a.gueltig && (a.dauer < SEK1_GRENZEN.min || a.dauer > SEK1_GRENZEN.max);
+  a.leseMax = a.gueltig ? Math.floor(a.dauer / 3) : 0;
+  return a;
+}
+let leseEigen = null; // vom Nutzer gesetzte Lesephase
+
+function einrichtenZeichnen() {
+  const e = entwurf, a = auswertung();
+  $("wAnderes").hidden = e.fach !== ANDERES;
+  $("raumListe").replaceChildren(...(daten.imp?.raeume || []).map(r => option(r, r)));
+  $("gDauer").hidden = $("gLese").hidden = $("gInfo").hidden = !a.fertig;
+  $("eTitel").textContent = a.titel;
+  const h = [];
+  const kasten = (art, icon, text) => { const k = knoten("div", "hinweis " + art); k.append(symbol(icon), knoten("div", "", text)); h.push(k); };
+
+  if (a.fertig) {
+    // Sek I: Schnellwahl und Regler
+    $("wSek1").hidden = !a.sek1;
+    $("gDauer").classList.toggle("pflicht", a.dauer == null);
+    for (const b of $("schnell").children) b.setAttribute("aria-pressed", String(+b.dataset.min === a.dauer));
+    const r = $("fRegler"); if (a.sek1 && a.gueltig) r.value = a.dauer;
+    if (document.activeElement !== $("fDauer")) $("fDauer").value = a.dauer ?? "";
+    $("btnVorschlag").hidden = !(a.istManuell && a.vorschlag);
+    $("btnVorschlag").textContent = `Vorschlag ${a.vorschlag} Min. übernehmen`;
+    // Zusatzzeiten (Sek II)
+    const extra = a.teile ? a.teile.slice(1) : [];
+    $("zusatz").replaceChildren(...extra.map((z, i) => {
+      const l = knoten("label", "schalter"), c = knoten("input"); c.type = "checkbox"; c.checked = !e.aus[i]; c.dataset.zusatz = i;
+      l.append(c, knoten("span", "", `Zusatzzeit +${z} Min. einrechnen`)); return l;
+    }));
+    $("orga").hidden = a.sek1 || !FREMDSPRACHEN.includes(e.fach);
+    $("fHoer").checked = e.hoer; $("fNach").checked = e.nach; $("fNach").disabled = !e.hoer;
+    // Lesephase: höchstens ein Drittel der Dauer
+    $("wLese").hidden = !$("fLese").checked;
+    $("leseText").textContent = `Länge der Lesephase (höchstens ${a.leseMax || "ein Drittel der"} Min.)`;
+    if (!a.leseMax) $("leseText").textContent = "Länge der Lesephase (höchstens ein Drittel der Dauer)";
+    $("fLeseMin").max = a.leseMax || "";
+    if (document.activeElement !== $("fLeseMin")) $("fLeseMin").value = a.leseMax ? Math.min(leseEigen ?? LESE_STANDARD, a.leseMax) : "";
+
+    if (a.abi) kasten("", "info", "Abiturbedingungen: In Q2₂ läuft die 1. Klausur wie im Abitur.");
+    const extraHinweis = SEK2_HINWEISE[`${e.fach} ${e.stufe}`];
+    if (extraHinweis && a.teile?.length > 1) kasten("", "info", extraHinweis);
+    if (a.vorschlag === null) kasten("warn", "dreieck", a.sek1
+      ? `Für Jahrgang ${e.stufe} – ${a.fach} ist keine Dauer hinterlegt.${a.dauer == null ? " Bitte eine Dauer von 45 bis 90 Minuten wählen." : ""}`
+      : "Für diese Kombination steht keine Zeit in der Tabelle. Bitte die Dauer von Hand eintragen.");
+    if (a.ausserhalb) kasten("warn", "dreieck", `${a.dauer} Min. liegt außerhalb der üblichen 45 bis 90 Minuten in der Sek I.`);
+    if (a.dauer != null && !a.gueltig) kasten("fehler", "achteck", "Start nicht möglich: Die Dauer muss eine ganze Zahl von 1 bis 600 Minuten sein.");
+    const lf = leseFehler(a); if (lf) kasten("fehler", "achteck", lf);
+  }
+  if (!speicherOk) kasten("warn", "dreieck", "Dieser Browser erlaubt kein lokales Speichern. Nach einem Neuladen wäre der Timer weg.");
+  $("eHinweise").replaceChildren(...h);
+  const d = $("eDauer"); d.replaceChildren();
+  if (a.fertig) { d.append(a.gueltig ? String(a.dauer) : "–"); d.append(knoten("small", "", "Minuten")); }
+  $("eFormel").textContent = a.fertig && a.gueltig ? a.formel : ""; $("eFormel").hidden = !$("eFormel").textContent;
+  $("wBestaetigt").hidden = !a.ausserhalb;
+  const ok = startbar(a);
+  $("btnStart").disabled = $("btnBereit").disabled = $("btnDruckE").disabled = !ok;
+  endeVorschau(a);
+}
+function leseFehler(a) {
+  if (!a.gueltig || !$("fLese").checked) return "";
+  const n = Number($("fLeseMin").value);
+  return Number.isInteger(n) && n >= 1 && n <= a.leseMax ? "" : `Start nicht möglich: Die Lesephase muss zwischen 1 und ${a.leseMax} Minuten liegen (höchstens ein Drittel der Dauer).`;
+}
+const startbar = a => a.fertig && a.gueltig && !leseFehler(a) && (!a.ausserhalb || $("fBestaetigt").checked);
+function endeVorschau(a = auswertung()) {
+  $("eEnde").textContent = a.fertig && a.gueltig ? `Bei Start jetzt: Ende um ${uhr(Date.now() + a.dauer * MINUTE)} Uhr` : "";
+}
+function neuerLauf() {
+  const a = auswertung(); if (!startbar(a)) return null;
+  return { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), titel: a.titel, stufe: (a.sek1 ? "Jahrgang " : "") + tief(entwurf.stufe),
+    fach: a.fach, kurs: entwurf.kurs, raum: $("fRaum").value.trim(), min: a.dauer, formel: a.istManuell ? "" : a.formel,
+    manuell: a.istManuell, vorschlag: a.vorschlag, abi: !!a.abi, lese: $("fLese").checked ? +$("fLeseMin").value : 0,
+    info: $("fInfo").value.trim(), infoZeigen: $("fInfoZeigen").checked,
+    status: "bereit", start: null, ende: null, pauseSeit: null, ext: [], log: [] };
+}
+function anlegen(starten) {
+  const l = neuerLauf(); if (!l) return;
+  aendern(d => d.laeufe.push(l));
+  fenster.id = l.id; if (starten) laufStarten(l.id);
+  entwurfLeeren(); gehe("timer");
+}
+function entwurfLeeren() {
+  Object.assign(entwurf, { stufe: "", fach: "", kurs: "", manuell: null, aus: {}, hoer: false, nach: false });
+  leseEigen = null; $("formular").reset(); $("fBestaetigt").checked = false; $("fStufe").value = ""; faecherFuellen(); kursFuellen();
+}
+/* Neue Auswahl verwirft alte Überschreibungen, damit keine falsche Dauer stehen bleibt. */
+function auswahlNeu() { entwurf.manuell = null; entwurf.aus = {}; entwurf.hoer = entwurf.nach = false; $("fBestaetigt").checked = false; }
+
+/* ======================================================================
+   6. TIMER-ANZEIGE
+   ====================================================================== */
+const STATUS_ICON = ["uhr", "sand", "dreieck", "achteck", "stopp"];
+const NS = "http://www.w3.org/2000/svg";
+function svg(tag, attr, text) { const e = document.createElementNS(NS, tag); for (const k in attr) e.setAttribute(k, attr[k]); if (text != null) e.textContent = text; return e; }
+const polar = (r, grad) => { const w = (grad - 90) * Math.PI / 180; return [r * Math.cos(w), r * Math.sin(w)]; };
+let blattStand = "";
+
+/* Skalen des Zifferblatts: [Minuten je Umdrehung, Schritt der Zahlen, Schritt der Striche].
+   Es gilt die kleinste Skala, in die die ganze Dauer passt. Sie bleibt während der Klausur gleich,
+   die Scheibe wird also nur kleiner. */
+const SKALEN = [[60, 5, 1], [90, 10, 2], [120, 10, 2], [180, 15, 5], [240, 20, 5], [300, 30, 5], [360, 30, 5], [420, 30, 10], [480, 60, 10], [600, 60, 10]];
+const skalaFuer = min => SKALEN.find(x => min <= x[0]) || [Math.ceil(min / 120) * 120, 120, 20];
+const GEGEN = "scale(-1 1) rotate(-90)"; // Start oben, Verlauf gegen den Uhrzeigersinn
+
+function blattBauen(l) {
+  const ges = gesamtMin(l), stand = [l.id, ges, l.lese].join();
+  if (stand === blattStand) return; blattStand = stand;
+  const [voll, zahlen, striche] = skalaFuer(ges), z = $("zifferblatt"), grad = m => -m / voll * 360;
+  const kasten = { x: -211, y: -211, width: 422, height: 422, rx: 48 };
+  z.replaceChildren(svg("rect", { class: "gehaeuse", ...kasten }), svg("rect", { class: "rahmen", ...kasten }),
+    svg("circle", { class: "scheibe", id: "zScheibe", r: 65, pathLength: 1, transform: GEGEN }));
+  const strich = (m, gross) => {
+    const [a, b] = polar(134, grad(m)), [c, d] = polar(gross ? 148 : 141, grad(m));
+    z.append(svg("line", { class: "strich" + (gross ? " gross" : ""), x1: a, y1: b, x2: c, y2: d }));
+  };
+  for (let m = 0; m < voll; m += striche) if (m % zahlen) strich(m, false);
+  for (let m = 0; m < voll; m += zahlen) {
+    strich(m, true);
+    const [x, y] = polar(173, grad(m)); z.append(svg("text", { class: "zahl", x, y, "font-size": voll > 100 ? 24 : 31 }, m));
+  }
+  if (l.lese) { // Lesephase: blauer Bogen am Beginn der Arbeitszeit
+    z.append(svg("circle", { class: "leseBogen", r: 133, pathLength: 1, transform: GEGEN,
+      "stroke-dasharray": `${l.lese / voll} 2`, "stroke-dashoffset": -(ges - l.lese) / voll }));
+  }
+  z.append(svg("text", { class: "einheit", x: 184, y: 194 }, "Minuten"), svg("line", { class: "kante", id: "zKante", x1: 0, y1: 0, x2: 0, y2: -130 }),
+    svg("circle", { class: "knopf", r: 27 }), svg("circle", { class: "knopfRand", r: 20 }), svg("line", { class: "kerbe", id: "zKerbe", x1: 0, y1: -11, x2: 0, y2: -22 }));
+}
+function blattStellen(l, sek) {
+  blattBauen(l);
+  const anteil = sek / (skalaFuer(gesamtMin(l))[0] * 60), dreh = `rotate(${-anteil * 360})`;
+  $("zScheibe").setAttribute("stroke-dasharray", `${anteil} 2`);
+  $("zKante").setAttribute("transform", dreh); $("zKerbe").setAttribute("transform", dreh);
+  $("tBalken").style.transform = `scaleX(${Math.min(1, sek / (gesamtMin(l) * 60))})`;
+}
+/* Hoch-/Tiefstellung und Pfeile in Notizen: H_2O, SO_4^2-, 10^-3, K_a, t_{1/2}, x^{n+1} */
+const HOCHTIEF = /([_^])(?:\{([^{}]+)\}|([+\-−]?\d+(?:[+\-−](?![\dA-Za-z>]))?|[+\-−](?![\w>])|[A-Za-z](?![A-Za-z])))/g;
+/* Pfeile: -> wird →, <=> wird ⇌, <-> wird ↔ */
+const pfeile = t => t.replace(/<=+>/g, "⇌").replace(/<-+>/g, "↔").replace(/-+>/g, "→");
+/* „ = “ wird nur in Reaktionsgleichungen zu ⇌ (N_2 + 3 H_2 = 2 NH_3), nicht in n = c · V.
+   Bedingungen: Leerzeichen um das =, beidseitig nur Formeln, dieselben Elemente auf beiden Seiten.
+   CH_2=CH_2 (ohne Leerzeichen) bleibt eine Doppelbindung. */
+const ELEMENT = "(?:A[cglmrstu]|B[aehikr]|C[adeflmnorsu]|D[bsy]|E[rsu]|F[elmr]|G[ade]|H[efgos]|I[nr]|Kr|L[airuv]|M[cdgnot]|N[abdehiop]|O[gs]|P[abdmortu]|R[abefghnu]|S[bcegimnr]|T[abcehilms]|Xe|Yb|Z[nr]|[BCFHIKNOPSUVWY])";
+const REAKTION = (() => {
+  const index = "(?:_?(?!1(?!\\d))\\d+|_\\{[^{}]+\\}|[₀-₉]+)?", teil = ELEMENT + index;
+  const ladung = "(?:\\^(?:\\{[^{}]+\\}|\\d*[+\\-−])|[²³⁴-⁹]?[⁺⁻])", zustand = "(?:\\s?\\((?:s|l|g|aq)\\))?";
+  const formel = `(?:(?:${teil}|\\((?:${teil})+\\)${index}|\\[(?:${teil}|\\((?:${teil})+\\)${index})+\\])+${ladung}?${zustand}|e${ladung})`;
+  const summe = `(?:\\d+\\s*)?${formel}(?:\\s+\\+\\s+(?:\\d+\\s*)?${formel})*`;
+  return new RegExp(`(?<![\\w(\\[{}^_·*/+\\-−]|[·*/+\\-−]\\s)(${summe})(\\s+)=(\\s+)(${summe})(?!\\s*[·*/+\\-−=]|[\\w(\\[{^_)])`, "g");
+})();
+const elemente = t => [...new Set(t.replace(/\((?:s|l|g|aq)\)/g, "").match(new RegExp(ELEMENT, "g")) || [])].sort();
+const gleichgewicht = text => text.split("\n").map(zeile => zeile.replace(REAKTION, (ganz, links, a, b, rechts) => { // jede Zeile für sich
+  const l = elemente(links), gleich = l.join() === elemente(rechts).join();
+  return gleich && (l.length > 1 || /[\^⁺⁻]/.test(ganz)) ? links + a + "⇌" + b + rechts : ganz;
+})).join("\n");
+function hochTief(roh) {
+  const text = gleichgewicht(roh), f = document.createDocumentFragment(); let i = 0;
+  for (const m of text.matchAll(HOCHTIEF)) {
+    f.append(pfeile(text.slice(i, m.index)), knoten(m[1] === "_" ? "sub" : "sup", "", (m[2] ?? m[3]).replace(/-/g, "−")));
+    i = m.index + m[0].length;
+  }
+  f.append(pfeile(text.slice(i))); return f;
+}
+/* Knöpfe und Vorschau unter einem Notizfeld */
+function formatLeiste(feld) {
+  const leiste = knoten("div", "formatLeiste"), schau = knoten("div", "vorschau");
+  const knopf = (zeichen, name, tag) => {
+    const b = knoten("button", "btn klein"); b.type = "button"; const x = knoten("span", "", "x"); x.append(knoten(tag, "", "2")); b.append(x, name);
+    b.addEventListener("click", () => {
+      const a = feld.selectionStart, wahl = feld.value.slice(a, feld.selectionEnd), neu = `${zeichen}{${wahl}}`;
+      if (feld.value.length - wahl.length + neu.length > feld.maxLength) return;
+      feld.focus();
+      if (!document.execCommand("insertText", false, neu)) feld.setRangeText(neu, a, a + wahl.length, "end"); // execCommand erhält „Widerrufen“
+      if (!wahl) feld.setSelectionRange(a + 2, a + 2); // Cursor zwischen die Klammern
+      zeigen();
+    });
+    return b;
+  };
+  const pfeilKnopf = (zeichen, name) => {
+    const b = knoten("button", "btn klein", `${zeichen} ${name}`); b.type = "button";
+    b.addEventListener("click", () => {
+      if (feld.value.length >= feld.maxLength) return;
+      feld.focus(); if (!document.execCommand("insertText", false, zeichen)) feld.setRangeText(zeichen, feld.selectionStart, feld.selectionEnd, "end");
+      zeigen();
+    });
+    return b;
+  };
+  const zeigen = () => { // nur zeigen, wenn die Anzeige von der Eingabe abweicht
+    const text = feld.value.trim(), f = hochTief(text);
+    schau.hidden = !f.querySelector("sub,sup") && f.textContent === text;
+    schau.replaceChildren(knoten("b", "", "Vorschau"), f);
+  };
+  leiste.append(knopf("_", "tiefstellen", "sub"), knopf("^", "hochstellen", "sup"), pfeilKnopf("→", "Reaktion"), pfeilKnopf("⇌", "Gleichgewicht"),
+    knoten("span", "klein", "Oder tippen: H_2O, SO_4^2-, x^{n+1}, -> für → und <=> für ⇌"));
+  feld.closest("label").after(leiste, schau);
+  feld.addEventListener("input", zeigen); feld.form?.addEventListener("reset", () => setTimeout(zeigen)); zeigen();
+}
+/* Notizen: Schrift so groß wie möglich, aber ohne Überlauf */
+function infoZeichnen(l) {
+  const e = $("tInfo"); e.hidden = !l.info || (gesperrt() && l.infoZeigen === false);
+  $("v-timer").classList.toggle("mitInfo", !e.hidden);
+  if (e.hidden) return;
+  setze($("tInfoT"), l.infoZeigen === false ? "Notizen (nur im Lehrermodus sichtbar)" : "Notizen"); if ($("tInfoP").dataset.stand !== l.info) { $("tInfoP").dataset.stand = l.info; $("tInfoP").replaceChildren(hochTief(l.info)); }
+  e.style.fontSize = "";
+  if (matchMedia("(max-aspect-ratio:11/10)").matches) return; // Hochformat: Seite wächst mit
+  let px = Math.max(18, Math.min(38, innerWidth * .021));
+  do e.style.fontSize = px + "px"; while (e.scrollHeight > e.clientHeight + 1 && --px >= 13);
+}
+const setze = (e, text) => { if (e.textContent !== text) e.textContent = text; };
+let statusStand = "";
+
+function dauerText(l) {
+  let t = l.formel ? l.formel : `${l.min} Min.`;
+  if (l.manuell) t += l.vorschlag ? ` (manuell, Vorschlag ${l.vorschlag} Min.)` : " (manuell gewählt)";
+  return t;
+}
+const endeText = (l, jetzt) => l.status === "bereit" ? `Ende bei Start jetzt: ${uhr(jetzt + restMs(l, jetzt))} Uhr`
+  : l.status === "pause" ? `Ende bei Weiter jetzt: ${uhr(jetzt + restMs(l, jetzt))} Uhr` : `Ende: ${uhr(l.ende)} Uhr`;
+
+function timerZeichnen(jetzt) {
+  const l = aktiver(); if (!l) return;
+  const sek = restSek(l, jetzt), z = zustand(l, sek), v = $("v-timer"), lr = leseRest(l, sek), pause = l.status === "pause";
+  v.dataset.stufe = z.nr;
+  v.classList.toggle("laeuft", l.status === "laeuft"); v.classList.toggle("pausiert", pause);
+  setze($("tTitel"), l.titel + (l.raum ? ` · Raum ${l.raum}` : ""));
+  setze($("tUhrzeit"), `Uhrzeit: ${uhr(jetzt)} Uhr`); setze($("tEnde"), endeText(l, jetzt));
+  setze($("tZiffern"), hms(sek));
+  blattStellen(l, sek);
+  // Pause zeigt die aktuelle Warnstufe weiter mit an
+  const icon = pause ? "pause" : lr > 0 && z.nr === 0 ? "buch" : STATUS_ICON[z.nr];
+  const text = pause ? "Pausiert" + (z.nr ? ` · ${z.text}` : "") : lr > 0 && z.nr === 0 ? "Lesephase" : z.text;
+  if (statusStand !== icon + text) { statusStand = icon + text; mitSymbol($("tStatus"), icon, text); }
+  // Während der Lesephase nicht jede Sekunde vorlesen lassen
+  $("tNotiz").setAttribute("aria-live", lr > 0 ? "off" : "polite");
+  setze($("tNotiz"), notiz(l, sek, z.nr));
+  const ext = verlaengert(l), st = [dauerText(l), ext, l.start, l.abi, l.lese].join();
+  if ($("tAngaben").dataset.stand !== st) {
+    $("tAngaben").dataset.stand = st;
+    const p = $("tAngaben"); p.replaceChildren("Dauer: ", knoten("b", "", dauerText(l)));
+    if (ext) p.append(" ", knoten("span", "verl", `+${ext} Min. Verlängerung`), ` = ${gesamtMin(l)} Min.`);
+    const zusatz = [l.start && `Start: ${uhr(l.start)} Uhr`, l.lese && `Lesephase: ${l.lese} Min.`, l.abi && "Abiturbedingungen"].filter(Boolean).join(" · ");
+    if (zusatz) p.append(knoten("br"), zusatz);
+  }
+  const abgelaufen = z.nr === 4, knopf = l.status === "bereit" ? ["start", "Start"] : pause ? ["start", "Weiter"] : ["pause", "Pause"], b = $("btnLauf");
+  if (b.dataset.stand !== knopf[1]) { b.dataset.stand = knopf[1]; mitSymbol(b, ...knopf); }
+  b.disabled = abgelaufen; $("btnReset").disabled = l.status === "bereit" && !ext;
+  document.title = `${hms(sek)} · ${l.titel}`;
+}
+
+/* ======================================================================
+   7. ÜBERSICHT
+   ====================================================================== */
+function uebersichtBauen() {
+  const ziel = $("uInhalt");
+  if (!daten.laeufe.length) {
+    const k = knoten("div", "leer"); k.append(knoten("p", "", "Noch keine Klausur oder Klassenarbeit angelegt. Mehrere Arbeiten laufen hier nebeneinander, jeweils mit Raum und Endzeit."));
+    ziel.replaceChildren(k); return;
+  }
+  const t = knoten("table", "liste"), kopf = t.createTHead().insertRow(), tb = t.createTBody();
+  ["Raum", "Klausur / Arbeit", "Dauer", "Ende", "Restzeit", "Stand"].forEach(x => { const h = knoten("th", "", x); h.scope = "col"; kopf.append(h); });
+  const ha = knoten("th", "nurLehrer"); ha.append(knoten("span", "", "Aktionen")); ha.style.textAlign = "right"; kopf.append(ha);
+  for (const l of daten.laeufe) {
+    const r = tb.insertRow(); r.dataset.id = l.id;
+    const z = (k, text) => { const c = r.insertCell(); c.className = k; if (text != null) c.textContent = text; return c; };
+    z("gross", l.raum || "–"); z("gross", l.titel).style.whiteSpace = "normal";
+    const ext = verlaengert(l); z("ganz", dauerText(l) + (ext ? `, +${ext}\u00a0Min. Verlängerung` : ""));
+    z("gross f-ende"); z("gross f-rest"); z("ganz f-stand").append(knoten("span", "stand"));
+    const a = z("ganz nurLehrer"), w = knoten("div", "akt"); a.append(w);
+    [["zeigen", "Anzeigen"], ["lauf", l.status === "bereit" ? "Start" : l.status === "pause" ? "Weiter" : "Pause"], ["plus", "+5 Min."], ["weg", "Entfernen"]].forEach(([x, text]) => {
+      const b = knoten("button", "btn klein", text); b.dataset.akt = x; b.setAttribute("aria-label", `${text}: ${l.titel}`); w.append(b);
+    });
+  }
+  ziel.replaceChildren(t);
+}
+function uebersichtStellen(jetzt) {
+  setze($("uUhrzeit"), `Uhrzeit: ${uhr(jetzt)} Uhr`);
+  for (const r of $("uInhalt").querySelectorAll("tr[data-id]")) {
+    const l = laufVon(r.dataset.id); if (!l) continue;
+    const sek = restSek(l, jetzt), z = zustand(l, sek), pause = l.status === "pause";
+    r.dataset.stufe = z.nr;
+    setze(r.querySelector(".f-ende"), l.status === "laeuft" ? uhr(l.ende) + " Uhr" : pause ? "pausiert" : "–");
+    setze(r.querySelector(".f-rest"), hms(sek));
+    const s = r.querySelector(".stand"), text = pause ? "Pausiert" : z.text;
+    if (s.dataset.t !== text) { s.dataset.t = text; mitSymbol(s, pause ? "pause" : STATUS_ICON[z.nr], text); }
+    r.querySelector("[data-akt=lauf]").disabled = z.nr === 4;
+  }
+  document.title = "Übersicht · Klausurtimer";
+}
+
+/* ======================================================================
+   8. MODI, NAVIGATION, DIALOGE
+   ====================================================================== */
+const gesperrt = () => fenster.modus !== "lehrer";
+function gehe(ansicht) { fenster.ansicht = ansicht; fensterMerken(); zeichnen(); window.scrollTo(0, 0); }
+function modusSetzen(m) {
+  fenster.modus = m;
+  if (m === "lehrer") { if (location.hash) history.replaceState(null, "", location.pathname + location.search); }
+  else { document.querySelectorAll("dialog[open]").forEach(d => d.close()); document.activeElement?.blur(); }
+  fensterMerken(); zeichnen();
+}
+function vollbild(an) {
+  try {
+    if (an === undefined) an = !document.fullscreenElement;
+    (an ? document.documentElement.requestFullscreen?.() : document.fullscreenElement && document.exitFullscreen())?.catch?.(() => {});
+  } catch (e) {}
+}
+function modusFrage(m) {
+  const p = m === "praesentation";
+  $("dSchuelerT").textContent = p ? "Präsentationsmodus starten?" : "In den Schülermodus wechseln?";
+  $("dSchuelerP").textContent = p ? "Vollbild ohne Bedienelemente. Alle Klicks und Tasten sind gesperrt." : "Sichtbar bleiben nur Zeit, Fortschritt, Fach, Stufe und Hinweise.";
+  $("dSchuelerJa").onclick = () => { modusSetzen(m); if (p) vollbild(true); };
+  $("dSchueler").showModal();
+}
+function frage(titel, text, ja, aktion) {
+  $("dFrageT").textContent = titel; $("dFrageP").textContent = text; $("dFrageJa").textContent = ja;
+  $("dFrageJa").onclick = () => { $("dFrage").close(); aktion(); };
+  if (!$("dFrage").open) $("dFrage").showModal();
+}
+function verlaufZeichnen() {
+  const l = aktiver(); if (!l) return;
+  const ext = verlaengert(l);
+  $("dVerlaufS").textContent = `${l.titel}: ${dauerText(l)}${ext ? ` ${l.ext.map(e => "+ " + e.min).join(" ")} Min. Verlängerung = ${gesamtMin(l)} Min.` : ""}`;
+  $("dVerlaufL").replaceChildren(...(l.log.length ? l.log.map(e => { const li = knoten("li"); li.append(knoten("span", "", uhrS(e.t)), knoten("span", "", e.text)); return li; }) : [knoten("p", "klein", "Noch nicht gestartet.")]));
+  $("btnPlusWeg").hidden = !verlaengerungRuecknehmbar(l);
+}
+
+/* Einstellungen */
+const SCHWELLEN_FELDER = [["ersteMin", "1. Stufe ab 90 Min. Dauer", "Min. vor Ende"], ["ersteProzent", "1. Stufe unter 90 Min. Dauer", "% der Dauer"],
+  ["zweiteMin", "2. Stufe", "Min. vor Ende"], ["zweiteProzent", "2. Stufe unter 45 Min. Dauer", "% der Dauer"], ["dritteMin", "3. Stufe", "Min. vor Ende"]];
+const FORMAT_HILFE = `## Sekundarstufe I: Klausurlängen variieren (45–90 Minuten)
+- Jahrgang 7 – Mathematik: 45 Minuten
+
+## Sekundarstufe II: Klausurzeiten
+(EF1 | EF2 | Q1,1 GK | Q1,1 LK | Q1,2 GK | Q1,2 LK | Q2,1 GK | Q2,1 LK | Q2,2 GK | Q2,2 LK)
+- D: 90 | 90 | 135 | 180 | 135 | 180 | 180 | 225 | 225+30 | 285+30
+
+## Warnschwellen
+- Erste Warnstufe: 60 Minuten
+- Erste Warnstufe bei kurzen Dauern: 40 %
+- Zweite Warnstufe: 15 Minuten
+- Zweite Warnstufe bei kurzen Dauern: 25 %
+- Dritte Warnstufe: 5 Minuten
+
+## Räume
+- B 204`;
+function einstellungenZeichnen() {
+  const c = daten.cfg;
+  document.querySelectorAll("[data-theme-wahl]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeWahl === c.theme)));
+  document.querySelectorAll("[data-laut]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.laut === c.laut)));
+  $("cTon").checked = c.ton;
+  for (const [k] of SCHWELLEN_FELDER) { const f = $("s-" + k); if (document.activeElement !== f) f.value = c.schwellen[k]; }
+  const bsp = d => `${d} Min.: ${warnstufen(d, c.schwellen).map(w => Math.round(w.min * 10) / 10).join(" / ").replace(/\./g, ",")}`;
+  $("cSchwellenInfo").textContent = `So wirken die Schwellen (Minuten vor Ende): ${[45, 60, 90, 285].map(bsp).join(" · ")}`;
+  $("btnImportWeg").hidden = !daten.imp;
+  if (!$("cBericht").textContent && daten.imp) bericht("", "info", `Aktiv: ${daten.imp.kurz}, eingelesen am ${new Date(daten.imp.t).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" })}.`);
+}
+function bericht(art, icon, text) { const k = knoten("div", "hinweis " + art); k.append(symbol(icon), knoten("div", "", text)); $("cBericht").replaceChildren(k); }
+function importieren(text) {
+  const r = leseClaudeMd(text), nS = Object.keys(r.schwellen).length, summe = r.n1 + r.n2 + nS + r.raeume.length;
+  const rest = r.fehler.length ? ` Nicht verstanden: ${r.fehler.slice(0, 4).map(f => `„${f.slice(0, 70)}“`).join(", ")}${r.fehler.length > 4 ? " …" : ""}.` : "";
+  if (!summe) { bericht("warn", "dreieck", "Keine Timer-Angaben in dieser Datei gefunden. Es gelten weiter die eingebauten Zeiten." + rest); return; }
+  const kurz = `${r.n1} Zeiten Sek I, ${r.n2} Fächer Sek II, ${nS} Schwellen, ${r.raeume.length} Räume`;
+  aendern(d => { d.imp = { sek1: r.sek1, sek2: r.sek2, raeume: r.raeume, kurz, t: Date.now() }; Object.assign(d.cfg.schwellen, r.schwellen); });
+  faecherFuellen(); kursFuellen(); zeichnen();
+  bericht(rest ? "warn" : "", rest ? "dreieck" : "info", `Übernommen: ${kurz}.${rest}`);
+}
+
+/* Druckansicht: Einzelblatt oder Liste */
+function druckBauen() {
+  const d = $("druck"), leer = "____ : ____ Uhr"; d.replaceChildren();
+  const ans = l => l.status === "bereit" ? [leer, leer] : [uhr(l.start) + " Uhr", l.status === "pause" ? "pausiert" : uhr(l.ende) + " Uhr"];
+  if (fenster.ansicht === "uebersicht") {
+    d.append(knoten("h1", "", "Klausuren und Klassenarbeiten")); const t = knoten("table", "mehrere"), k = t.createTHead().insertRow(), b = t.createTBody();
+    ["Raum", "Klausur / Arbeit", "Dauer", "Start", "Ende"].forEach(x => k.append(knoten("th", "", x)));
+    for (const l of daten.laeufe) { const r = b.insertRow(); [l.raum || "–", l.titel, `${gesamtMin(l)} Min.`, ...ans(l)].forEach(x => r.insertCell().textContent = x); }
+    d.append(t); return;
+  }
+  const l = fenster.ansicht === "timer" ? aktiver() : neuerLauf(); if (!l) return;
+  const [s, e] = ans(l), ext = verlaengert(l), t = knoten("table", "einzel"), b = t.createTBody();
+  d.append(knoten("h1", "", l.titel));
+  [["Stufe", l.stufe], ["Fach", l.fach], l.kurs && ["Kursart", l.kurs], l.raum && ["Raum", l.raum], ["Dauer", dauerText(l)],
+   ext && ["Verlängerung", `${l.ext.map(x => `+${x.min} Min. (${uhr(x.t)} Uhr)`).join(", ")}, gesamt ${gesamtMin(l)} Min.`],
+   l.lese && ["Lesephase", `${l.lese} Min. (in der Dauer enthalten)`], l.abi && ["Hinweis", "Abiturbedingungen"], l.info && l.infoZeigen !== false && ["Notizen", hochTief(l.info)], ["Start", s, 1], ["Ende", e, 1]]
+    .filter(Boolean).forEach(([x, y, w]) => { const r = b.insertRow(); if (w) r.className = "wichtig"; r.append(knoten("th", "", x)); r.insertCell().append(y); });
+  d.append(t);
+}
+
+/* ======================================================================
+   9. ZEICHNEN UND TAKT
+   ====================================================================== */
+function zeichnen() {
+  document.documentElement.dataset.theme = daten.cfg.theme;
+  if (!aktiver()) fenster.id = daten.laeufe.at(-1)?.id ?? null;
+  if (fenster.ansicht === "timer" && !fenster.id) fenster.ansicht = gesperrt() ? "uebersicht" : "einrichten";
+  if (gesperrt() && fenster.ansicht === "einrichten") fenster.ansicht = fenster.id ? "timer" : "uebersicht";
+  for (const v of ["einrichten", "timer", "uebersicht"]) $("v-" + v).hidden = v !== fenster.ansicht;
+  document.querySelectorAll(".kopf [data-ansicht]").forEach(b => {
+    b.dataset.ansicht === fenster.ansicht ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
+    if (b.dataset.ansicht === "timer") b.hidden = !fenster.id;
+  });
+  $("anzahl").textContent = daten.laeufe.length ? `(${daten.laeufe.length})` : "";
+  $("btnSchueler").hidden = $("btnPraes").hidden = $("btnFenster").hidden = !daten.laeufe.length;
+  mitSymbol($("btnTon"), daten.cfg.ton ? "ton" : "stumm", daten.cfg.ton ? "Ton an" : "Ton aus");
+  document.body.classList.toggle("gesperrt", gesperrt());
+  document.body.classList.toggle("praesentation", fenster.modus === "praesentation");
+  $("sperre").hidden = fenster.modus !== "praesentation"; $("geheim").hidden = !gesperrt();
+  if (fenster.ansicht === "einrichten") { einrichtenZeichnen(); document.title = "Klausurtimer"; }
+  if (fenster.ansicht === "uebersicht") uebersichtBauen();
+  if ($("dEinst").open) einstellungenZeichnen();
+  if ($("dVerlauf").open) verlaufZeichnen();
+  fensterMerken(); wachHalten(); takt(true);
+  if (fenster.ansicht === "timer" && aktiver()) infoZeichnen(aktiver());
+}
+let letzteAnzeige = 0, letzterAbgleich = 0;
+function takt(sofort) {
+  const jetzt = Date.now();
+  if (jetzt - letzterAbgleich >= 500 && sofort !== true) { // Änderungen aus anderen Fenstern übernehmen
+    letzterAbgleich = jetzt; if (laden()) return zeichnen();
+  }
+  // Ton nur für das, was dieses Fenster zeigt; das Beamerfenster bleibt stumm
+  if (!fenster.zweit) signaleSpielen(fenster.ansicht === "timer" ? daten.laeufe.filter(l => l.id === fenster.id) : daten.laeufe, jetzt);
+  if (fenster.ansicht === "timer") timerZeichnen(jetzt);
+  else if (fenster.ansicht === "uebersicht") uebersichtStellen(jetzt);
+  else if (jetzt - letzteAnzeige > 5000) { letzteAnzeige = jetzt; endeVorschau(); }
+}
+/* Bildschirm wach halten, solange etwas läuft (falls der Browser es kann) */
+let wach = null;
+async function wachHalten() {
+  const noetig = daten.laeufe.some(l => l.status === "laeuft" && restMs(l, Date.now()) > 0) && document.visibilityState === "visible";
+  try {
+    if (noetig && !wach && navigator.wakeLock) { wach = "wartet"; wach = await navigator.wakeLock.request("screen"); wach.addEventListener("release", () => { wach = null; }); }
+    else if (!noetig && wach?.release) await wach.release();
+  } catch (e) { wach = null; }
+}
+
+/* ======================================================================
+   10. EREIGNISSE
+   ====================================================================== */
+const klick = (id, fn) => $(id).addEventListener("click", fn);
+$("formular").addEventListener("submit", e => e.preventDefault());
+$("fStufe").addEventListener("change", e => { entwurf.stufe = e.target.value; auswahlNeu(); faecherFuellen(); kursFuellen(); einrichtenZeichnen(); });
+$("fFach").addEventListener("change", e => { entwurf.fach = e.target.value; auswahlNeu(); kursFuellen(); einrichtenZeichnen(); if (entwurf.fach === ANDERES) $("fAnderes").focus(); });
+$("fKurs").addEventListener("change", e => { entwurf.kurs = e.target.value; auswahlNeu(); einrichtenZeichnen(); });
+$("fAnderes").addEventListener("input", einrichtenZeichnen);
+$("fDauer").addEventListener("input", e => { entwurf.manuell = e.target.value.trim() === "" ? (e.target.validity.badInput ? NaN : 0) : Number(e.target.value); $("fBestaetigt").checked = false; einrichtenZeichnen(); });
+$("fDauer").addEventListener("blur", () => einrichtenZeichnen());
+$("fRegler").addEventListener("input", e => { entwurf.manuell = +e.target.value; einrichtenZeichnen(); });
+$("zusatz").addEventListener("change", e => { const i = e.target.dataset.zusatz; entwurf.aus[i] = !e.target.checked; entwurf.manuell = null; einrichtenZeichnen(); $("zusatz").querySelector(`[data-zusatz="${i}"]`)?.focus(); });
+$("fHoer").addEventListener("change", e => { entwurf.hoer = e.target.checked; if (!entwurf.hoer) entwurf.nach = false; entwurf.manuell = null; einrichtenZeichnen(); });
+$("fNach").addEventListener("change", e => { entwurf.nach = e.target.checked; entwurf.manuell = null; einrichtenZeichnen(); });
+$("fLese").addEventListener("change", einrichtenZeichnen);
+$("fLeseMin").addEventListener("input", e => { leseEigen = +e.target.value || null; einrichtenZeichnen(); });
+$("fBestaetigt").addEventListener("change", einrichtenZeichnen);
+klick("btnVorschlag", () => { entwurf.manuell = null; einrichtenZeichnen(); });
+klick("btnStart", () => anlegen(true));
+klick("btnBereit", () => anlegen(false));
+klick("btnNeu", () => gehe("einrichten"));
+document.querySelectorAll(".kopf [data-ansicht]").forEach(b => b.addEventListener("click", () => gehe(b.dataset.ansicht)));
+
+klick("btnLauf", () => laufUmschalten(fenster.id));
+klick("btnPlus", () => laufVerlaengern(fenster.id));
+klick("btnReset", () => laufZuruecksetzen(fenster.id));
+klick("btnVerlauf", () => { verlaufZeichnen(); $("dVerlauf").showModal(); });
+klick("btnPlusWeg", () => verlaengerungZurueck(fenster.id));
+klick("btnVoll", () => vollbild());
+klick("btnInfo", () => { const l = aktiver(); $("nInfo").value = l.info || ""; $("nInfoZeigen").checked = l.infoZeigen !== false; $("nInfo").dispatchEvent(new Event("input")); $("dInfo").showModal(); $("nInfo").focus(); });
+klick("btnInfoJa", () => { $("dInfo").close(); aendern(() => { const l = aktiver(); if (l) Object.assign(l, { info: $("nInfo").value.trim(), infoZeigen: $("nInfoZeigen").checked }); }); });
+window.addEventListener("resize", () => { if (fenster.ansicht === "timer" && aktiver()) infoZeichnen(aktiver()); });
+["btnDruckE", "btnDruckT", "btnDruckU"].forEach(id => klick(id, () => window.print()));
+window.addEventListener("beforeprint", druckBauen);
+$("uInhalt").addEventListener("click", e => {
+  const b = e.target.closest("[data-akt]"); if (!b || gesperrt()) return;
+  const id = b.closest("tr").dataset.id;
+  ({ zeigen: () => { fenster.id = id; gehe("timer"); }, lauf: () => laufUmschalten(id), plus: () => laufVerlaengern(id), weg: () => laufEntfernen(id) })[b.dataset.akt]();
+});
+
+klick("btnSchueler", () => modusFrage("schueler"));
+klick("btnPraes", () => modusFrage("praesentation"));
+klick("btnFenster", () => window.open(location.href.split("#")[0] + "#anzeige=" + (fenster.ansicht === "uebersicht" ? "alle" : fenster.id), "_blank", "popup,width=1280,height=720"));
+klick("btnTon", () => { tonBereit(); aendern(d => { d.cfg.ton = !d.cfg.ton; }); });
+klick("btnEinst", () => { $("cBericht").replaceChildren(); einstellungenZeichnen(); $("dEinst").showModal(); });
+document.querySelectorAll("[data-zu]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
+document.querySelectorAll("[data-theme-wahl]").forEach(b => b.addEventListener("click", () => aendern(d => { d.cfg.theme = b.dataset.themeWahl; })));
+document.querySelectorAll("[data-laut]").forEach(b => b.addEventListener("click", () => { tonBereit(); aendern(d => { d.cfg.laut = b.dataset.laut; }); }));
+$("cTon").addEventListener("change", e => aendern(d => { d.cfg.ton = e.target.checked; }));
+klick("btnProbe", async () => { tonBereit(); try { await audio?.resume(); } catch (e) {} const t = daten.cfg.ton; daten.cfg.ton = true; signal(15); daten.cfg.ton = t; });
+klick("btnSchwellenStd", () => aendern(d => { d.cfg.schwellen = { ...SCHWELLEN_STANDARD }; }));
+klick("btnDatei", () => $("cDatei").click());
+$("cDatei").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  try { importieren(await f.text()); } catch (x) { bericht("fehler", "achteck", "Die Datei ließ sich nicht lesen. Bitte eine Textdatei (.md) auswählen."); }
+});
+klick("btnImportWeg", () => { aendern(d => { d.imp = null; d.cfg.schwellen = { ...SCHWELLEN_STANDARD }; }); faecherFuellen(); kursFuellen(); zeichnen(); bericht("", "info", "Import verworfen. Es gelten die eingebauten Zeiten und Standardschwellen."); });
+
+/* Nach einem Mausklick den Fokus lösen, damit die Leertaste nicht den letzten Knopf auslöst */
+$("v-timer").addEventListener("click", e => { if (e.detail > 0) e.target.closest("button")?.blur(); });
+
+document.addEventListener("keydown", e => {
+  // Verlassen von Schüler- und Präsentationsmodus
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.code === "KeyL") { if (gesperrt()) { e.preventDefault(); modusSetzen("lehrer"); } return; }
+  if (gesperrt()) { if (["Space", "Enter", "Tab"].includes(e.code)) e.preventDefault(); return; }
+  if (fenster.ansicht !== "timer" || e.ctrlKey || e.metaKey || e.altKey || e.repeat || document.querySelector("dialog[open]")) return;
+  if (e.code === "Space" && !e.target.closest("button,input,select,a")) { e.preventDefault(); laufUmschalten(fenster.id); }
+  else if (e.key.toLowerCase() === "r" && !$("btnReset").disabled) { e.preventDefault(); laufZuruecksetzen(fenster.id); }
+});
+document.addEventListener("contextmenu", e => { if (gesperrt()) e.preventDefault(); });
+/* Nach dem Neuladen erlaubt der Browser Ton erst wieder nach einer Eingabe */
+["pointerdown", "keydown"].forEach(t => document.addEventListener(t, tonBereit, { capture: true }));
+/* Versteckter Ausstieg: linke obere Ecke zwei Sekunden halten */
+let halten = 0;
+$("geheim").addEventListener("pointerdown", () => { clearTimeout(halten); halten = setTimeout(() => modusSetzen("lehrer"), 2000); });
+["pointerup", "pointerleave", "pointercancel"].forEach(t => $("geheim").addEventListener(t, () => clearTimeout(halten)));
+document.addEventListener("visibilitychange", () => { wachHalten(); takt(); });
+
+/* ======================================================================
+   11. START
+   ====================================================================== */
+(function init() {
+  laden();
+  let neu = true;
+  try { const f = sessionStorage.getItem(SCHLUESSEL); neu = !f; Object.assign(fenster, JSON.parse(f || "{}")); } catch (e) {}
+  const m = location.hash.match(/^#anzeige=(.+)$/);
+  if (m) Object.assign(fenster, { modus: "schueler", zweit: true, ansicht: m[1] === "alle" ? "uebersicht" : "timer", id: m[1] });
+  else if (neu) { // Browser neu geöffnet: laufenden Timer wieder zeigen
+    const l = daten.laeufe.findLast?.(x => x.status !== "bereit" && restMs(x, Date.now()) > 0); if (l) Object.assign(fenster, { id: l.id, ansicht: "timer" });
+  }
+  stufenFuellen(); faecherFuellen(); formatLeiste($("fInfo")); formatLeiste($("nInfo"));
+  const g = SEK1_GRENZEN; Object.assign($("fRegler"), { min: g.min, max: g.max, step: g.schritt, value: g.min });
+  $("schnell").append(...g.schnellwahl.map(n => { const b = knoten("button", "btn", `${n} Min.`); b.type = "button"; b.dataset.min = n; b.addEventListener("click", () => { entwurf.manuell = n; einrichtenZeichnen(); }); return b; }));
+  $("cFormat").textContent = FORMAT_HILFE;
+  for (const [k, name, einheit] of SCHWELLEN_FELDER) {
+    const f = knoten("label", "feld"), w = knoten("span", "mitEinheit"), i = knoten("input"); i.type = "number"; i.id = "s-" + k; i.min = 1; i.max = k.endsWith("Prozent") ? 99 : 300;
+    i.addEventListener("change", () => { const n = +i.value; if (Number.isInteger(n) && n >= 1 && n <= +i.max) aendern(d => { d.cfg.schwellen[k] = n; }); else i.value = daten.cfg.schwellen[k]; });
+    w.append(i, knoten("span", "klein", einheit)); f.append(knoten("span", "", name), w); $("cSchwellen").append(f);
+  }
+  zeichnen();
+  // Taktgeber im Worker: wird in Hintergrund-Tabs nicht gedrosselt
+  try { const w = new Worker(URL.createObjectURL(new Blob(["setInterval(()=>postMessage(0),100)"], { type: "text/javascript" }))); w.onmessage = () => takt(); w.onerror = () => setInterval(takt, 200); }
+  catch (e) { setInterval(takt, 200); }
+})();
+</script>
+</body>
+</html>

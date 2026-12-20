@@ -1,0 +1,1179 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Essigsäure und Salzsäure</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+
+/* Layout: one lab-notebook column; each Auftrag is a numbered station; copper = Kupferprobe, blue = Fehling, brick = positive Fehling */
+:root{
+  --paper:#eef3f6; --surface:#ffffff; --surface2:#f6f9fb; --ink:#16212a; --muted:#56656f; --line:#d3dde4;
+  --copper:#b15a24; --copper-soft:#f6e3d6; --fehling:#1d5ca8; --fehling-soft:#dde9f7; --brick:#a3341c;
+  --oxide:#2b2623; --ok:#2a7a4b; --ok-soft:#dcf0e3; --bad:#b3261e; --bad-soft:#f8e0de; --mark:#ffe08a;
+  --font-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:10px;
+  --hdr:#1f497d; --font-ef:Optima,"Optima nova",Candara,"Segoe UI",ui-sans-serif,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0f151a; --surface:#172028; --surface2:#1c2731; --ink:#e4ecf1; --muted:#9aaab5; --line:#2c3a45;
+  --copper:#e48d55; --copper-soft:#3a2518; --fehling:#73a8ec; --fehling-soft:#17304f; --brick:#e76a4e;
+  --oxide:#0b0a09; --ok:#5fc78f; --ok-soft:#163626; --bad:#f2786d; --bad-soft:#41191a; --mark:#6b5513; --hdr:#9dbbe6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0f151a; --surface:#172028; --surface2:#1c2731; --ink:#e4ecf1; --muted:#9aaab5; --line:#2c3a45;
+  --copper:#e48d55; --copper-soft:#3a2518; --fehling:#73a8ec; --fehling-soft:#17304f; --brick:#e76a4e;
+  --oxide:#0b0a09; --ok:#5fc78f; --ok-soft:#163626; --bad:#f2786d; --bad-soft:#41191a; --mark:#6b5513; --hdr:#9dbbe6; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:900px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6vw,3.3rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3.6vw,1.9rem);font-weight:700}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
+sub,sup{line-height:0}
+.f{font-family:var(--font-mono);font-size:.95em;white-space:nowrap}
+.muted{color:var(--muted)}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--fehling);outline-offset:2px}
+
+/* header */
+header.hero{padding-block:40px 24px;display:grid;gap:18px}
+.eyebrow{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+/* EF-Kopfzeile wie auf den Arbeitsblättern */
+.efhead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;border-bottom:1.5px solid var(--hdr);padding-bottom:10px}
+.efkurs{font-family:var(--font-ef);font-size:1.05rem;color:var(--hdr);white-space:nowrap;align-self:flex-end;padding-bottom:.45em}
+.efkurs sub{font-size:.7em;line-height:0;vertical-align:sub}
+.eftitle{font-family:var(--font-ef);font-weight:400;color:var(--hdr);font-size:clamp(1.7rem,5vw,2.5rem);letter-spacing:0;flex:1 1 14em;min-width:0}
+.eflogo{width:56px;height:auto;margin-left:auto;flex:none}
+.mission{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.mission svg{flex:none}
+nav.steps{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:10px;border-bottom:1px solid var(--line);
+  display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+nav.steps a{flex:none;text-decoration:none;color:var(--muted);font-family:var(--font-mono);font-size:.8rem;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+nav.steps a.done{color:var(--ok);border-color:var(--ok)}
+nav.steps a:hover{color:var(--ink)}
+
+/* stations */
+section.st{padding-block:44px 8px;scroll-margin-top:64px;display:grid;gap:18px}
+.st-head{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:baseline}
+.st-num{font-family:var(--font-display);font-weight:800;font-size:2.6rem;color:var(--copper);line-height:1;grid-row:span 2}
+.st-head .task{color:var(--muted);grid-column:2}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stack{display:grid;gap:12px}
+
+/* Hefteintrag */
+.heft{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 18px;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 28px;background-position:0 52px;position:relative}
+.heft h3{font-size:1.3rem;margin-bottom:8px}
+.heft .def{background:var(--surface);border-left:3px solid var(--copper);padding:8px 12px;margin-block:10px}
+.heft ul{margin:6px 0 0;padding-left:20px;background:var(--surface)}
+.heft li{margin-block:4px}
+.tag{display:inline-block;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--copper-soft);color:var(--copper)}
+
+/* buttons */
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--surface);padding:9px 16px;border-radius:8px;cursor:pointer;font-weight:700}
+.btn:hover{opacity:.9}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.small{padding:5px 11px;font-size:.88rem}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.fb{border-radius:8px;padding:10px 14px;font-size:.95rem}
+.fb:empty{display:none}
+.fb.ok{background:var(--ok-soft);color:var(--ok)}
+.fb.bad{background:var(--bad-soft);color:var(--bad)}
+.fb.info{background:var(--fehling-soft);color:var(--fehling)}
+.hint{font-size:.92rem;color:var(--muted)}
+details.help{border:1px dashed var(--line);border-radius:8px;padding:8px 12px}
+details.help summary{cursor:pointer;color:var(--fehling);font-weight:700}
+
+/* quiz chips */
+.choice{border:1px solid var(--line);background:var(--surface2);padding:7px 12px;border-radius:8px;cursor:pointer}
+.choice.right{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.choice.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+
+/* structure cards */
+.mols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
+.mol{background:var(--surface);border:2px solid var(--line);border-radius:var(--r);padding:10px;cursor:pointer;display:grid;gap:6px;justify-items:center;text-align:center;position:relative}
+
+.mol.sel{border-color:var(--fehling);background:var(--fehling-soft)}
+.mol.good{border-color:var(--ok)}
+.mol.badc{border-color:var(--bad)}
+.mol .lbl{font-family:var(--font-mono);font-size:.75rem;color:var(--muted);position:absolute;top:6px;left:9px}
+.mol .cap{font-size:.86rem;min-height:1.3em}
+svg.struct{height:auto;max-width:100%}
+svg.struct text{font-family:var(--font-mono);font-size:15px;fill:var(--ink);font-weight:600}
+svg.struct line{stroke:var(--ink);stroke-width:1.6}
+svg.struct .O{fill:var(--bad)}
+svg.struct circle.lp{fill:var(--bad)}
+.badge{font-family:var(--font-mono);font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid currentColor}
+.b-prim{color:var(--ok)} .b-sek{color:var(--fehling)} .b-tert{color:var(--copper)}
+
+/* drag and drop */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:10px;border:1px dashed var(--line);border-radius:var(--r);background:var(--surface2)}
+.chip{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:var(--surface);border:1px solid var(--muted);border-radius:8px;padding:7px 12px;font-size:.93rem;display:inline-flex;align-items:center;gap:8px}
+.chip.picked{outline:3px solid var(--fehling);outline-offset:1px}
+.chip.ghost{position:fixed;z-index:50;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.25);transform:rotate(-2deg)}
+.chip.dragging{opacity:.35}
+.chip.ok{border-color:var(--ok);background:var(--ok-soft)}
+.chip.no{border-color:var(--bad);background:var(--bad-soft)}
+.slot{min-height:46px;min-width:130px;border:2px dashed var(--line);border-radius:9px;display:flex;align-items:center;justify-content:center;padding:4px;color:var(--muted);font-size:.82rem;text-align:center;background:var(--surface)}
+.slot.over,.slot.armed{border-color:var(--fehling);background:var(--fehling-soft)}
+.slot.ok{border-color:var(--ok);border-style:solid}
+.slot.no{border-color:var(--bad);border-style:solid}
+
+/* flow chart */
+.flow{display:grid;gap:10px;justify-items:center;overflow-x:auto;padding:6px 2px}
+.flow .start{font-family:var(--font-mono);font-size:.85rem;background:var(--ink);color:var(--surface);padding:6px 14px;border-radius:999px}
+.arrow{width:2px;height:22px;background:var(--muted);position:relative}
+.arrow::after{content:"";position:absolute;bottom:-1px;left:-5px;border:6px solid transparent;border-top-color:var(--muted);border-bottom:0}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;min-width:min(100%,520px)}
+.branch{display:grid;gap:8px;justify-items:center;align-content:start;border-top:2px solid var(--muted);padding-top:10px}
+.elabel{font-size:.8rem;font-family:var(--font-mono);padding:3px 8px;border-radius:6px;text-align:center}
+.elabel.pos{background:var(--ok-soft);color:var(--ok)}
+.elabel.neg{background:var(--bad-soft);color:var(--bad)}
+.result{border:1px solid var(--line);border-radius:9px;padding:8px;display:grid;gap:6px;justify-items:center;background:var(--surface2)}
+
+/* experiment box */
+.labbench{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+@media (max-width:700px){.labbench{grid-template-columns:1fr}}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;align-content:start}
+.item{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:6px;display:grid;justify-items:center;gap:2px;font-size:.76rem;text-align:center;line-height:1.2}
+.item svg{width:46px;height:46px}
+.item.picked{outline:3px solid var(--fehling)}
+.item.ok{border-color:var(--ok);background:var(--ok-soft)}
+.item.no{border-color:var(--bad);background:var(--bad-soft)}
+.box{border:3px solid var(--copper);border-radius:14px;min-height:240px;padding:12px;background:var(--copper-soft);display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;align-content:start;position:relative}
+.box.over{background:var(--fehling-soft);border-color:var(--fehling)}
+.box .boxlabel{grid-column:1/-1;font-family:var(--font-display);font-weight:700;color:var(--copper)}
+.box{min-height:170px}
+.box.fehl{border-color:var(--fehling);background:var(--fehling-soft)}
+.box.fehl .boxlabel{color:var(--fehling)}
+.box.over,.box.armed{outline:3px dashed var(--ink);outline-offset:3px}
+
+/* experiment path */
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.path{border:2px solid var(--line);background:var(--surface);border-radius:var(--r);padding:16px;text-align:left;cursor:pointer;display:grid;gap:6px}
+.path.on{border-color:var(--copper);background:var(--copper-soft)}
+.path b{font-family:var(--font-display);font-size:1.15rem}
+ol.proc{margin:0;padding-left:22px;display:grid;gap:6px}
+.safety{display:flex;gap:10px;flex-wrap:wrap}
+.safety span{font-size:.82rem;border:1px solid var(--bad);color:var(--bad);border-radius:6px;padding:3px 8px}
+
+/* virtual lab */
+.vlab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:700px){.vlab{grid-template-columns:1fr}}
+.scene{background:var(--surface2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.scene svg{width:100%;height:auto;display:block}
+.probes{display:flex;gap:8px;flex-wrap:wrap}
+.probe{border:2px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 12px;cursor:pointer;font-family:var(--font-mono)}
+.probe.on{border-color:var(--fehling);background:var(--fehling-soft)}
+.steplist{display:grid;gap:8px}
+.stepbtn{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;cursor:pointer}
+.stepbtn .n{font-family:var(--font-mono);font-size:.8rem;color:var(--muted)}
+.stepbtn.done{border-color:var(--ok)}
+.stepbtn.done .n{color:var(--ok)}
+.log{font-size:.93rem;border-left:3px solid var(--fehling);padding:6px 12px;background:var(--surface);min-height:2.4em}
+@keyframes rise{0%{opacity:0;transform:translateY(8px)}30%{opacity:.8}100%{opacity:0;transform:translateY(-38px)}}
+.smoke{animation:rise 2.4s ease-out infinite}
+.smoke.d2{animation-delay:.8s}.smoke.d3{animation-delay:1.6s}
+@keyframes flick{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.08)}}
+.flame{transform-origin:50% 100%;transform-box:fill-box;animation:flick .5s ease-in-out infinite}
+.mesh-shape{transition:fill .9s ease}
+.liq{transition:fill 1s ease}
+
+/* observation picker */
+.obsgroup{display:grid;gap:8px}
+.obs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.ocard{border:2px solid var(--line);border-radius:var(--r);background:var(--surface);padding:8px;cursor:pointer;display:grid;gap:4px;justify-items:center;text-align:center;font-size:.88rem}
+.ocard svg{width:100%;max-width:140px;height:auto}
+.ocard.on{border-color:var(--fehling);background:var(--fehling-soft)}
+.ocard.ok{border-color:var(--ok)}
+.ocard.no{border-color:var(--bad)}
+
+/* reaction builder */
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:.92rem}
+.tab.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;overflow-x:auto;padding:10px 2px}
+.eq .op{font-family:var(--font-mono);font-size:1.3rem;color:var(--muted)}
+.molbox{display:grid;gap:4px;justify-items:center}
+.molbox .who{font-size:.75rem;font-family:var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.cgrid{display:grid;grid-auto-rows:minmax(30px,auto);align-items:center;justify-items:center;font-family:var(--font-mono);font-size:1.05rem;font-weight:600}
+.cgrid .bond{color:var(--ink);font-weight:400}
+.cgrid .Cstar{color:var(--copper);font-size:1.25rem}
+.atom{border:0;background:transparent;padding:1px 5px;border-radius:5px;cursor:pointer;font:inherit;color:inherit}
+.atom:hover{background:var(--mark)}
+.atom.gone{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.atom.Oa{color:var(--bad)}
+.cgrid select,.eq select{font-family:var(--font-mono);font-size:.95rem;padding:3px 4px;border:2px solid var(--fehling);border-radius:6px;background:var(--surface)}
+select.ok{border-color:var(--ok)!important;background:var(--ok-soft)!important}
+select.no{border-color:var(--bad)!important;background:var(--bad-soft)!important}
+.inorg{font-family:var(--font-mono);font-weight:600}
+
+/* Kringel tool */
+.ozwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:700px){.ozwrap{grid-template-columns:1fr}}
+svg.oz{width:100%;max-width:340px;height:auto;display:block;margin:auto}
+svg.oz text{font-family:var(--font-mono);font-weight:600;fill:var(--ink)}
+svg.oz .bondhit{cursor:pointer;fill:transparent}
+
+svg.oz .eC{fill:var(--copper)}
+svg.oz .eP{fill:var(--muted)}
+svg.oz .eN{fill:var(--ink)}
+svg.oz .ring{fill:none;stroke:var(--copper);stroke-width:2;stroke-dasharray:5 4}
+svg.oz .pring{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:3 4}
+.calc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--font-mono)}
+.calc input{width:3.4em;text-align:center;padding:4px;border:2px solid var(--line);border-radius:6px;background:var(--surface)}
+.calc input.ok{border-color:var(--ok);background:var(--ok-soft)}
+.calc input.no{border-color:var(--bad);background:var(--bad-soft)}
+.en{display:flex;gap:8px;flex-wrap:wrap;font-family:var(--font-mono);font-size:.85rem}
+.en span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--surface2)}
+table.ozt{border-collapse:collapse;width:100%;font-size:.93rem}
+table.ozt td,table.ozt th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.scroll{overflow-x:auto}
+
+/* Lückentext */
+.cloze{line-height:2.3}
+.cloze select{font-family:var(--font-body);font-size:.95rem;padding:2px 4px;border:2px solid var(--fehling);border-radius:6px;background:var(--surface)}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--surface2);resize:vertical}
+
+/* summary */
+.check{display:grid;gap:8px}
+.ci{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-block:8px}
+@media (max-width:520px){.ci{grid-template-columns:1fr}}
+.rate{display:flex;gap:4px}
+.rate button{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:4px 9px;font-size:.8rem;cursor:pointer}
+.rate button.on[data-v="2"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.rate button.on[data-v="1"]{background:var(--mark);border-color:var(--copper)}
+.rate button.on[data-v="0"]{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.keyfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.kf{border-top:4px solid var(--copper);background:var(--surface);border-radius:0 0 var(--r) var(--r);padding:14px;display:grid;gap:6px}
+.kf.blue{border-color:var(--fehling)} .kf.green{border-color:var(--ok)} .kf.red{border-color:var(--brick)}
+footer{margin-top:48px;color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion:reduce){.smoke,.flame{animation:none}.mesh-shape,.liq{transition:none}}
+/* Reaktions-Baukasten */
+.rxsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:960px){.rxsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.rxsteps{grid-template-columns:1fr}}
+.eftitle sub{font-size:.6em;line-height:0;vertical-align:-.25em}
+.rxsteps>div{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;background:var(--surface2);border-radius:9px;padding:8px 10px}
+.rxsteps span{flex:none;width:24px;height:24px;border-radius:50%;background:var(--copper);color:var(--surface);display:grid;place-items:center;font-family:var(--font-mono);font-size:.8rem;font-weight:600}
+.rxhost{position:relative}
+.eq2{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px;padding-block:6px}
+.eq2 .op{font-family:var(--font-mono);font-size:1.4rem;color:var(--muted)}
+.eq2 select{font-family:var(--font-mono);font-size:.95rem;padding:4px 6px;border:2px solid var(--fehling);border-radius:7px;background:var(--surface)}
+.rxcard{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px;justify-items:center;flex:1 1 220px;max-width:300px;min-width:0}
+.eq2 .arrow2{font-size:2rem;color:var(--ink)}
+.side{display:grid;gap:8px;justify-items:start}
+.side .sp{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.side .inorg{font-family:var(--font-mono);font-weight:600;font-size:1.05rem}
+.rxcard .who{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);justify-self:start}
+.rxcard .molslot{width:100%;display:grid;place-items:center}
+.rxcard.prod{border:2px dashed var(--line);background:var(--surface)}
+.rxcard.prod.shown{border:2px solid var(--fehling);animation:rxin .45s ease}
+@keyframes rxin{from{opacity:.3;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.pph{min-height:150px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:.9rem;padding:10px}
+svg.rxmol{width:100%;max-width:320px;height:auto;display:block;overflow:visible}
+svg.rxmol text{font-family:var(--font-mono);font-size:20px;font-weight:600;fill:var(--ink)}
+svg.rxmol text.grp{font-size:17px}
+svg.rxmol line{stroke:var(--ink);stroke-width:1.8}
+svg.rxmol .cstar{fill:var(--copper);font-size:23px;font-weight:700}
+svg.rxmol text.o{fill:var(--bad)}
+svg.rxmol .sub{cursor:pointer;outline:none}
+svg.rxmol .hit{fill:var(--surface);stroke:var(--fehling);stroke-width:1.5;stroke-dasharray:4 3}
+svg.rxmol .sub:focus-visible .hit,svg.rxmol .sub.open .hit{fill:var(--mark);stroke-dasharray:none;stroke-width:2}
+svg.rxmol .sub.chg .hit{fill:var(--bad-soft);stroke:var(--bad);stroke-dasharray:none}
+svg.rxmol .sub.chg text,svg.rxmol .sub.chg line{opacity:.45}
+svg.rxmol .fixed{cursor:not-allowed}
+svg.rxmol .newbg{fill:var(--fehling-soft);stroke:var(--fehling);stroke-width:1.5}
+svg.rxmol .new line{stroke:var(--fehling)}
+svg.rxmol .gone{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 3}
+.valence{font-size:.9rem;text-align:center;font-weight:700}
+.valence.ok{color:var(--ok)} .valence.bad{color:var(--bad)}
+.pop{position:absolute;z-index:30;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.2);padding:10px;width:min(300px,calc(100% - 8px));display:grid;gap:8px;font-size:.92rem}
+.pop .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pop .opt{border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:6px 4px;cursor:pointer;display:grid;gap:2px;justify-items:center;color:var(--ink)}
+.pop .opt b{font-family:var(--font-mono);font-size:1.2rem}
+.pop .opt small{font-size:.7rem;color:var(--muted);text-align:center;line-height:1.2}
+.pop .opt.cur{border:2px solid var(--copper)}
+.pop .opt:hover,.pop .opt:focus-visible{border-color:var(--fehling);background:var(--fehling-soft)}
+@media (prefers-reduced-motion:reduce){.rxcard.prod.shown{animation:none}}
+/* iPad & Touch */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,select,a,.chip,.item,.ocard,.mol,.path,.probe,.stepbtn,.tab,.choice,svg .sub,svg .bondhit{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.chip,.item,svg.rxmol,svg.oz,.ocard,.mol{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.chip{white-space:normal;line-height:1.3}
+@media (hover:hover){
+  .mol:hover{border-color:var(--muted)}
+  svg.oz .bondhit:hover{fill:var(--mark);opacity:.5}
+  svg.rxmol .sub:hover .hit{fill:var(--mark);stroke-dasharray:none;stroke-width:2}
+}
+@media (pointer:coarse){
+  body{font-size:18px}
+  nav.steps{gap:8px}
+  nav.steps a{padding:10px 14px;font-size:.85rem}
+  .tab{padding:10px 16px;min-height:44px}
+  .choice{padding:10px 14px;min-height:44px}
+  .btn{min-height:46px;padding:10px 20px}
+  .btn.small{min-height:42px}
+  .rate button{min-height:42px;padding:6px 12px;font-size:.88rem}
+  .chip{padding:11px 14px;min-height:46px}
+  .slot{min-height:56px}
+  .pool{min-height:68px}
+  select{min-height:44px}
+  .calc input{min-height:44px;width:3.8em;font-size:1.05rem}
+  .item{padding:8px 6px}
+  .item svg{width:52px;height:52px}
+  .shelf{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+  .pop .opt{min-height:60px}
+  .probe{padding:11px 18px}
+  .stepbtn{min-height:50px}
+  #ozBonds .choice{padding:9px 13px!important;font-size:.92rem!important}
+  details.help summary{padding-block:8px}
+  .ocard{padding:10px}
+}
+/* iPad hochkant: Gleichungen als zwei saubere Zeilen */
+@media (min-width:600px) and (max-width:960px){
+  .eq2{justify-content:center}
+  .rxcard{flex:1 1 260px;max-width:330px}
+}
+/* Stammbaum Isomeriearten */
+.itree{overflow-x:auto;padding-block:6px 4px}
+.heft .itree ul{display:flex;justify-content:center;margin:0;padding:22px 0 0;position:relative;background:none;list-style:none}
+.heft .itree>ul{padding-top:0;min-width:640px}
+.heft .itree li{list-style:none;flex:1 1 0;min-width:0;text-align:center;position:relative;padding:22px 5px 0;margin:0}
+.heft .itree>ul>li{padding-top:0}
+.itree li::before,.itree li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:22px;border-top:2px solid var(--muted)}
+.itree li::after{right:auto;left:50%;border-left:2px solid var(--muted)}
+.itree li:first-child::before,.itree li:last-child::after{border:0 none}
+.itree li:last-child::before{border-right:2px solid var(--muted)}
+.itree>ul>li::before,.itree>ul>li::after{display:none}
+.itree ul ul::before{content:"";position:absolute;top:0;left:50%;height:22px;border-left:2px solid var(--muted)}
+.tn{display:inline-grid;gap:5px;justify-items:center;width:100%;max-width:250px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:.84rem;line-height:1.35;color:var(--muted)}
+.tn.root{max-width:280px;border-color:var(--copper)}
+.tn .tname{font-family:var(--font-display);font-size:1.15rem;color:var(--copper);letter-spacing:.04em;text-transform:uppercase}
+.itree .slot{min-width:0;width:100%;min-height:46px}
+.heft .itree li.wide{flex-grow:3}
+.tn.later{border-style:dashed;opacity:.7}
+.tn .tname2{font-family:var(--font-display);font-size:1rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;hyphens:manual}
+.tn .later-tag{font-style:normal;font-size:.74rem;font-family:var(--font-mono);color:var(--muted);border-top:1px dashed var(--line);padding-top:4px}
+.itree .chip,#treePool .chip{hyphens:manual;font-weight:700}
+.slot .ph{pointer-events:none}
+.slot:has([data-id]) .ph{display:none}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.qitem{display:grid;gap:8px;align-content:start;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface2)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px}
+.pair figure{margin:0;display:grid;justify-items:center;gap:4px}
+.pair figcaption{font-size:.82rem;text-align:center}
+.pair svg.struct{max-width:100%}
+.qgrid .qitem:last-child:nth-child(odd){grid-column:1/-1}
+.pair .op{font-family:var(--font-mono);font-size:1.3rem;color:var(--muted)}
+/* Download-Leiste */
+.dlbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding-block:12px;border-bottom:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+a.btn.dl{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--surface)}
+header.hero{padding-block:22px 24px}
+
+/* ---------- Ergänzungen für die Säure-Lernseite ---------- */
+:root{--metal:#9aa3ab;--chalk:#f1efe9;--chalk-edge:#b9b4a8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--metal:#b8c1c9;--chalk:#d9d5cb;--chalk-edge:#8f8a7f}}
+:root[data-theme="dark"]{--metal:#b8c1c9;--chalk:#d9d5cb;--chalk-edge:#8f8a7f}
+.abref{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.04em;color:var(--fehling);border:1px solid var(--fehling);border-radius:999px;padding:1px 8px;white-space:nowrap;vertical-align:middle;margin-left:6px;font-weight:400}
+.acidcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.acidcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:10px;min-width:0}
+.acidcard h3 .f{font-size:.85em;color:var(--muted)}
+svg.strip{width:100%;max-width:300px;height:auto;display:block;margin:auto}
+svg.strip .paper{transition:fill 1.2s ease}
+.phwrap{overflow-x:auto;padding-bottom:4px}
+.phscale{display:grid;grid-template-columns:repeat(15,minmax(26px,1fr));gap:3px;min-width:420px}
+.phscale button{border:2px solid transparent;border-radius:6px;padding:7px 0;font-family:var(--font-mono);font-size:.78rem;font-weight:600;cursor:pointer;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.phscale button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--surface) inset}
+.phscale button:disabled{cursor:default;opacity:.55}
+.statements{display:grid;gap:8px}
+.statements .choice{text-align:left}
+.choice.on{border-color:var(--fehling);background:var(--fehling-soft)}
+.tubes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.tubecard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:grid;gap:8px;justify-items:center;text-align:center;align-content:start;min-width:0}
+.tubecard h3{font-size:1rem}
+.tubecard .obs-t{font-size:.86rem;min-height:3.6em;color:var(--muted)}
+.tubecard select{font:inherit;padding:4px 6px;border:2px solid var(--fehling);border-radius:7px;background:var(--surface)}
+svg.rt{width:92px;height:auto;overflow:visible}
+svg.rt .glass{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg.rt .acid{fill:var(--fehling-soft)}
+svg.rt .heat{fill:none;stroke:var(--brick);stroke-width:2;stroke-linecap:round;opacity:0;transition:opacity .8s}
+svg.rt.warm .heat{opacity:1}
+.bub{fill:var(--surface);stroke:var(--fehling);stroke-width:1.3;opacity:0;animation:bub var(--d,1s) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes bub{0%{transform:translateY(0);opacity:0}12%{opacity:1}92%{opacity:.9}100%{transform:translateY(var(--h,-88px));opacity:0}}
+.solid{transform-box:fill-box;transform-origin:50% 100%;transition:transform var(--t,10s) linear}
+.sortzones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.zone{min-height:130px;border:2px dashed var(--line);border-radius:var(--r);padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;background:var(--surface)}
+.zone .zt{flex-basis:100%;font-family:var(--font-display);font-weight:700;pointer-events:none}
+.zone.over,.zone.armed{border-color:var(--fehling);background:var(--fehling-soft)}
+table.mx{border-collapse:collapse;width:100%;font-size:.93rem;min-width:520px}
+table.mx th,table.mx td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+table.mx th{font-family:var(--font-display)}
+table.mx td.res{font-size:.88rem}
+.mini{display:flex;gap:8px;align-items:flex-start}
+.mini svg{width:34px;flex:none}
+table.mx select{font:inherit;font-size:.9rem;padding:3px 5px;border:2px solid var(--fehling);border-radius:7px;background:var(--surface)}
+.rxpat{display:grid;gap:10px}
+.rxpat .line{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.3fr);gap:10px;align-items:center}
+@media (max-width:560px){.rxpat .line{grid-template-columns:1fr}}
+.rxpat .lhs{font-weight:700;background:var(--surface2);border-radius:9px;padding:10px 12px}
+.rxpat .slot{min-width:0;width:100%}
+.ionstage{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.ionbox{background:var(--surface2);border-radius:var(--r);padding:12px;display:grid;gap:10px;min-width:0}
+.ionrow{display:flex;flex-wrap:wrap;gap:8px;min-height:64px;align-items:center}
+.ion{display:inline-grid;place-items:center;min-width:58px;height:58px;border-radius:50%;font-family:var(--font-mono);font-weight:600;font-size:1rem;padding:0 6px}
+.ion.cat{background:var(--fehling-soft);border:2px solid var(--fehling);color:var(--fehling)}
+.ion.an{background:var(--copper-soft);border:2px solid var(--copper);color:var(--copper);border-radius:16px;padding:0 10px}
+.counter{display:flex;gap:6px;align-items:center}
+.counter .num{font-family:var(--font-mono);font-weight:600;min-width:1.6em;text-align:center}
+.chargebar{font-family:var(--font-mono);border-radius:8px;padding:8px 12px;background:var(--surface2)}
+.chargebar.ok{background:var(--ok-soft);color:var(--ok)}
+.chargebar.no{background:var(--bad-soft);color:var(--bad)}
+.formula{font-family:var(--font-mono);font-size:1.7rem;font-weight:600;min-height:1.4em}
+.tab.solved::after{content:" ✓";color:var(--ok)}
+.tab.on.solved::after{color:var(--ok-soft)}
+.eqrow{display:flex;flex-wrap:wrap;gap:10px 10px;align-items:center;font-family:var(--font-mono);font-size:1.12rem;padding-block:8px}
+.eqrow .sp{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.eqrow select{font-family:var(--font-mono);font-size:1rem;padding:3px 4px;border:2px solid var(--fehling);border-radius:7px;background:var(--surface)}
+.eqrow .op{color:var(--muted)}
+table.atoms{border-collapse:collapse;font-family:var(--font-mono);font-variant-numeric:tabular-nums;min-width:280px}
+table.atoms th,table.atoms td{padding:5px 12px;border-bottom:1px solid var(--line);text-align:center}
+table.atoms td.ok{color:var(--ok);font-weight:600}
+table.atoms td.no{color:var(--bad);font-weight:600}
+.beakers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.beaker{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:grid;gap:6px;min-width:0}
+svg.bk{width:100%;max-width:360px;height:auto;display:block;margin:auto}
+svg.bk text{font-family:var(--font-mono);font-weight:600;fill:var(--ink)}
+svg.bk .glass{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg.bk .water{fill:var(--fehling-soft);opacity:.55}
+svg.bk .pt{transition:transform .9s ease,opacity .9s ease}
+svg.bk .hx{fill:var(--fehling-soft);stroke:var(--fehling);stroke-width:1.6}
+svg.bk .cl{fill:var(--ok-soft);stroke:var(--ok);stroke-width:1.6}
+svg.bk .ac{fill:var(--copper-soft);stroke:var(--copper);stroke-width:1.6}
+svg.bk .mol{fill:var(--surface2);stroke:var(--muted);stroke-width:1.4}
+.count{font-family:var(--font-mono);text-align:center}
+.count b{color:var(--fehling);font-size:1.3rem}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:5px 10px;cursor:pointer;font-size:.86rem}
+.seg button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.seg button.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.seg button.no{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.factor{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-block:8px}
+@media (max-width:520px){.factor{grid-template-columns:1fr}}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.plan div{background:var(--surface2);border-radius:9px;padding:10px 12px;font-size:.92rem}
+.plan b{display:block;font-family:var(--font-display);margin-bottom:2px}
+@media (prefers-reduced-motion:reduce){.bub{animation:none;opacity:.85}.solid,svg.bk .pt,svg.strip .paper{transition:none}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<div class="dlbar">
+  <span>Arbeitsblatt zur Lernseite</span>
+  <a class="btn small dl" href="EF_CH_AB_Essigsaeure_Salzsaeure.pdf" download target="_blank" rel="noopener">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Arbeitsblatt als PDF herunterladen</a>
+</div>
+<header class="hero">
+  <div class="efhead">
+    <div class="efkurs">EF CH GK<sub>3</sub>HF</div>
+    <h1 class="eftitle">Essigsäure und Salzsäure</h1>
+    <img class="eflogo" src="data:image/png;base64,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" width="76" height="65" alt="Schullogo">
+  </div>
+  <div class="mission">
+    <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M8 6h14v4h-2v10l8 22a4 4 0 0 1-3.8 5.4H8.8A4 4 0 0 1 5 42l8-22V10h-2z" fill="var(--fehling-soft)" stroke="var(--ink)" stroke-width="2"/><path d="M8 33h14l4 9a4 4 0 0 1-3.8 5.4H8.8A4 4 0 0 1 5 42z" fill="var(--brick)" opacity=".7"/><path d="M34 6h14v4h-2v10l8 22a4 4 0 0 1-3.8 5.4H34.8A4 4 0 0 1 31 42l8-22V10h-2z" fill="var(--fehling-soft)" stroke="var(--ink)" stroke-width="2"/><path d="M34 33h14l4 9a4 4 0 0 1-3.8 5.4H34.8A4 4 0 0 1 31 42z" fill="var(--copper)" opacity=".55"/><text x="16" y="44" text-anchor="middle" font-size="7" font-family="monospace" fill="var(--surface)">HCl</text><text x="42" y="44" text-anchor="middle" font-size="5.5" font-family="monospace" fill="var(--ink)">Essig</text></svg>
+    <div class="stack" style="gap:6px">
+      <p><b>Leitfrage:</b> Essigsäure und Salzsäure haben dieselbe Stoffmengenkonzentration (<span class="f">1 mol/L</span>). Reagieren sie deshalb gleich?</p>
+      <p class="hint">Erst beobachten und messen, dann Muster suchen, Formeln ordnen und am Ende begründet vergleichen. Die Kürzel wie <span class="abref" style="margin:0">AB V6</span> zeigen dir, wo du die Ergebnisse auf dem Arbeitsblatt einträgst. Alles, was du hier eingibst, bleibt nur in deinem Browser.</p>
+    </div>
+  </div>
+</header>
+<nav class="steps" id="nav" aria-label="Stationen">
+  <a href="#s1" data-s="1">1 pH-Wert</a><a href="#s2" data-s="2">2 Magnesium &amp; Marmor</a><a href="#s3" data-s="3">3 Calciumverbindungen</a>
+  <a href="#s4" data-s="4">4 Reaktionsmuster</a><a href="#s5" data-s="5">5 Salze bilden</a><a href="#s6" data-s="6">6 Ausgleichen</a>
+  <a href="#s7" data-s="7">7 Stark &amp; schwach</a><a href="#s8" data-s="8">8 Transfer</a><a href="#s9" data-s="9">9 Klausur</a>
+</nav>
+
+<!-- 1 pH -->
+<section class="st" id="s1">
+  <div class="st-head"><div class="st-num">1</div><h2>pH-Wert gleich konzentrierter Säuren <span class="abref">AB V6</span></h2><p class="task">Gib je zwei Tropfen der Säure auf einen Streifen Universalindikatorpapier. Vergleiche die Farbe mit der Skala und tippe den passenden pH-Wert an.</p></div>
+  <div class="acidcards" id="acidCards"></div>
+  <div class="row"><button class="btn" id="phCheck">pH-Werte prüfen</button><button class="btn ghost" id="phReset">Neue Streifen</button></div>
+  <div class="fb" id="fbPh"></div>
+  <div class="card stack">
+    <h3>Zwischenschritt: Was ist gleich, was unterscheidet sich?</h3>
+    <p class="hint">Wähle alle Aussagen aus, die zu deinen Messwerten passen.</p>
+    <div class="statements" id="phStatements"></div>
+    <div class="row"><button class="btn small" id="phStCheck">Auswahl prüfen</button></div>
+    <div class="fb" id="fbPhSt"></div>
+  </div>
+</section>
+
+<!-- 2 V7/V8 -->
+<section class="st" id="s2">
+  <div class="st-head"><div class="st-num">2</div><h2>Reaktionen mit Magnesium und Marmor <span class="abref">AB V7/V8</span></h2><p class="task">Pro Reagenzglas 3 mL Säure (1 mol/L) und gleich viel Feststoff. Gib den Feststoff zu, beobachte und schätze ein, wie heftig die Reaktion abläuft.</p></div>
+  <div class="tubes" id="tubes"></div>
+  <div class="row"><button class="btn" id="tubeCheck">Einschätzung prüfen</button><button class="btn ghost" id="tubeReset">Neu ansetzen</button></div>
+  <div class="fb" id="fbTube"></div>
+  <div class="card stack" data-group="bd">
+    <h3>Beobachtung ≠ Erklärung</h3>
+    <p class="hint">Sortiere die Sätze. Eine <b>Beobachtung</b> beschreibt, was du siehst, hörst, riechst oder fühlst. Eine <b>Deutung</b> erklärt es mit Stoffen und Teilchen. Ziehe die Karten oder tippe erst die Karte und dann das Feld an.</p>
+    <div class="pool" id="bdPool"></div>
+    <div class="sortzones">
+      <div class="zone" id="zoneB" data-ok="b"><span class="zt">Beobachtung</span></div>
+      <div class="zone" id="zoneD" data-ok="d"><span class="zt">Deutung</span></div>
+    </div>
+    <div class="row"><button class="btn small" id="bdCheck">Sortierung prüfen</button><button class="btn ghost small" id="bdReset">Zurücksetzen</button></div>
+    <div class="fb" id="fbBd"></div>
+  </div>
+</section>
+
+<!-- 3 Calciumverbindungen -->
+<section class="st" id="s3">
+  <div class="st-head"><div class="st-num">3</div><h2>Vier Calciumverbindungen im Vergleich <span class="abref">AB Erweiterung</span></h2><p class="task">Gleiche Säuremenge, gleiche Konzentration, gleiche Feststoffmenge. Nur die Säureart wird verändert. Starte jeden Ansatz und lies die Beobachtung.</p></div>
+  <div class="card scroll"><table class="mx" id="caTable"><thead><tr><th>Feststoff</th><th>mit Salzsäure</th><th>mit Essigsäure</th></tr></thead><tbody></tbody></table></div>
+  <div class="card stack">
+    <h3>Sortiere deine Beobachtungen</h3>
+    <p class="hint">Ordne jeden Feststoff seiner Stoffklasse zu und gib an, welches Gas entsteht.</p>
+    <div class="scroll"><table class="mx" id="caSort"><thead><tr><th>Feststoff</th><th>Stoffklasse</th><th>Gas</th></tr></thead><tbody></tbody></table></div>
+    <div class="row"><span>Bei gleichem Feststoff reagierte schneller:</span><select id="caFaster" style="font:inherit;padding:4px 6px;border:2px solid var(--fehling);border-radius:7px;background:var(--surface)"><option value="">… wählen</option><option value="hcl">Salzsäure</option><option value="hac">Essigsäure</option><option value="eq">beide gleich schnell</option></select></div>
+    <div class="row"><button class="btn" id="caCheck">Prüfen</button></div>
+    <div class="fb" id="fbCa"></div>
+  </div>
+</section>
+
+<!-- 4 Reaktionsmuster -->
+<section class="st" id="s4">
+  <div class="st-head"><div class="st-num">4</div><h2>Reaktionsmuster der Säuren <span class="abref">AB 2 · Rezept &amp; F</span></h2><p class="task">Aus deinen Beobachtungen folgt ein Muster. Ziehe zu jedem Reaktionstyp die passenden Produkte. Zwei Karten passen nicht.</p></div>
+  <div class="card stack" data-group="pat">
+    <div class="pool" id="patPool"></div>
+    <div class="rxpat" id="patLines"></div>
+    <div class="row"><button class="btn" id="patCheck">Muster prüfen</button><button class="btn ghost" id="patReset">Zurücksetzen</button></div>
+    <div class="fb" id="fbPat"></div>
+  </div>
+</section>
+
+<!-- 5 Salze bilden -->
+<section class="st" id="s5">
+  <div class="st-head"><div class="st-num">5</div><h2>Salze bilden und benennen <span class="abref">AB 2 A · D</span></h2><p class="task">Ein Salz ist insgesamt ungeladen. Kombiniere Metall-Ionen und Säurerest-Ionen so, dass die Gesamtladung 0 ist. Wähle dann den Namen des Salzes.</p></div>
+  <div class="card stack">
+    <div class="tabs" id="saltTabs" role="tablist"></div>
+    <div id="saltStage" class="stack"></div>
+  </div>
+  <div class="card stack">
+    <h3>Der Säurerest der Essigsäure</h3>
+    <div class="row"><span>Das Säurerest-Ion der Essigsäure heißt</span><select id="acName" style="font:inherit;padding:4px 6px;border:2px solid var(--fehling);border-radius:7px;background:var(--surface)"><option value="">… wählen</option><option value="a">Acetat-Ion</option><option value="c">Chlorid-Ion</option><option value="k">Carbonat-Ion</option></select>
+      <span>mit der Formel</span><select id="acForm" style="font-family:var(--font-mono);padding:4px 6px;border:2px solid var(--fehling);border-radius:7px;background:var(--surface)"><option value="">…</option><option value="1">CH₃COO⁻</option><option value="2">CH₃COOH</option><option value="3">CO₃²⁻</option></select></div>
+    <p>Warum steht das Acetat-Ion in der Formel <span class="f">Ca(CH₃COO)₂</span> in Klammern?</p>
+    <div class="seg" id="brSeg"></div>
+    <div class="row"><button class="btn small" id="acCheck">Prüfen</button></div>
+    <div class="fb" id="fbAc"></div>
+  </div>
+</section>
+
+<!-- 6 Ausgleichen -->
+<section class="st" id="s6">
+  <div class="st-head"><div class="st-num">6</div><h2>Reaktionsgleichungen ausgleichen <span class="abref">AB 2 A–C · E</span></h2><p class="task">Wähle die Koeffizienten so, dass links und rechts von jeder Atomsorte gleich viele Atome stehen. Die Tabelle zählt live mit. Die Formeln selbst änderst du nie.</p></div>
+  <div class="card stack">
+    <div class="row"><span class="hint" id="eqProgress"></span></div>
+    <div class="tabs" id="eqTabs" role="tablist"></div>
+    <div class="eqrow" id="eqRow"></div>
+    <div class="scroll"><table class="atoms" id="eqAtoms"></table></div>
+    <div class="row"><button class="btn" id="eqCheck">Gleichung prüfen</button><button class="btn ghost small" id="eqNext">Nächste Gleichung</button></div>
+    <div class="fb" id="fbEq"></div>
+  </div>
+  <div class="card stack">
+    <h3>Kontrollfrage</h3>
+    <p>In welchen Gleichungen muss vor der Säure eine <b>2</b> stehen?</p>
+    <div class="statements" id="kqWrap"></div>
+    <div class="fb" id="fbKq"></div>
+  </div>
+</section>
+
+<!-- 7 Stark und schwach -->
+<section class="st" id="s7">
+  <div class="st-head"><div class="st-num">7</div><h2>Starke und schwache Säure <span class="abref">AB 3a · 3b · 3d</span></h2><p class="task">Warum ist Salzsäure bei gleicher Konzentration saurer? Gib beide Säuren in Wasser und zähle die Oxonium-Ionen (H₃O⁺).</p></div>
+  <div class="beakers" id="beakers"></div>
+  <div class="row"><button class="btn" id="dissolve">In Wasser geben</button><button class="btn ghost" id="undissolve">Zurück zu den Molekülen</button></div>
+  <p class="hint">Vereinfachtes Modell, Wassermoleküle sind nicht gezeichnet. In 1 mol/L Essigsäure geben nur etwa 4 von 1000 Molekülen ein Proton ab. Hier wird 1 von 12 gezeigt, damit du es überhaupt siehst.</p>
+  <div class="card stack">
+    <h3>Erkläre mit dem Modell</h3>
+    <div class="cloze" id="sw1"></div>
+    <div class="row"><button class="btn" id="swCheck">Prüfen</button></div>
+    <div class="fb" id="fbSw"></div>
+  </div>
+  <div class="card stack">
+    <h3>Schlussfolgerung in zwei Sätzen</h3>
+    <p>Beantworte die Leitfrage: Warum sind beide Stoffe Säuren, und warum unterscheiden sie sich?</p>
+    <textarea id="concl" placeholder="Essigsäure und Salzsäure sind beide Säuren, weil … Sie unterscheiden sich, weil …"></textarea>
+    <div class="row"><button class="btn ghost" id="showConcl">Musterlösung vergleichen</button></div>
+    <div class="fb info" id="fbConcl"></div>
+  </div>
+</section>
+
+<!-- 8 Transfer -->
+<section class="st" id="s8">
+  <div class="st-head"><div class="st-num">8</div><h2>Anwendungen und Transfer <span class="abref">AB 3c</span></h2><p class="task">Wende dein Wissen auf Alltagssituationen an und plane einen fairen Versuch.</p></div>
+  <div class="card stack">
+    <h3>1) Cleopatras Perle</h3>
+    <p>Der Legende nach löste Cleopatra eine Perle in Essig auf. Perlen bestehen überwiegend aus Calciumcarbonat. Was passiert?</p>
+    <div class="statements" id="pearl"></div>
+    <div class="fb" id="fbPearl"></div>
+  </div>
+  <div class="card stack">
+    <h3>2) Entkalken mit Essig statt mit Salzsäure</h3>
+    <p>Wähle alle zutreffenden Begründungen aus.</p>
+    <div class="statements" id="decal"></div>
+    <div class="row"><button class="btn small" id="decalCheck">Auswahl prüfen</button></div>
+    <div class="fb" id="fbDecal"></div>
+  </div>
+  <div class="card stack">
+    <h3>3) Einen fairen Versuch planen</h3>
+    <p>Frage: <b>Bilden beide Säuren mit Zink Wasserstoff?</b> Entscheide für jeden Faktor, ob du ihn veränderst oder gleich hältst.</p>
+    <div id="factors"></div>
+    <div class="row"><button class="btn small" id="fairCheck">Planung prüfen</button></div>
+    <div class="fb" id="fbFair"></div>
+    <div class="plan" id="planBox" hidden>
+      <div><b>Fragestellung</b>Bilden beide Säuren mit Zink Wasserstoff?</div>
+      <div><b>Material + Durchführung</b>2 Reagenzgläser mit je 3 mL Salzsäure bzw. Essigsäure (1 mol/L), je ein gleich großes Zinkstück. Gas auffangen, Knallgasprobe.</div>
+      <div><b>Erwartete Beobachtung</b>In beiden Gläsern Gasentwicklung, mit Salzsäure schneller. Knallgasprobe jeweils positiv.</div>
+      <div><b>Sicherheit</b>Schutzbrille, kleine Mengen, Knallgasprobe nur mit wenig Gas und Abstand zur Flamme.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 Klausur -->
+<section class="st" id="s9">
+  <div class="st-head"><div class="st-num">9</div><h2>Was ich für die Klausur können und wissen muss <span class="abref">AB 4</span></h2><p class="task">Schätze dich ehrlich ein. Bei „üben“ findest du die passende Station daneben.</p></div>
+  <div class="keyfacts">
+    <div class="kf"><h3>Reaktionsmuster</h3><p>Säure + unedles Metall → Salz + Wasserstoff<br>Säure + Metalloxid/-hydroxid → Salz + Wasser<br>Säure + Carbonat → Salz + Wasser + Kohlenstoffdioxid</p></div>
+    <div class="kf blue"><h3>Salze bilden</h3><p>Metall-Ion + Säurerest-Ion, Gesamtladung 0: Ca²⁺ + 2 Cl⁻ → CaCl₂. Salzsäure bildet Chloride (Cl⁻), Essigsäure Acetate (CH₃COO⁻, in Klammern).</p></div>
+    <div class="kf green"><h3>Ausgleichen</h3><p>Nur Koeffizienten ergänzen, Indizes nie ändern. Mit zweiwertigen Metall-Ionen (Ca²⁺, Mg²⁺) braucht man zwei Säureteilchen.</p></div>
+    <div class="kf red"><h3>Stark und schwach</h3><p>Salzsäure gibt praktisch vollständig Protonen ab, Essigsäure nur zu einem kleinen Teil. Gleiche Konzentration: Salzsäure hat mehr H₃O⁺, den kleineren pH-Wert und reagiert schneller.</p></div>
+  </div>
+  <div class="card check" id="checklist"></div>
+  <div class="fb info" id="fbCheck"></div>
+</section>
+
+<footer>Universalindikatorfarben vereinfacht dargestellt. Erstellt für die Einführungsphase (EF).</footer>
+</div>
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(tag,attrs={},html)=>{const e=document.createElement(tag);for(const k in attrs){if(k==="class")e.className=attrs[k];else if(k.startsWith("on"))e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k]);}if(html!=null)e.innerHTML=html;return e;};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const fb=(id,cls,html)=>{const f=$("#"+id);f.className="fb "+(cls||"");f.innerHTML=html||"";};
+const LMS=window.LMS&&window.LMS.active?window.LMS:null; // nur im SCORM-Paket vorhanden
+const local={get(k,d){try{const v=localStorage.getItem("essig:"+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem("essig:"+k,JSON.stringify(v));}catch(e){}}};
+const store={get(k,d){return LMS?LMS.get(k,local.get(k,d)):local.get(k,d);},set(k,v){local.set(k,v);if(LMS)LMS.set(k,v);}};
+const done=new Set(store.get("done",[]));
+const TOTAL=9;
+function paintNav(){$$("#nav a").forEach(a=>a.classList.toggle("done",done.has(+a.dataset.s)));}
+function markDone(n){done.add(n);store.set("done",[...done]);paintNav();if(LMS)LMS.progress(done.size,TOTAL);}
+if(LMS)LMS.progress(done.size,TOTAL);
+paintNav();
+const selStyle="font:inherit;padding:4px 6px;border:2px solid var(--fehling);border-radius:7px;background:var(--surface)";
+
+/* ---------- Drag & Drop (Maus, Touch, Antippen) ---------- */
+const picked={};
+function clearMarks(grp){$$(`[data-group="${grp}"] [data-id]`).forEach(x=>x.classList.remove("ok","no","picked","dragging"));$$(`[data-drop][data-group="${grp}"]`).forEach(s=>s.classList.remove("ok","no","armed"));}
+function placeInto(item,target){
+  const grp=target.dataset.group;
+  if(target.dataset.cap==="1"){const occ=[...target.children].find(c=>c.dataset.id&&c!==item);if(occ)$(`[data-drop][data-group="${grp}"][data-pool]`).append(occ);}
+  target.append(item);picked[grp]=null;clearMarks(grp);
+}
+function initDnD(group){
+  const targets=()=>$$(`[data-drop][data-group="${group}"]`);
+  targets().forEach(t=>t.addEventListener("click",e=>{const it=picked[group];if(!it)return;if(e.target.closest("[data-id]")===it)return;placeInto(it,t);}));
+  document.addEventListener("pointerdown",e=>{
+    const it=e.target.closest("[data-id]");if(!it||!it.closest(`[data-group="${group}"]`))return;
+    if(e.button&&e.button!==0)return;
+    const sx=e.clientX,sy=e.clientY;let ghost=null,over=null;
+    const move=ev=>{
+      if(!ghost){if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;
+        ghost=it.cloneNode(true);ghost.classList.add("ghost");ghost.style.width=it.offsetWidth+"px";document.body.append(ghost);it.classList.add("dragging");}
+      ev.preventDefault();
+      if(ev.clientY>innerHeight-70)scrollBy(0,14);else if(ev.clientY<110)scrollBy(0,-14);
+      ghost.style.left=(ev.clientX-ghost.offsetWidth/2)+"px";ghost.style.top=(ev.clientY-ghost.offsetHeight/2)+"px";
+      const t=document.elementFromPoint(ev.clientX,ev.clientY);const tg=t&&t.closest(`[data-drop][data-group="${group}"]`);
+      if(over&&over!==tg)over.classList.remove("over");if(tg)tg.classList.add("over");over=tg;
+    };
+    const up=()=>{
+      window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",up);
+      if(ghost){ghost.remove();it.classList.remove("dragging");if(over){over.classList.remove("over");placeInto(it,over);}}
+      else{const was=picked[group]===it;clearMarks(group);picked[group]=was?null:it;
+        if(!was){it.classList.add("picked");targets().forEach(t=>{if(!t.dataset.pool)t.classList.add("armed");});}}
+    };
+    window.addEventListener("pointermove",move,{passive:false});window.addEventListener("pointerup",up);window.addEventListener("pointercancel",up);
+  });
+}
+function mkDrop(node,group,opts={}){node.dataset.drop="1";node.dataset.group=group;if(opts.pool)node.dataset.pool="1";if(opts.cap)node.dataset.cap="1";}
+
+/* ---------- Auswahl-Aussagen (Einfach- und Mehrfachauswahl) ---------- */
+function choiceList(host,items,multi,onPick){
+  host.innerHTML="";
+  items.forEach((it,i)=>{const b=el("button",{class:"choice",type:"button","data-i":i,"aria-pressed":"false"},it.t);
+    b.addEventListener("click",()=>{
+      if(multi){b.classList.toggle("on");b.setAttribute("aria-pressed",b.classList.contains("on"));$$(".choice",host).forEach(x=>x.classList.remove("right","wrong"));}
+      else onPick(i,b);
+    });host.append(b);});
+}
+
+/* =========================================================
+   1  pH-Wert (V6)
+   ========================================================= */
+const PH_COL=["#b5121b","#d7261e","#ef4a24","#f47c20","#fbab18","#f6d10f","#c9d72a","#77bc43","#3ea54b","#1e9b8a","#1f7fb8","#2d5aa6","#3e3d93","#4f2a83","#5b1f6e"];
+const ACIDS=[
+  {k:"hcl",name:"Salzsäure",f:"HCl",c:"1 mol/L",col:PH_COL[0],ok:[0,1]},
+  {k:"hac",name:"Essigsäure",f:"CH₃COOH",c:"1 mol/L",col:"#f0612a",ok:[2,3]}
+];
+const phState={hcl:{dropped:false,ph:null},hac:{dropped:false,ph:null}};
+const stripSVG=a=>`<svg class="strip" viewBox="0 0 300 120" role="img" aria-label="Indikatorstreifen ${a.name}">
+  <rect x="20" y="70" width="260" height="34" rx="4" class="paper" id="paper-${a.k}" fill="#f3d98a" stroke="var(--line)"/>
+  <text x="150" y="91" text-anchor="middle" font-family="monospace" font-size="12" fill="#5a4a1a" id="plabel-${a.k}">${a.f}</text>
+  <g id="drop-${a.k}"><path d="M140 6h20v28l-6 10h-8l-6-10z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><rect x="138" y="0" width="24" height="10" rx="3" fill="var(--bad)" opacity=".75"/></g>
+  <circle id="d1-${a.k}" cx="150" cy="50" r="4" fill="var(--fehling)" opacity="0"/>
+</svg>`;
+const ac=$("#acidCards");
+ACIDS.forEach(a=>{
+  const card=el("div",{class:"acidcard"});
+  card.innerHTML=`<h3>${a.name} <span class="f">${a.f}, ${a.c}</span></h3>${stripSVG(a)}
+  <div class="row"><button class="btn small" id="dropBtn-${a.k}">2 Tropfen auftropfen</button><span class="hint" id="phRead-${a.k}">Noch kein Tropfen.</span></div>
+  <div class="phwrap"><div class="phscale" id="scale-${a.k}"></div></div>`;
+  ac.append(card);
+  const sc=$("#scale-"+a.k,card);
+  PH_COL.forEach((c,i)=>{const b=el("button",{type:"button",style:`background:${c}`,"aria-label":`pH ${i}`,disabled:""},String(i));
+    b.addEventListener("click",()=>{phState[a.k].ph=i;$$("button",sc).forEach(x=>x.classList.toggle("on",x===b));$("#phRead-"+a.k).textContent=`abgelesen: pH ${i}`;fb("fbPh");});
+    sc.append(b);});
+  $("#dropBtn-"+a.k,card).addEventListener("click",()=>{
+    const d=$("#d1-"+a.k);d.setAttribute("opacity","1");d.animate?d.animate([{transform:"translateY(0)"},{transform:"translateY(26px)"}],{duration:450,iterations:2}):null;
+    setTimeout(()=>{d.setAttribute("opacity","0");$("#paper-"+a.k).setAttribute("fill",a.col);$("#plabel-"+a.k).setAttribute("fill","#fff");
+      phState[a.k].dropped=true;$$("button",sc).forEach(x=>x.disabled=false);$("#phRead-"+a.k).textContent="Vergleiche jetzt mit der Skala.";},900);
+  });
+});
+function resetPh(){ACIDS.forEach(a=>{phState[a.k]={dropped:false,ph:null};$("#paper-"+a.k).setAttribute("fill","#f3d98a");$("#plabel-"+a.k).setAttribute("fill","#5a4a1a");$$("#scale-"+a.k+" button").forEach(b=>{b.disabled=true;b.classList.remove("on");});$("#phRead-"+a.k).textContent="Noch kein Tropfen.";});fb("fbPh");}
+$("#phReset").addEventListener("click",resetPh);
+let phOk=false,phStOk=false;
+const s1check=()=>{if(phOk&&phStOk)markDone(1);};
+$("#phCheck").addEventListener("click",()=>{
+  const msgs=[];let ok=true;
+  ACIDS.forEach(a=>{const s=phState[a.k];
+    if(!s.dropped){ok=false;msgs.push(`${a.name}: Tropfe zuerst die Säure auf den Streifen.`);return;}
+    if(s.ph==null){ok=false;msgs.push(`${a.name}: Tippe den passenden pH-Wert auf der Skala an.`);return;}
+    if(!a.ok.includes(s.ph)){ok=false;msgs.push(`${a.name}: pH ${s.ph} passt nicht zur Farbe. Vergleiche den Streifen noch einmal mit der Skala.`);}
+  });
+  if(ok){phOk=true;fb("fbPh","ok","Gut abgelesen. Salzsäure: pH ≈ 0–1 (rot), Essigsäure: pH ≈ 2–3 (orange). Trage die Werte in die Tabelle zu V6 ein.");s1check();}
+  else fb("fbPh","bad",msgs.join("<br>"));
+});
+const PHST=[
+  {t:"Beide Lösungen sind sauer (pH < 7).",ok:1},
+  {t:"Salzsäure hat den kleineren pH-Wert.",ok:1},
+  {t:"Beide Säuren haben dieselbe Konzentration, aber verschiedene pH-Werte.",ok:1},
+  {t:"Essigsäure ist bei gleicher Konzentration saurer als Salzsäure.",ok:0},
+  {t:"Der Unterschied kommt daher, dass die Essigsäure verdünnter ist.",ok:0}
+];
+choiceList($("#phStatements"),PHST,true);
+$("#phStCheck").addEventListener("click",()=>{
+  let wrong=0,miss=0;$$("#phStatements .choice").forEach(b=>{const it=PHST[+b.dataset.i];const on=b.classList.contains("on");
+    b.classList.remove("right","wrong");if(on&&it.ok)b.classList.add("right");else if(on&&!it.ok){b.classList.add("wrong");wrong++;}else if(!on&&it.ok)miss++;});
+  if(!wrong&&!miss){phStOk=true;fb("fbPhSt","ok","Genau. Gleiche Konzentration, trotzdem unterschiedlich sauer. Warum das so ist, klärst du in Station 7.");s1check();}
+  else fb("fbPhSt","bad",(wrong?"Mindestens eine Aussage passt nicht zu deinen Messwerten. Die Konzentration ist laut Aufgabe gleich (1 mol/L). ":"")+(miss?`Es fehlen noch ${miss} passende Aussage${miss>1?"n":""}.`:""));
+});
+
+/* =========================================================
+   2  Magnesium und Marmor (V7/V8)
+   ========================================================= */
+const RATE={langsam:{n:3,d:[2.6,3.4],t:"26s",s:.75},mittel:{n:7,d:[1.4,2],t:"18s",s:.45},heftig:{n:15,d:[.6,1],t:"9s",s:.08}};
+function tubeSVG(id,solid){
+  const sol=solid==="mg"
+    ?`<rect class="solid" id="sol-${id}" x="34" y="132" width="10" height="34" rx="1.5" fill="var(--metal)" stroke="var(--ink)" stroke-width="1"/>`
+    :`<path class="solid" id="sol-${id}" d="M28 168l4-12 10-4 9 3 4 11-6 6H33z" fill="var(--chalk)" stroke="var(--chalk-edge)" stroke-width="1.4"/>`;
+  return `<svg class="rt" id="svg-${id}" viewBox="0 0 80 200" role="img" aria-label="Reagenzglas">
+    <path class="heat" d="M6 120c-4-6 4-10 0-16M74 120c-4-6 4-10 0-16"/>
+    <path d="M22 70h36v92a18 18 0 0 1-36 0z" class="acid"/>
+    <g id="sg-${id}" hidden>${sol}</g>
+    <g id="bub-${id}"></g>
+    <path d="M20 6v156a20 20 0 0 0 40 0V6" class="glass"/></svg>`;
+}
+function bubbles(gId,rate,yStart,h){
+  const g=$("#"+gId);g.innerHTML="";if(!rate)return;
+  const r=RATE[rate];
+  for(let i=0;i<r.n;i++){
+    const d=r.d[0]+Math.random()*(r.d[1]-r.d[0]);
+    const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    c.setAttribute("cx",String(28+Math.random()*24));c.setAttribute("cy",String(yStart-Math.random()*8));c.setAttribute("r",String(1.6+Math.random()*2.2));
+    c.setAttribute("class","bub");c.style.setProperty("--d",d+"s");c.style.setProperty("--dl",(-Math.random()*d)+"s");c.style.setProperty("--h",h+"px");g.append(c);
+  }
+}
+const TUBES=[
+  {id:"v7mg",title:"V7 · Essigsäure + Mg",solid:"mg",rate:"mittel",ok:["langsam","mittel"],warm:false,obs:"Gleichmäßige Gasbläschen am Magnesiumband, das Band wird langsam kleiner."},
+  {id:"v7ca",title:"V7 · Essigsäure + Marmor",solid:"ca",rate:"langsam",ok:["langsam"],warm:false,obs:"Wenige Gasbläschen steigen langsam auf, der Marmor löst sich kaum sichtbar."},
+  {id:"v8mg",title:"V8 · Salzsäure + Mg",solid:"mg",rate:"heftig",ok:["heftig"],warm:true,obs:"Heftiges Sprudeln, das Glas wird warm, das Band löst sich schnell vollständig auf."},
+  {id:"v8ca",title:"V8 · Salzsäure + Marmor",solid:"ca",rate:"heftig",ok:["heftig"],warm:false,obs:"Starkes Aufschäumen, der Marmor löst sich zügig auf."}
+];
+const tubesEl=$("#tubes");
+TUBES.forEach(t=>{
+  const c=el("div",{class:"tubecard"});
+  c.innerHTML=`<h3>${t.title}</h3>${tubeSVG(t.id,t.solid)}<button class="btn small" id="add-${t.id}">${t.solid==="mg"?"Magnesiumband":"Marmorstück"} zugeben</button>
+  <p class="obs-t" id="obs-${t.id}">Noch nichts zugegeben.</p>
+  <select id="rate-${t.id}" aria-label="Einschätzung ${t.title}"><option value="">Reaktion ist …</option><option>langsam</option><option>mittel</option><option>heftig</option></select>`;
+  tubesEl.append(c);
+  $("#rate-"+t.id,c).addEventListener("change",e=>e.target.classList.remove("ok","no"));
+  $("#add-"+t.id,c).addEventListener("click",()=>{
+    const sg=$("#sg-"+t.id);sg.hidden=false;const sol=$("#sol-"+t.id);
+    sol.style.setProperty("--t",RATE[t.rate].t);sol.style.transform="scale(1)";
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{sol.style.transform=`scale(${RATE[t.rate].s})`;}));
+    bubbles("bub-"+t.id,t.rate,162,-88);
+    if(t.warm)setTimeout(()=>$("#svg-"+t.id).classList.add("warm"),1500);
+    $("#obs-"+t.id).textContent=t.obs;$("#add-"+t.id).disabled=true;
+  });
+});
+$("#tubeReset").addEventListener("click",()=>{TUBES.forEach(t=>{$("#sg-"+t.id).hidden=true;const s=$("#sol-"+t.id);s.style.transition="none";s.style.transform="scale(1)";void s.getBoundingClientRect();s.style.transition="";$("#bub-"+t.id).innerHTML="";$("#svg-"+t.id).classList.remove("warm");$("#obs-"+t.id).textContent="Noch nichts zugegeben.";$("#add-"+t.id).disabled=false;$("#rate-"+t.id).value="";$("#rate-"+t.id).classList.remove("ok","no");});fb("fbTube");});
+let tubeOk=false,bdOk=false;const s2check=()=>{if(tubeOk&&bdOk)markDone(2);};
+$("#tubeCheck").addEventListener("click",()=>{
+  const notAdded=TUBES.filter(t=>!$("#add-"+t.id).disabled);
+  if(notAdded.length){fb("fbTube","bad","Gib zuerst in alle vier Reagenzgläser den Feststoff.");return;}
+  let wrong=0,empty=0;TUBES.forEach(t=>{const s=$("#rate-"+t.id);s.classList.remove("ok","no");if(!s.value){empty++;return;}const g=t.ok.includes(s.value);s.classList.add(g?"ok":"no");if(!g)wrong++;});
+  if(empty){fb("fbTube","bad",`Schätze noch ${empty} Reagenzgl${empty>1?"äser":"as"} ein.`);return;}
+  if(wrong){fb("fbTube","bad","Vergleiche die Bläschen: Wo steigen sie langsam und vereinzelt auf, wo sprudelt es stark?");return;}
+  tubeOk=true;fb("fbTube","ok","Richtig. In allen vier Ansätzen entsteht ein Gas und der Feststoff löst sich. Mit Salzsäure laufen beide Reaktionen deutlich heftiger ab.");s2check();
+});
+const BD=[["b1","Am Magnesiumband steigen Gasbläschen auf.","b"],["b2","Das Reagenzglas mit Salzsäure wird warm.","b"],["b3","Der Marmor wird mit der Zeit kleiner.","b"],["b4","In Salzsäure sprudelt es stärker als in Essigsäure.","b"],
+  ["d1","Es entsteht Wasserstoff.","d"],["d2","Aus dem Marmor entsteht Kohlenstoffdioxid.","d"],["d3","Magnesium reagiert zu einem Salz.","d"],["d4","Salzsäure enthält mehr Teilchen, die sauer wirken.","d"]];
+const bdPool=$("#bdPool");mkDrop(bdPool,"bd",{pool:1});mkDrop($("#zoneB"),"bd");mkDrop($("#zoneD"),"bd");
+function fillBd(){$$("#s2 [data-id]").forEach(x=>x.remove());shuffle(BD).forEach(([id,t,k])=>bdPool.append(el("div",{class:"chip","data-id":id,"data-k":k,tabindex:"0"},t)));}
+fillBd();initDnD("bd");
+$("#bdReset").addEventListener("click",()=>{fillBd();fb("fbBd");});
+$("#bdCheck").addEventListener("click",()=>{
+  const left=$$("[data-id]",bdPool).length;let wrong=0;
+  [["#zoneB","b"],["#zoneD","d"]].forEach(([z,k])=>$$("[data-id]",$(z)).forEach(c=>{const g=c.dataset.k===k;c.classList.add(g?"ok":"no");if(!g)wrong++;}));
+  if(!left&&!wrong){bdOk=true;fb("fbBd","ok","Sauber getrennt. Auf dem AB schreibst du in die Tabelle nur Beobachtungen. Deutungen gehören in die Auswertung.");s2check();}
+  else fb("fbBd","bad",(wrong?`${wrong} Karte${wrong>1?"n liegen":" liegt"} falsch. Frage dich: Kann ich das sehen oder ist es schon eine Erklärung mit Stoffnamen? `:"")+(left?`${left} Karte${left>1?"n sind":" ist"} noch nicht sortiert.`:""));
+});
+
+/* =========================================================
+   3  Vier Calciumverbindungen
+   ========================================================= */
+const CA=[
+  {k:"ca",name:"Calcium",f:"Ca",cls:"metall",gas:"h2",solid:"mg",
+   r:{hcl:["heftig","Heftige Gasentwicklung, Erwärmung, das Calcium löst sich schnell."],hac:["mittel","Deutliche Gasentwicklung, etwas langsamer. Eine leichte Trübung ist möglich."]}},
+  {k:"cao",name:"Calciumoxid",f:"CaO",cls:"oxid",gas:"none",solid:"ca",
+   r:{hcl:[null,"Kein Gas. Der Feststoff löst sich, die Lösung wird deutlich warm."],hac:[null,"Kein Gas. Der Feststoff löst sich langsamer, die Lösung wird warm."]}},
+  {k:"caoh",name:"Calciumhydroxid",f:"Ca(OH)₂",cls:"hydroxid",gas:"none",solid:"ca",
+   r:{hcl:[null,"Kein Gas. Der Feststoff löst sich, es entsteht eine klare Lösung."],hac:[null,"Kein Gas. Der Feststoff löst sich etwas langsamer."]}},
+  {k:"caco3",name:"Calciumcarbonat",f:"CaCO₃",cls:"carbonat",gas:"co2",solid:"ca",
+   r:{hcl:["heftig","Starkes Aufschäumen, der Feststoff löst sich zügig."],hac:["langsam","Langsames Perlen, der Feststoff löst sich nur langsam."]}}
+];
+const miniTube=(id,solid)=>`<svg viewBox="0 0 40 110" aria-hidden="true"><path d="M11 40h18v52a9 9 0 0 1-18 0z" fill="var(--fehling-soft)"/><g id="msg-${id}" hidden>${solid==="mg"?`<rect class="solid" id="msol-${id}" x="16" y="78" width="7" height="20" rx="1" fill="var(--metal)" stroke="var(--ink)" stroke-width=".8"/>`:`<path class="solid" id="msol-${id}" d="M13 100l2-7 6-3 5 2 2 7-3 3h-9z" fill="var(--chalk)" stroke="var(--chalk-edge)"/>`}</g><g id="mbub-${id}"></g><path d="M10 4v88a10 10 0 0 0 20 0V4" fill="none" stroke="var(--ink)" stroke-width="2"/></svg>`;
+const caBody=$("#caTable tbody");
+CA.forEach(s=>{
+  const tr=el("tr");tr.append(el("td",{},`<b>${s.name}</b><br><span class="f">${s.f}</span>`));
+  ["hcl","hac"].forEach(a=>{const id=s.k+"-"+a;const td=el("td",{class:"res"});
+    td.innerHTML=`<div class="mini">${miniTube(id,s.solid)}<div class="stack" style="gap:6px"><button class="btn ghost small" id="run-${id}">Ansatz starten</button><span id="res-${id}"></span></div></div>`;
+    tr.append(td);});
+  caBody.append(tr);
+});
+CA.forEach(s=>["hcl","hac"].forEach(a=>{const id=s.k+"-"+a;
+  $("#run-"+id).addEventListener("click",e=>{
+    $("#msg-"+id).hidden=false;const sol=$("#msol-"+id);const rate=s.r[a][0];
+    sol.style.setProperty("--t",rate?RATE[rate].t:"14s");requestAnimationFrame(()=>requestAnimationFrame(()=>{sol.style.transform=`scale(${rate?RATE[rate].s:(a==="hcl"?.1:.4)})`;}));
+    if(rate){const g=$("#mbub-"+id);bubbles("mbub-"+id,rate,98,-52);$$("circle",g).forEach(c=>{c.setAttribute("cx",String(13+Math.random()*14));c.setAttribute("r",String(1+Math.random()*1.4));});}
+    $("#res-"+id).textContent=s.r[a][1];e.currentTarget.disabled=true;
+  });
+}));
+const caSortBody=$("#caSort tbody");
+const CLS=[["","… wählen"],["metall","Metall"],["oxid","Metalloxid"],["hydroxid","Metallhydroxid"],["carbonat","Carbonat"]];
+const GAS=[["","… wählen"],["none","kein Gas"],["h2","Wasserstoff"],["co2","Kohlenstoffdioxid"],["o2","Sauerstoff"]];
+CA.forEach(s=>{const tr=el("tr");tr.append(el("td",{},`${s.name} <span class="f">${s.f}</span>`));
+  [["cls",CLS],["gas",GAS]].forEach(([k,opts])=>{const td=el("td");const sel=el("select",{id:`${k}-${s.k}`,"aria-label":`${k==="cls"?"Stoffklasse":"Gas"} ${s.name}`});opts.forEach(([v,t])=>sel.append(el("option",{value:v},t)));sel.addEventListener("change",()=>sel.classList.remove("ok","no"));td.append(sel);tr.append(td);});
+  caSortBody.append(tr);});
+$("#caFaster").addEventListener("change",e=>e.target.classList.remove("ok","no"));
+$("#caCheck").addEventListener("click",()=>{
+  let wrong=0,empty=0;const msgs=[];
+  CA.forEach(s=>{[["cls",s.cls],["gas",s.gas]].forEach(([k,v])=>{const sel=$(`#${k}-${s.k}`);sel.classList.remove("ok","no");if(!sel.value){empty++;return;}const g=sel.value===v;sel.classList.add(g?"ok":"no");if(!g){wrong++;
+    if(k==="gas"&&s.gas==="none")msgs.push(`${s.name}: Hier hast du keine Gasbläschen gesehen.`);
+    else if(k==="gas"&&s.gas==="h2")msgs.push("Ein unedles Metall bildet mit einer Säure Wasserstoff.");
+    else if(k==="gas"&&s.gas==="co2")msgs.push("Carbonate bilden mit Säuren Kohlenstoffdioxid (Kalkwasserprobe).");
+    else msgs.push(`${s.name}: Achte auf die Endung im Namen (-oxid, -hydroxid, -carbonat).`);}});});
+  const fs=$("#caFaster");fs.classList.remove("ok","no");if(!fs.value)empty++;else if(fs.value!=="hcl"){fs.classList.add("no");wrong++;msgs.push("Vergleiche die Ansätze mit gleichem Feststoff: Wo ging es schneller?");}else fs.classList.add("ok");
+  if(empty){fb("fbCa","bad",`Fülle noch ${empty} Feld${empty>1?"er":""} aus.`);return;}
+  if(wrong){fb("fbCa","bad",[...new Set(msgs)].join("<br>"));return;}
+  fb("fbCa","ok","Richtig. Gas entsteht bei Calcium (Wasserstoff) und Calciumcarbonat (Kohlenstoffdioxid). Calciumoxid und Calciumhydroxid lösen sich ohne Gas. Salzsäure reagiert jeweils schneller.");markDone(3);
+});
+
+/* =========================================================
+   4  Reaktionsmuster
+   ========================================================= */
+const PAT=[["met","Säure + unedles Metall"],["oxh","Säure + Metalloxid oder Metallhydroxid"],["car","Säure + Carbonat"]];
+const PCARDS=[["met","Salz + Wasserstoff"],["oxh","Salz + Wasser"],["car","Salz + Wasser + Kohlenstoffdioxid"],["x1","Salz + Sauerstoff"],["x2","nur Wasser"]];
+const patPool=$("#patPool");mkDrop(patPool,"pat",{pool:1});
+PAT.forEach(([k,t])=>{const line=el("div",{class:"line"});line.append(el("div",{class:"lhs"},t),el("span",{class:"op"},"→"));const sl=el("div",{class:"slot","data-ok":k},'<span class="ph">Produkte</span>');mkDrop(sl,"pat",{cap:1});line.append(sl);$("#patLines").append(line);});
+function fillPat(){$$("#s4 [data-id]").forEach(x=>x.remove());shuffle(PCARDS).forEach(([id,t])=>patPool.append(el("div",{class:"chip","data-id":id,tabindex:"0"},t)));}
+fillPat();initDnD("pat");
+$("#patReset").addEventListener("click",()=>{fillPat();fb("fbPat");});
+$("#patCheck").addEventListener("click",()=>{
+  let r=0;const sl=$$("#patLines .slot");sl.forEach(s=>{const c=s.querySelector("[data-id]");s.classList.remove("ok","no");if(!c)return;const g=c.dataset.id===s.dataset.ok;s.classList.add(g?"ok":"no");if(g)r++;});
+  if(r===3){fb("fbPat","ok","Das ist das Muster. Es gilt für Salzsäure und Essigsäure gleichermaßen. Ergänze damit den Lückentext F auf dem AB.");markDone(4);}
+  else fb("fbPat","bad",`${r} von 3 richtig. Tipp: Denk an deine Gasnachweise aus Station 3. Sauerstoff entsteht bei keiner dieser Reaktionen.`);
+});
+
+/* =========================================================
+   5  Salze bilden und benennen
+   ========================================================= */
+const SUBD={"0":"₀","1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆"};
+const sub=n=>String(n).split("").map(d=>SUBD[d]).join("");
+const SALTS=[
+  {k:"mgcl",tab:"Mg + HCl",metal:"Magnesium",m:"Mg",an:"Cl",anLab:"Cl⁻",poly:false,name:"Magnesiumchlorid"},
+  {k:"mgac",tab:"Mg + CH₃COOH",metal:"Magnesium",m:"Mg",an:"CH₃COO",anLab:"CH₃COO⁻",poly:true,name:"Magnesiumacetat"},
+  {k:"cacl",tab:"Ca + HCl",metal:"Calcium",m:"Ca",an:"Cl",anLab:"Cl⁻",poly:false,name:"Calciumchlorid"},
+  {k:"caac",tab:"Ca + CH₃COOH",metal:"Calcium",m:"Ca",an:"CH₃COO",anLab:"CH₃COO⁻",poly:true,name:"Calciumacetat"}
+];
+const NAMES=["Magnesiumchlorid","Magnesiumacetat","Calciumchlorid","Calciumacetat","Calciumcarbonat","Magnesiumchlorat"];
+const saltSolved=new Set(store.get("salts",[]));
+const saltTabs=$("#saltTabs");
+function paintSaltTabs(cur){$$("#saltTabs .tab").forEach((t,i)=>{t.classList.toggle("on",i===cur);t.classList.toggle("solved",saltSolved.has(SALTS[i].k));});}
+SALTS.forEach((s,i)=>saltTabs.append(el("button",{class:"tab",role:"tab",onclick:()=>showSalt(i)},s.tab)));
+function formula(s,nm,na){if(!nm||!na)return "";const M=s.m+(nm>1?sub(nm):"");const A=na>1?(s.poly?`(${s.an})${sub(na)}`:`${s.an}${sub(na)}`):s.an;return M+A;}
+function showSalt(i){
+  paintSaltTabs(i);const s=SALTS[i];let nm=1,na=1;
+  const st=$("#saltStage");st.innerHTML="";
+  st.append(el("p",{},`<b>${s.metal}</b> reagiert mit ${s.poly?"Essigsäure":"Salzsäure"}. Das Metall bildet <span class="f">${s.m}²⁺</span>-Ionen, die Säure liefert <span class="f">${s.anLab}</span>-Ionen.`));
+  const stage=el("div",{class:"ionstage"});
+  const boxM=el("div",{class:"ionbox"}),boxA=el("div",{class:"ionbox"});
+  const rowM=el("div",{class:"ionrow"}),rowA=el("div",{class:"ionrow"});
+  const cnt=(lab,get,set)=>{const c=el("div",{class:"counter"});const n=el("span",{class:"num"});
+    c.append(el("button",{class:"btn ghost small",type:"button","aria-label":lab+" entfernen",onclick:()=>{if(get()>1){set(get()-1);upd();}}},"−"),n,el("button",{class:"btn ghost small",type:"button","aria-label":lab+" hinzufügen",onclick:()=>{if(get()<4){set(get()+1);upd();}}},"+"));return [c,n];};
+  const [cM,nM]=cnt(s.m+"²⁺",()=>nm,v=>nm=v),[cA,nA]=cnt(s.anLab,()=>na,v=>na=v);
+  boxM.append(el("h3",{},"Metall-Ionen"),rowM,cM);boxA.append(el("h3",{},"Säurerest-Ionen"),rowA,cA);
+  stage.append(boxM,boxA);st.append(stage);
+  const bar=el("div",{class:"chargebar"}),fm=el("div",{class:"formula"});
+  const nameSel=el("select",{"aria-label":"Name des Salzes",style:selStyle});[["","Name wählen …"],...NAMES.map(n=>[n,n])].forEach(([v,t])=>nameSel.append(el("option",{value:v},t)));
+  nameSel.addEventListener("change",()=>nameSel.classList.remove("ok","no"));
+  const nr=el("div",{class:"row"});nr.append(el("span",{},"Formel:"),fm,el("span",{},"Name:"),nameSel);
+  const f=el("div",{class:"fb"});
+  const btn=el("button",{class:"btn",onclick:()=>{
+    const q=nm*2-na;nameSel.classList.remove("ok","no");
+    if(q!==0){f.className="fb bad";f.innerHTML=q>0?"Das Salz ist noch positiv geladen. Füge Säurerest-Ionen hinzu.":"Das Salz ist negativ geladen. Füge Metall-Ionen hinzu oder entferne Säurerest-Ionen.";return;}
+    if(nm!==1){f.className="fb bad";f.innerHTML="Die Ladung stimmt, aber die Formel gibt das kleinste Zahlenverhältnis an. Kürze auf 1 Metall-Ion.";return;}
+    const nOk=nameSel.value===s.name;nameSel.classList.add(nOk?"ok":"no");
+    if(!nOk){f.className="fb bad";f.innerHTML=nameSel.value?"Der Name setzt sich aus dem Metall und dem Namen des Säurerest-Ions zusammen (Chlorid bzw. Acetat).":"Wähle noch den Namen.";return;}
+    f.className="fb ok";f.innerHTML=`Richtig: ${s.m}²⁺ + 2 ${s.anLab} → <b class="f">${formula(s,1,2)}</b> (${s.name}).${s.poly?" Das mehratomige Acetat-Ion steht in Klammern, die 2 gilt für die ganze Gruppe.":""}`;
+    saltSolved.add(s.k);store.set("salts",[...saltSolved]);paintSaltTabs(i);if(saltSolved.size===SALTS.length&&acOk)markDone(5);
+  }},"Salz prüfen");
+  const btnRow=el("div",{class:"row"});btnRow.append(btn);
+  st.append(bar,nr,btnRow,f);
+  function upd(){
+    rowM.innerHTML="";rowA.innerHTML="";for(let k=0;k<nm;k++)rowM.append(el("span",{class:"ion cat"},s.m+"²⁺"));for(let k=0;k<na;k++)rowA.append(el("span",{class:"ion an"},s.anLab));
+    nM.textContent=nm;nA.textContent=na;const q=nm*2-na;
+    bar.className="chargebar "+(q===0?"ok":"no");bar.innerHTML=`Gesamtladung: ${nm} · (+2) + ${na} · (−1) = <b>${q>0?"+":""}${q===0?"0":q}</b>${q===0?" ✓":""}`;
+    fm.textContent=formula(s,nm,na);f.className="fb";f.innerHTML="";
+  }
+  upd();
+}
+showSalt(0);
+const BR=[{t:"Weil es aus mehreren Atomen besteht und die 2 für die ganze Gruppe gilt.",ok:1},{t:"Weil Essigsäure eine schwache Säure ist.",ok:0},{t:"Weil das Acetat-Ion zweifach negativ geladen ist.",ok:0}];
+let brPick=null;const brSeg=$("#brSeg");
+BR.forEach((b,i)=>{const x=el("button",{type:"button"},b.t);x.addEventListener("click",()=>{brPick=i;$$("button",brSeg).forEach(y=>y.classList.remove("on","ok","no"));x.classList.add("on");});brSeg.append(x);});
+let acOk=false;
+["#acName","#acForm"].forEach(s=>$(s).addEventListener("change",e=>e.target.classList.remove("ok","no")));
+$("#acCheck").addEventListener("click",()=>{
+  const n=$("#acName"),fo=$("#acForm");let ok=true;
+  [[n,"a"],[fo,"1"]].forEach(([s,v])=>{s.classList.remove("ok","no");const g=s.value===v;s.classList.add(g?"ok":"no");if(!g)ok=false;});
+  $$("button",brSeg).forEach((y,i)=>{y.classList.remove("ok","no");if(i===brPick)y.classList.add(BR[i].ok?"ok":"no");});
+  if(brPick==null||!BR[brPick].ok)ok=false;
+  if(ok){acOk=true;fb("fbAc","ok","Richtig. Das Acetat-Ion CH₃COO⁻ ist einfach negativ geladen und mehratomig. Deshalb Klammern: Ca(CH₃COO)₂.");if(saltSolved.size===SALTS.length)markDone(5);}
+  else fb("fbAc","bad","Noch nicht ganz. Das Säurerest-Ion entsteht, wenn die Essigsäure ihr Proton (H⁺) abgibt. Es ist einfach negativ geladen.");
+});
+
+/* =========================================================
+   6  Gleichungen ausgleichen
+   ========================================================= */
+const SP={
+  Mg:{f:"Mg",a:{Mg:1}},Ca:{f:"Ca",a:{Ca:1}},HCl:{f:"HCl",a:{H:1,Cl:1}},HAc:{f:"CH₃COOH",a:{C:2,H:4,O:2}},
+  MgCl2:{f:"MgCl₂",a:{Mg:1,Cl:2}},CaCl2:{f:"CaCl₂",a:{Ca:1,Cl:2}},MgAc2:{f:"Mg(CH₃COO)₂",a:{Mg:1,C:4,H:6,O:4}},CaAc2:{f:"Ca(CH₃COO)₂",a:{Ca:1,C:4,H:6,O:4}},
+  H2:{f:"H₂",a:{H:2}},H2O:{f:"H₂O",a:{H:2,O:1}},CO2:{f:"CO₂",a:{C:1,O:2}},CaO:{f:"CaO",a:{Ca:1,O:1}},CaOH2:{f:"Ca(OH)₂",a:{Ca:1,O:2,H:2}},CaCO3:{f:"CaCO₃",a:{Ca:1,C:1,O:3}}
+};
+const EQS=[
+  {g:"A",l:["Mg","HCl"],r:["MgCl2","H2"]},{g:"A",l:["Mg","HAc"],r:["MgAc2","H2"]},{g:"A",l:["Ca","HCl"],r:["CaCl2","H2"]},{g:"A",l:["Ca","HAc"],r:["CaAc2","H2"]},
+  {g:"B",l:["CaO","HCl"],r:["CaCl2","H2O"]},{g:"B",l:["CaO","HAc"],r:["CaAc2","H2O"]},{g:"B",l:["CaOH2","HCl"],r:["CaCl2","H2O"]},{g:"B",l:["CaOH2","HAc"],r:["CaAc2","H2O"]},
+  {g:"C",l:["CaCO3","HCl"],r:["CaCl2","H2O","CO2"]},{g:"C",l:["CaCO3","HAc"],r:["CaAc2","H2O","CO2"]}
+];
+const eqSolved=new Set(store.get("eqs",[]));
+let eqi=0,coef=[];
+const eqTabs=$("#eqTabs");
+EQS.forEach((q,i)=>eqTabs.append(el("button",{class:"tab",role:"tab",onclick:()=>loadEq(i)},`${q.g}: ${q.l.map(k=>SP[k].f).join(" + ")}`)));
+function paintEqTabs(){$$("#eqTabs .tab").forEach((t,i)=>{t.classList.toggle("on",i===eqi);t.classList.toggle("solved",eqSolved.has(i));});$("#eqProgress").textContent=`${eqSolved.size} von ${EQS.length} Gleichungen ausgeglichen`;}
+function count(side,offset){const c={};side.forEach((k,j)=>{for(const a in SP[k].a)c[a]=(c[a]||0)+SP[k].a[a]*coef[offset+j];});return c;}
+function loadEq(i){
+  eqi=i;const q=EQS[i];coef=[...q.l,...q.r].map(()=>1);paintEqTabs();fb("fbEq");
+  const row=$("#eqRow");row.innerHTML="";
+  const all=[...q.l,...q.r];
+  all.forEach((k,j)=>{
+    if(j===q.l.length)row.append(el("span",{class:"op"},"→"));else if(j>0)row.append(el("span",{class:"op"},"+"));
+    const sp=el("span",{class:"sp"});const s=el("select",{"aria-label":"Koeffizient vor "+SP[k].f});[1,2,3,4].forEach(n=>s.append(el("option",{value:n},String(n))));
+    s.addEventListener("change",()=>{coef[j]=+s.value;drawAtoms();fb("fbEq");});
+    sp.append(s,el("span",{},SP[k].f));row.append(sp);
+  });
+  drawAtoms();
+}
+function drawAtoms(){
+  const q=EQS[eqi];const L=count(q.l,0),R=count(q.r,q.l.length);
+  const els=["Mg","Ca","C","H","O","Cl"].filter(a=>a in L||a in R);
+  const t=$("#eqAtoms");t.innerHTML="<tr><th>Atomsorte</th><th>links</th><th>rechts</th><th></th></tr>";
+  els.forEach(a=>{const ok=(L[a]||0)===(R[a]||0);t.append(el("tr",{},`<td>${a}</td><td>${L[a]||0}</td><td>${R[a]||0}</td><td class="${ok?"ok":"no"}">${ok?"✓":"✗"}</td>`));});
+}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+$("#eqCheck").addEventListener("click",()=>{
+  const q=EQS[eqi];const L=count(q.l,0),R=count(q.r,q.l.length);
+  const bad=Object.keys({...L,...R}).filter(a=>(L[a]||0)!==(R[a]||0));
+  if(bad.length){fb("fbEq","bad",`Noch nicht ausgeglichen: ${bad.join(", ")}. Tipp: Beginne mit dem Metall und dem Säurerest, gleiche Wasserstoff und Sauerstoff zum Schluss aus.`);return;}
+  if(coef.reduce(gcd)!==1){fb("fbEq","bad","Die Atome stimmen, aber die Koeffizienten lassen sich noch kürzen. Nimm die kleinsten ganzen Zahlen.");return;}
+  eqSolved.add(eqi);store.set("eqs",[...eqSolved]);paintEqTabs();
+  const txt=[...q.l,...q.r].map((k,j)=>(coef[j]>1?coef[j]+" ":"")+SP[k].f);
+  fb("fbEq","ok",`Ausgeglichen: <span class="f" style="white-space:normal">${txt.slice(0,q.l.length).join(" + ")} → ${txt.slice(q.l.length).join(" + ")}</span>. Den Koeffizienten 1 schreibt man nicht.`);
+  if(eqSolved.size===EQS.length&&kqOk)markDone(6);
+});
+$("#eqNext").addEventListener("click",()=>{const n=EQS.findIndex((_,i)=>i>eqi&&!eqSolved.has(i));const m=n>=0?n:EQS.findIndex((_,i)=>!eqSolved.has(i));loadEq(m>=0?m:(eqi+1)%EQS.length);});
+loadEq(0);
+const KQ=[{t:"In allen Gleichungen, weil Ca²⁺ und Mg²⁺ zwei einfach negative Säurerest-Ionen brauchen.",ok:1},{t:"Nur in den Gleichungen mit Essigsäure.",ok:0},{t:"Nur in den Gleichungen, in denen Wasser entsteht.",ok:0}];
+let kqOk=false;
+choiceList($("#kqWrap"),KQ,false,(i,b)=>{$$("#kqWrap .choice").forEach(x=>x.classList.remove("right","wrong"));
+  if(KQ[i].ok){b.classList.add("right");kqOk=true;fb("fbKq","ok","Richtig. Erkennbar an der 2 im Salz: CaCl₂, Ca(CH₃COO)₂, MgCl₂ …");if(eqSolved.size===EQS.length)markDone(6);}
+  else{b.classList.add("wrong");fb("fbKq","bad","Schau dir deine ausgeglichenen Gleichungen an. Wovon hängt die Zahl der Säureteilchen ab: von der Säure oder vom Metall-Ion?");}});
+
+/* =========================================================
+   7  Starke und schwache Säure (Teilchenmodell)
+   ========================================================= */
+const NS="http://www.w3.org/2000/svg";
+const slots=[];for(let r=0;r<3;r++)for(let c=0;c<4;c++)slots.push([62+c*60+(r%2?14:0),118+r*44]);
+function beakerSVG(kind){
+  let s=`<svg class="bk" viewBox="0 0 320 270" role="img" aria-label="${kind==="hcl"?"Salzsäure":"Essigsäure"} im Teilchenmodell">
+   <path class="water" d="M32 86h256v150a14 14 0 0 1-14 14H46a14 14 0 0 1-14-14z"/>
+   <path class="glass" d="M24 20v216a22 22 0 0 0 22 22h228a22 22 0 0 0 22-22V20"/>`;
+  slots.forEach(([x,y],i)=>{
+    const splits=kind==="hcl"||i===5;
+    if(kind==="hcl"){
+      s+=`<g class="pt mol-g" data-i="${i}" style="transform:translate(${x}px,${y}px)"><circle class="hx" cx="-9" cy="0" r="8"/><circle class="cl" cx="7" cy="0" r="12"/><text x="-9" y="0" font-size="9" text-anchor="middle" dominant-baseline="central">H</text><text x="7" y="0" font-size="9" text-anchor="middle" dominant-baseline="central">Cl</text></g>`;
+    }else{
+      s+=`<g class="pt mol-g" data-i="${i}" style="transform:translate(${x}px,${y}px)"><rect class="mol" x="-27" y="-11" width="54" height="22" rx="11"/><text x="0" y="0" font-size="8.5" text-anchor="middle" dominant-baseline="central">CH₃COOH</text></g>`;
+    }
+    if(splits){
+      s+=`<g class="pt ion-a" data-i="${i}" style="transform:translate(${x}px,${y}px);opacity:0"><circle class="hx" cx="0" cy="0" r="14"/><text x="0" y="0" font-size="8" text-anchor="middle" dominant-baseline="central">H₃O⁺</text></g>`;
+      s+=kind==="hcl"
+        ?`<g class="pt ion-b" data-i="${i}" style="transform:translate(${x}px,${y}px);opacity:0"><circle class="cl" cx="0" cy="0" r="12"/><text x="0" y="0" font-size="8.5" text-anchor="middle" dominant-baseline="central">Cl⁻</text></g>`
+        :`<g class="pt ion-b" data-i="${i}" style="transform:translate(${x}px,${y}px);opacity:0"><rect class="ac" x="-26" y="-11" width="52" height="22" rx="11"/><text x="0" y="0" font-size="8" text-anchor="middle" dominant-baseline="central">CH₃COO⁻</text></g>`;
+    }
+  });
+  return s+`<text x="160" y="50" font-size="14" text-anchor="middle">${kind==="hcl"?"Salzsäure, 1 mol/L":"Essigsäure, 1 mol/L"}</text></svg>`;
+}
+const bkWrap=$("#beakers");
+[["hcl","Salzsäure"],["hac","Essigsäure"]].forEach(([k,n])=>{const b=el("div",{class:"beaker"});b.innerHTML=beakerSVG(k)+`<p class="count">Oxonium-Ionen (H₃O⁺): <b id="cnt-${k}">0</b></p>`;b.dataset.k=k;bkWrap.append(b);});
+function setDiss(on){
+  $$(".beaker").forEach(b=>{const k=b.dataset.k;let n=0;
+    $$(".ion-a",b).forEach(g=>{const [x,y]=slots[+g.dataset.i];g.style.transform=`translate(${on?x-16:x}px,${on?y-6:y}px)`;g.style.opacity=on?1:0;if(on)n++;});
+    $$(".ion-b",b).forEach(g=>{const [x,y]=slots[+g.dataset.i];g.style.transform=`translate(${on?x+18:x}px,${on?y+8:y}px)`;g.style.opacity=on?1:0;});
+    $$(".mol-g",b).forEach(g=>{const i=+g.dataset.i;if(k==="hcl"||i===5)g.style.opacity=on?0:1;});
+    $("#cnt-"+k).textContent=n;});
+}
+$("#dissolve").addEventListener("click",()=>setDiss(true));
+$("#undissolve").addEventListener("click",()=>setDiss(false));
+const S=(opts,c)=>({opts,c});
+const SW=["Salzsäure ist eine ",S(["starke","schwache"],0)," Säure: ",S(["praktisch alle","nur sehr wenige"],0)," HCl-Moleküle geben ein Proton an Wassermoleküle ab. Essigsäure ist eine ",S(["starke","schwache"],1)," Säure: Die meisten CH₃COOH-Moleküle ",S(["bleiben als Moleküle in Lösung","zerfallen in Ionen"],0),".<br>Bei gleicher Konzentration enthält Salzsäure deshalb ",S(["mehr","weniger","gleich viele"],0)," Oxonium-Ionen. Ein kleinerer pH-Wert bedeutet eine ",S(["höhere","niedrigere"],0)," Konzentration an Oxonium-Ionen. Darum reagiert ",S(["Salzsäure","Essigsäure"],0)," mit Magnesium und Marmor heftiger.<br>Gemeinsam ist beiden: Sie bilden mit unedlen Metallen ",S(["Wasserstoff","Sauerstoff","Chlor"],0)," und mit Carbonaten ",S(["Kohlenstoffdioxid","Wasserstoff"],0),"."];
+const swSels=[];
+SW.forEach(p=>{if(typeof p==="string")$("#sw1").append(el("span",{},p));else{const s=el("select",{"aria-label":"Lücke"});s.append(el("option",{value:""},"…"));p.opts.forEach((o,i)=>s.append(el("option",{value:i},o)));s.dataset.c=p.c;s.addEventListener("change",()=>s.classList.remove("ok","no"));swSels.push(s);$("#sw1").append(s);}});
+$("#swCheck").addEventListener("click",()=>{let ok=0;swSels.forEach(s=>{const g=s.value!==""&&+s.value===+s.dataset.c;s.classList.remove("ok","no");s.classList.add(g?"ok":"no");if(g)ok++;});
+  if(ok===swSels.length){fb("fbSw","ok","Alles richtig. Gleiche Konzentration heißt nicht gleich viele Oxonium-Ionen. Das entscheidet über pH-Wert und Reaktionsgeschwindigkeit.");markDone(7);}
+  else fb("fbSw","bad",`${ok} von ${swSels.length} Lücken stimmen. Zähle die Oxonium-Ionen im Modell oben.`);});
+const cc=$("#concl");cc.value=store.get("concl","");cc.addEventListener("input",()=>store.set("concl",cc.value));
+$("#showConcl").addEventListener("click",()=>fb("fbConcl","info","<b>Musterlösung:</b> Essigsäure und Salzsäure sind beide Säuren, weil ihre Lösungen sauer reagieren (pH < 7) und sie nach demselben Muster reagieren: mit unedlen Metallen zu Salz und Wasserstoff, mit Carbonaten zu Salz, Wasser und Kohlenstoffdioxid und mit Metalloxiden/-hydroxiden zu Salz und Wasser. Sie unterscheiden sich, weil Salzsäure eine starke Säure ist, die in Wasser praktisch vollständig Protonen abgibt, Essigsäure dagegen eine schwache Säure, die das nur zu einem kleinen Teil tut. Bei gleicher Konzentration hat Salzsäure deshalb mehr Oxonium-Ionen, den kleineren pH-Wert und reagiert schneller."));
+
+/* =========================================================
+   8  Transfer
+   ========================================================= */
+let pearlOk=false,decalOk=false,fairOk=false;const s8check=()=>{if(pearlOk&&decalOk&&fairOk)markDone(8);};
+const PEARL=[
+  {t:"Calciumcarbonat reagiert mit der Essigsäure zu Calciumacetat, Wasser und Kohlenstoffdioxid. Die Perle löst sich unter Gasbläschen auf.",ok:1},
+  {t:"Die Perle schmilzt, weil Essig warm ist.",ok:0,w:"Schmelzen ist kein chemischer Vorgang. Denk an Marmor in V7."},
+  {t:"Es entsteht Wasserstoff, weil Calciumcarbonat ein Metall ist.",ok:0,w:"Calciumcarbonat ist kein Metall, sondern ein Carbonat. Welches Gas entsteht bei Carbonaten?"},
+  {t:"Nichts, denn Essigsäure ist zu schwach, um mit Calciumcarbonat zu reagieren.",ok:0,w:"Essigsäure reagiert langsamer, aber sie reagiert. Erinnere dich an das Perlen in V7."}
+];
+choiceList($("#pearl"),PEARL,false,(i,b)=>{$$("#pearl .choice").forEach(x=>x.classList.remove("right","wrong"));
+  if(PEARL[i].ok){b.classList.add("right");pearlOk=true;fb("fbPearl","ok","Richtig: CaCO₃ + 2 CH₃COOH → Ca(CH₃COO)₂ + H₂O + CO₂");s8check();}
+  else{b.classList.add("wrong");fb("fbPearl","bad",PEARL[i].w);}});
+const DECAL=[
+  {t:"Kalk ist Calciumcarbonat. Essigsäure löst ihn – nur langsamer als Salzsäure.",ok:1},
+  {t:"Haushaltsessig ist eine schwache, verdünnte Säure und im Umgang wenig gefährlich.",ok:1},
+  {t:"Salzsäure ist ätzend und würde auch Metallteile der Maschine stark angreifen.",ok:1},
+  {t:"Essigsäure reagiert nicht mit Kalk, sie spült ihn nur weg.",ok:0},
+  {t:"Salzsäure reagiert nicht mit Kalk.",ok:0}
+];
+choiceList($("#decal"),DECAL,true);
+$("#decalCheck").addEventListener("click",()=>{let wrong=0,miss=0;$$("#decal .choice").forEach(b=>{const it=DECAL[+b.dataset.i];const on=b.classList.contains("on");b.classList.remove("right","wrong");if(on&&it.ok)b.classList.add("right");else if(on&&!it.ok){b.classList.add("wrong");wrong++;}else if(!on&&it.ok)miss++;});
+  if(!wrong&&!miss){decalOk=true;fb("fbDecal","ok","Genau. Reaktionsfähig genug und dabei sicherer: Deshalb nimmt man im Haushalt Essig.");s8check();}
+  else fb("fbDecal","bad",(wrong?"Mindestens eine Begründung stimmt nicht. Beide Säuren reagieren mit Kalk. ":"")+(miss?`Es fehlen noch ${miss} zutreffende Begründung${miss>1?"en":""}.`:""));});
+const FACT=[["Säureart (Salzsäure oder Essigsäure)","v"],["Konzentration der Säure","k"],["Volumen der Säure","k"],["Größe des Zinkstücks","k"],["Temperatur","k"]];
+const fState={};
+FACT.forEach(([t,ok],i)=>{const row=el("div",{class:"factor"});row.append(el("span",{},t));const seg=el("div",{class:"seg"});
+  [["v","verändern"],["k","gleich halten"]].forEach(([v,lab])=>{const b=el("button",{type:"button"},lab);b.addEventListener("click",()=>{fState[i]=v;$$("button",seg).forEach(x=>x.classList.remove("on","ok","no"));b.classList.add("on");});seg.append(b);});
+  row.append(seg);$("#factors").append(row);});
+$("#fairCheck").addEventListener("click",()=>{
+  const miss=FACT.filter((_,i)=>!fState[i]).length;if(miss){fb("fbFair","bad",`Entscheide noch für ${miss} Faktor${miss>1?"en":""}.`);return;}
+  let wrong=0;$$("#factors .seg").forEach((seg,i)=>{const b=$$("button",seg)[fState[i]==="v"?0:1];const g=fState[i]===FACT[i][1];b.classList.remove("on");b.classList.add(g?"ok":"no");if(!g)wrong++;});
+  if(!wrong){fairOk=true;fb("fbFair","ok","Fair geplant: Nur die Säureart wird verändert, alles andere bleibt gleich. So ein Versuch passt in die Tabelle bei 3c.");$("#planBox").hidden=false;s8check();}
+  else fb("fbFair","bad","In einem fairen Versuch veränderst du genau einen Faktor – den, um den es in der Frage geht. Alle anderen hältst du gleich.");
+});
+
+/* =========================================================
+   9  Klausur-Checkliste
+   ========================================================= */
+const CHECK=[
+  ["Ich kann den pH-Wert einer Lösung mit Universalindikator bestimmen und gleich konzentrierte Säuren vergleichen.",[1]],
+  ["Ich kann Beobachtungen von Deutungen trennen.",[2]],
+  ["Ich kann einen fairen Vergleichsversuch planen, bei dem nur ein Faktor verändert wird.",[3,8]],
+  ["Ich kann vorhersagen, welche Produkte bei Säure + Metall, Metalloxid/-hydroxid und Carbonat entstehen.",[3,4]],
+  ["Ich kann Salzformeln aus Metall-Ion und Säurerest-Ion herleiten (Ladungsausgleich).",[5]],
+  ["Ich kann Reaktionsgleichungen aufstellen und mit Koeffizienten ausgleichen.",[6]],
+  ["Ich kann Chloride und Acetate benennen und den Säurerest der Essigsäure angeben.",[5]],
+  ["Ich kann erklären, warum Essigsäure bei gleicher Konzentration einen höheren pH-Wert hat als Salzsäure (starke/schwache Säure).",[1,7]],
+  ["Ich kann Alltagsbeispiele (Entkalken, Perlen) mit Säurereaktionen erklären.",[8]]
+];
+const ratings=store.get("ratings",{});
+const cl=$("#checklist");
+function paintCheck(){
+  const weak=CHECK.map((c,i)=>[c,ratings[i]]).filter(([,r])=>r===0||r===1);
+  const st=[...new Set(weak.flatMap(([c])=>c[1]))].sort((a,b)=>a-b);
+  const n=Object.keys(ratings).length;
+  if(!n)fb("fbCheck");
+  else if(!weak.length&&n===CHECK.length){fb("fbCheck","ok","Du fühlst dich überall sicher. Viel Erfolg in der Klausur!");markDone(9);}
+  else fb("fbCheck","info",weak.length?`Wiederhole diese Stationen: ${st.map(s=>`<a href="#s${s}">Station ${s}</a>`).join(", ")}.`:`Noch ${CHECK.length-n} Punkte einschätzen.`);
+  if(n===CHECK.length)markDone(9);
+}
+CHECK.forEach(([t,s],i)=>{
+  const row=el("div",{class:"ci"});row.append(el("div",{},`${t} <span class="muted" style="font-size:.85rem">→ ${s.map(x=>`<a href="#s${x}">${x}</a>`).join(", ")}</span>`));
+  const r=el("div",{class:"rate",role:"group","aria-label":"Selbsteinschätzung"});
+  [[2,"sicher"],[1,"unsicher"],[0,"üben"]].forEach(([v,lab])=>r.append(el("button",{"data-v":v,class:ratings[i]===v?"on":"",onclick:()=>{ratings[i]=v;store.set("ratings",ratings);$$("button",r).forEach(b=>b.classList.toggle("on",+b.dataset.v===v));paintCheck();}},lab)));
+  row.append(r);cl.append(row);
+});
+paintCheck();
+})();
+</script>
+</body>
+</html>
+
