@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18366e">
+  <title>Le Petit Prince et le renard | Leseatelier 9e</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .audio-tracks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 22px}
+    .audio-track{padding:16px 18px;background:var(--white);border-left:3px solid var(--blue)}
+    .audio-track h3{margin:0;color:var(--blue);font:600 1.25rem var(--serif)}
+    .audio-track p{margin:3px 0 12px;color:var(--muted);font-size:.88rem}
+    .audio-track audio{display:block;width:100%;accent-color:var(--red)}
+    @media(max-width:600px){.audio-tracks{grid-template-columns:1fr}}
+  </style>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <img class="banner" src="banner-9e.jpg" alt="Français 9e, 2026/2027">
+    <div class="topline"><span>Landrat-Lucas-Gymnasium</span><span>Français · 9e</span></div>
+  </header>
+
+  <nav class="route" aria-label="Lernweg">
+    <div class="route-inner">
+      <a href="#strategie"><span>01</span> Lire</a>
+      <a href="#mots"><span>02</span> Mots</a>
+      <a href="#global"><span>03</span> Vue d’ensemble</a>
+      <a href="#texte"><span>04</span> Le texte</a>
+      <a href="#audio"><span>05</span> Écouter</a>
+      <a href="#detail"><span>06</span> Détails</a>
+      <div class="route-progress" aria-label="Fortschritt"><i id="progressFill"></i></div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="opening" aria-labelledby="page-title">
+      <div class="opening-copy">
+        <p class="kicker">Leseatelier · Compréhension écrite</p>
+        <h1 id="page-title">Le Petit Prince <em>et le renard</em></h1>
+        <p class="lead">Lies eine berühmte Begegnung: erst den Sinn, dann die Einzelheiten. Du brauchst nicht jedes Wort zu kennen.</p>
+        <a class="start-link" href="#strategie">Parcours starten <span aria-hidden="true">↓</span></a>
+        <div class="meta-line"><span>Textauszug: Zeilen 1–51</span><span>ca. 20 Minuten</span><span>5 Lernschritte</span></div>
+      </div>
+      <figure class="opening-art">
+        <img src="Lesverstehen Petit Prince.png" alt="Der Petit Prince und der Fuchs begegnen sich. Der französische Dialog steht im Textauszug.">
+        <figcaption>Un renard, un petit prince, et une question : comment devient-on ami ?</figcaption>
+      </figure>
+    </section>
+
+    <section class="method section" id="strategie" aria-labelledby="strategy-title">
+      <div class="section-heading">
+        <p class="kicker">01 / Deine Lesemethode</p>
+        <h2 id="strategy-title">Zuerst Sinn. Dann Details.</h2>
+        <p>Gute Leserinnen und Leser übersetzen nicht Satz für Satz. Sie wechseln die Lesebrille.</p>
+      </div>
+      <div class="method-steps">
+        <article class="method-step">
+          <span class="step-number">1</span>
+          <div><h3>Vor dem Lesen</h3><p>Schau auf Titel, Bild, Sprecher und Textsorte. Was erwartest du? Der Dialog mit <i>Renard</i> verrät schon: Zwei Figuren sprechen miteinander.</p></div>
+        </article>
+        <article class="method-step">
+          <span class="step-number">2</span>
+          <div><h3>Global lesen</h3><p>Lies einmal zügig durch. Suche nur: Wer? Wo? Was verändert sich? Unbekannte Wörter überspringst du zunächst.</p></div>
+        </article>
+        <article class="method-step">
+          <span class="step-number">3</span>
+          <div><h3>Genau lesen</h3><p>Lies die passende Stelle erneut. Achte auf Namen, Verneinungen, Zeitwörter und kleine Wörter wie <i>mais</i> oder <i>donc</i>. Belege deine Antwort mit einer Textstelle.</p></div>
+        </article>
+        <article class="method-step italic-step">
+          <span class="step-number">i</span>
+          <div><h3>Was bedeutet die Kursivschrift?</h3><p>Die kursiven Sätze sind keine Rede des Prinzen oder Fuchses. Sie erzählen von außen, was geschieht: am Anfang wird die Begegnung eröffnet; später springt die Erzählung zur Freundschaft und zum Abschied vor.</p>
+            <button class="sound-button" type="button" data-say="Le petit prince rencontre un renard. Le petit prince et le renard deviennent amis. Puis, l'heure du départ arrive." aria-label="Kursive Sätze auf Französisch anhören">▶ <span>Französisch anhören</span></button>
+          </div>
+        </article>
+      </div>
+      <aside class="reading-rule"><strong>Merksatz</strong><span>Beim ersten Lesen die Geschichte finden. Beim zweiten Lesen die Antwort belegen.</span></aside>
+    </section>
+
+    <section class="vocabulary section" id="mots" aria-labelledby="words-title">
+      <div class="section-heading split-heading">
+        <div><p class="kicker">02 / Le petit dictionnaire</p><h2 id="words-title">Wörter, die Türen öffnen</h2></div>
+        <p>Die zehn nummerierten Wörter stammen aus dem Glossar des Textes. Dazu kommen wichtige Wendungen, die beim Verstehen helfen.</p>
+      </div>
+      <div class="word-tools"><label for="wordSearch">Wort suchen</label><input id="wordSearch" type="search" placeholder="Französisch oder Deutsch …" autocomplete="off"><span id="wordCount" aria-live="polite"></span></div>
+      <div class="word-groups">
+        <div class="word-group"><h3>Im Glossar erklärt</h3><div class="word-list" id="glossaryList"></div></div>
+        <div class="word-group extras"><h3>Weitere Schlüsselwörter</h3><div class="word-list" id="extraWords"></div></div>
+      </div>
+      <div class="vocab-check task" data-section="vocab">
+        <div class="task-title"><span class="task-mark">A</span><div><h3>Mini-Test · Was bedeutet das?</h3><p>Wähle die passende Bedeutung. Du kannst die Wörter vorher mit „Anhören“ trainieren.</p></div></div>
+        <div class="questions">
+          <fieldset class="question" data-answer="nur"><legend><i>ne… que</i> bedeutet hier …</legend><label><input type="radio" name="v1" value="nur"> nur</label><label><input type="radio" name="v1" value="noch nicht"> noch nicht</label><label><input type="radio" name="v1" value="niemand"> niemand</label></fieldset>
+          <fieldset class="question" data-answer="Augenwinkel"><legend><i>du coin de l’œil</i> heißt …</legend><label><input type="radio" name="v2" value="Augenwinkel"> aus dem Augenwinkel</label><label><input type="radio" name="v2" value="mitten ins Gesicht"> mitten ins Gesicht</label><label><input type="radio" name="v2" value="mit geschlossenen Augen"> mit geschlossenen Augen</label></fieldset>
+          <fieldset class="question" data-answer="Bindungen"><legend><i>créer des liens</i> heißt …</legend><label><input type="radio" name="v3" value="Bindungen"> Bindungen knüpfen</label><label><input type="radio" name="v3" value="Felder bestellen"> die Felder bestellen</label><label><input type="radio" name="v3" value="sich beeilen"> sich beeilen</label></fieldset>
+          <fieldset class="question" data-answer="geduldig"><legend><i>patient</i> bedeutet …</legend><label><input type="radio" name="v4" value="geduldig"> geduldig</label><label><input type="radio" name="v4" value="traurig"> traurig</label><label><input type="radio" name="v4" value="unsichtbar"> unsichtbar</label></fieldset>
+          <fieldset class="question" data-answer="das Wesentliche"><legend><i>l’essentiel</i> bedeutet …</legend><label><input type="radio" name="v5" value="das Wesentliche"> das Wesentliche</label><label><input type="radio" name="v5" value="die Abreise"> die Abreise</label><label><input type="radio" name="v5" value="der Händler"> der Händler</label></fieldset>
+          <fieldset class="question" data-answer="traurig"><legend><i>triste</i> bedeutet …</legend><label><input type="radio" name="v6" value="traurig"> traurig</label><label><input type="radio" name="v6" value="fröhlich"> fröhlich</label><label><input type="radio" name="v6" value="ängstlich"> ängstlich</label></fieldset>
+          <fieldset class="question" data-answer="Weizenfeld"><legend><i>le champ de blé</i> heißt …</legend><label><input type="radio" name="v7" value="Weizenfeld"> das Weizenfeld</label><label><input type="radio" name="v7" value="Wald"> der Wald</label><label><input type="radio" name="v7" value="Baum"> der Baum</label></fieldset>
+          <fieldset class="question" data-answer="Haare"><legend><i>les cheveux</i> sind …</legend><label><input type="radio" name="v8" value="Haare"> die Haare</label><label><input type="radio" name="v8" value="Augen"> die Augen</label><label><input type="radio" name="v8" value="Zähne"> die Zähne</label></fieldset>
+          <fieldset class="question" data-answer="fertige Dinge"><legend><i>des choses toutes faites</i> sind …</legend><label><input type="radio" name="v9" value="fertige Dinge"> fertige Dinge</label><label><input type="radio" name="v9" value="Freundschaften"> Freundschaften</label><label><input type="radio" name="v9" value="Kleidungsstücke"> Kleidungsstücke</label></fieldset>
+          <fieldset class="question" data-answer="Händler"><legend><i>le / la marchand(e)</i> heißt …</legend><label><input type="radio" name="v10" value="Händler"> der / die Händler(in)</label><label><input type="radio" name="v10" value="Käufer"> der / die Käufer(in)</label><label><input type="radio" name="v10" value="Bäcker"> der / die Bäcker(in)</label></fieldset>
+          <fieldset class="question" data-answer="sich hinsetzen"><legend><i>s’asseoir</i> bedeutet …</legend><label><input type="radio" name="v11" value="sich hinsetzen"> sich hinsetzen</label><label><input type="radio" name="v11" value="aufstehen"> aufstehen</label><label><input type="radio" name="v11" value="sich beeilen"> sich beeilen</label></fieldset>
+          <fieldset class="question" data-answer="weinen"><legend><i>pleurer</i> bedeutet …</legend><label><input type="radio" name="v12" value="weinen"> weinen</label><label><input type="radio" name="v12" value="lachen"> lachen</label><label><input type="radio" name="v12" value="singen"> singen</label></fieldset>
+        </div>
+        <div class="task-actions"><button class="check-button" type="button" data-check="vocab">Antworten prüfen</button><output class="task-result" id="result-vocab" aria-live="polite"></output></div>
+      </div>
+    </section>
+
+    <section class="global section" id="global" aria-labelledby="global-title">
+      <div class="section-heading split-heading">
+        <div><p class="kicker">03 / Lecture de survol</p><h2 id="global-title">Die Geschichte auf einen Blick</h2></div>
+        <p>Bevor du in den Text zoomst: Was ist die große Bewegung der Szene? Lies den Auszug einmal, ohne jedes Wort nachzuschlagen.</p>
+      </div>
+      <div class="global-band">
+        <div class="global-cue"><span class="cue-label">Dein Fokus</span><strong>Wer trifft wen?<br>Was entsteht?<br>Was bleibt?</strong></div>
+        <div class="global-questions task" data-section="global">
+          <fieldset class="question" data-answer="Begegnung"><legend>Worum geht es hauptsächlich?</legend><label><input type="radio" name="g1" value="Begegnung"> Um die Begegnung und Freundschaft zwischen Prinz und Fuchs.</label><label><input type="radio" name="g1" value="Händler"> Um einen Händler, der Brot verkauft.</label><label><input type="radio" name="g1" value="Reise"> Um die Reise des Prinzen zu einem anderen Planeten.</label></fieldset>
+          <fieldset class="question" data-answer="zähmen"><legend>Was meint der Fuchs mit <i>apprivoiser</i>?</legend><label><input type="radio" name="g2" value="zähmen"> Sich vertraut machen und eine Beziehung aufbauen.</label><label><input type="radio" name="g2" value="dressieren"> Ein Tier dressieren, damit es gehorcht.</label><label><input type="radio" name="g2" value="kaufen"> Etwas kaufen, das man noch nicht kennt.</label></fieldset>
+          <fieldset class="question" data-answer="Abschied"><legend>Welche zwei Phasen zeigt der Text?</legend><label><input type="radio" name="g3" value="Abschied"> Das Kennenlernen und später den Abschied.</label><label><input type="radio" name="g3" value="Streit"> Einen Streit und eine Versöhnung.</label><label><input type="radio" name="g3" value="Reise"> Eine Reise und die Rückkehr nach Hause.</label></fieldset>
+          <fieldset class="question" data-answer="Wesentliche"><legend>Was ist die zentrale Botschaft des Fuchses?</legend><label><input type="radio" name="g4" value="Wesentliche"> Das Wesentliche sieht man nicht mit den Augen.</label><label><input type="radio" name="g4" value="Kaufen"> Man soll nur Dinge kaufen, die fertig sind.</label><label><input type="radio" name="g4" value="Aussehen"> Freunde sollten immer gleich aussehen.</label></fieldset>
+          <div class="task-actions"><button class="check-button" type="button" data-check="global">Globalverstehen prüfen</button><output class="task-result" id="result-global" aria-live="polite"></output></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="passage section" id="texte" aria-labelledby="text-title">
+      <div class="section-heading split-heading">
+        <div><p class="kicker">04 / Le texte</p><h2 id="text-title">Jetzt mit dem Text arbeiten</h2></div>
+        <p>Öffne den Scan in groß. Nutze die Zeilennummern als Wegweiser; die kursiven Sätze sind Erzählertext.</p>
+      </div>
+      <figure class="text-sheet">
+        <a href="Lesverstehen%20Petit%20Prince.png" target="_blank" rel="noopener" aria-label="Textscan in einem neuen Tab groß öffnen">
+          <img src="Lesverstehen Petit Prince.png" alt="Vollständiger französischer Textauszug mit Zeilennummern und Glossar zum Petit Prince und dem Fuchs" loading="lazy">
+        </a>
+        <figcaption><span>Le Petit Prince rencontre un renard</span><a href="Lesverstehen%20Petit%20Prince.png" target="_blank" rel="noopener">Scan groß öffnen ↗</a></figcaption>
+      </figure>
+      <div class="annotation"><span class="annotation-symbol">“</span><p><strong>Lesestrategie:</strong> Markiere zuerst im Kopf <i>qui parle ?</i> (wer spricht?) und dann die Wendepunkte. Ein unbekanntes Wort ist kein Stopp-Schild, wenn der Satz trotzdem Sinn ergibt.</p></div>
+    </section>
+
+    <section class="listening section" id="audio" aria-labelledby="audio-title">
+      <div class="section-heading split-heading">
+        <div><p class="kicker">05 / Compréhension orale</p><h2 id="audio-title">Hör genau hin</h2></div>
+        <p>Höre beide Teile zuerst ohne mitzulesen. Beim zweiten Hören suchst du gezielt nach den Antworten. Du kannst jederzeit pausieren oder zurückspringen.</p>
+      </div>
+      <div class="audio-tracks">
+        <article class="audio-track">
+          <h3>Teil 1 · La rencontre</h3>
+          <p>Audio · ca. 2:20 Minuten</p>
+          <audio controls preload="metadata" aria-label="Audio Teil 1: La rencontre">
+            <source src="S._29_2_Apprivoise-moi____Teil_1_.mp3" type="audio/mpeg">
+            Dein Browser kann diese MP3-Datei nicht abspielen.
+          </audio>
+        </article>
+        <article class="audio-track">
+          <h3>Teil 2 · Le secret</h3>
+          <p>Audio · ca. 0:46 Minuten</p>
+          <audio controls preload="metadata" aria-label="Audio Teil 2: Le secret">
+            <source src="S._29_2_Apprivoise-moi____Teil_2_.mp3" type="audio/mpeg">
+            Dein Browser kann diese MP3-Datei nicht abspielen.
+          </audio>
+        </article>
+      </div>
+      <div class="listening-check task" data-section="audio">
+        <div class="task-title"><span class="task-mark">É</span><div><h3>Hörverstehen · 4 kurze Fragen</h3><p>Beantworte die Fragen nach dem Hören. Wenn du unsicher bist, höre den passenden Teil noch einmal.</p></div></div>
+        <div class="questions">
+          <fieldset class="question" data-answer="vertrauen"><legend>1. Was kennt man laut dem Fuchs? (Teil 1)</legend><label><input type="radio" name="a1" value="vertrauen"> Nur die Dinge, mit denen man vertraut ist.</label><label><input type="radio" name="a1" value="kaufen"> Alle Dinge, die man kaufen kann.</label><label><input type="radio" name="a1" value="sehen"> Nur Dinge, die man mit den Augen sieht.</label></fieldset>
+          <fieldset class="question" data-answer="Bindungen"><legend>2. Was bedeutet <i>apprivoiser</i> für den Fuchs? (Teil 1)</legend><label><input type="radio" name="a2" value="Bindungen"> Bindungen knüpfen und einander vertraut werden.</label><label><input type="radio" name="a2" value="dressieren"> Ein Tier zum Gehorsam dressieren.</label><label><input type="radio" name="a2" value="füttern"> Ein Tier regelmäßig füttern.</label></fieldset>
+          <fieldset class="question" data-answer="Geduld"><legend>3. Wie soll der Prinz vorgehen? (Teil 1)</legend><label><input type="radio" name="a3" value="Geduld"> Geduldig sein und sich dem Fuchs nach und nach nähern.</label><label><input type="radio" name="a3" value="rufen"> Den Fuchs sofort laut rufen und zu sich holen.</label><label><input type="radio" name="a3" value="schenken"> Dem Fuchs jeden Tag ein Geschenk bringen.</label></fieldset>
+          <fieldset class="question" data-answer="Weizen"><legend>4. Was erinnert den Fuchs später an den Prinzen? (Teil 2)</legend><label><input type="radio" name="a4" value="Weizen"> Die goldene Farbe des Weizens erinnert ihn an die Haare des Prinzen.</label><label><input type="radio" name="a4" value="Händler"> Die Händler erinnern ihn an die Stimme des Prinzen.</label><label><input type="radio" name="a4" value="Wüste"> Die Wüste erinnert ihn an die Reise des Prinzen.</label></fieldset>
+        </div>
+        <div class="task-actions"><button class="check-button" type="button" data-check="audio">Hörverstehen prüfen</button><output class="task-result" id="result-audio" aria-live="polite"></output></div>
+      </div>
+    </section>
+
+    <section class="detail section" id="detail" aria-labelledby="detail-title">
+      <div class="section-heading split-heading">
+        <div><p class="kicker">06 / Lecture détaillée</p><h2 id="detail-title">Finde den Beleg</h2></div>
+        <p>Geh jetzt gezielt zurück in den Scan. Gute Antworten passen zum Text und lassen sich an einer Stelle zeigen.</p>
+      </div>
+      <div class="detail-layout">
+        <div class="detail-rail"><span>Zeilen</span><strong>5–15</strong><strong>19–23</strong><strong>30–39</strong><strong>40–51</strong><p>Suche erst den Abschnitt, dann die Antwort.</p></div>
+        <div class="detail-questions task" data-section="detail">
+          <fieldset class="question" data-answer="triste"><legend>Warum bittet der Prinz den Fuchs, mit ihm zu spielen? (Z. 5–6)</legend><label><input type="radio" name="d1" value="triste"> Er ist sehr traurig.</label><label><input type="radio" name="d1" value="Weizenfeld"> Er möchte ein Weizenfeld sehen.</label><label><input type="radio" name="d1" value="Abschied"> Er hat Angst vor dem Abschied.</label></fieldset>
+          <fieldset class="question" data-answer="noch nicht vertraut"><legend>Warum lehnt der Fuchs zuerst ab? (Z. 7–8)</legend><label><input type="radio" name="d2" value="noch nicht vertraut"> Er ist noch nicht vertraut / <i>apprivoisé</i>.</label><label><input type="radio" name="d2" value="Händler"> Er muss zum Händler gehen.</label><label><input type="radio" name="d2" value="sprechen"> Er kann nicht sprechen.</label></fieldset>
+          <fieldset class="question" data-answer="Gold"><legend>Woran wird der Fuchs den Prinzen später erinnern? (Z. 19–23)</legend><label><input type="radio" name="d3" value="Gold"> An das goldene Weizenfeld und seine goldenen Haare.</label><label><input type="radio" name="d3" value="Händler"> An die Dinge, die die Händler verkaufen.</label><label><input type="radio" name="d3" value="allein"> An die Zeit, in der er allein war.</label></fieldset>
+          <fieldset class="question" data-answer="Geduld"><legend>Wie soll der Prinz den Fuchs vertraut machen? (Z. 34–39)</legend><label><input type="radio" name="d4" value="Geduld"> Er soll geduldig sein, sich erst mit Abstand hinsetzen und jeden Tag näher kommen.</label><label><input type="radio" name="d4" value="fangen"> Er soll sofort laut rufen und den Fuchs fangen.</label><label><input type="radio" name="d4" value="verkaufen"> Er soll dem Fuchs etwas zu essen verkaufen.</label></fieldset>
+          <fieldset class="question" data-answer="nichts"><legend>Was gewinnt der Fuchs durch den Abschied? (Z. 48–51)</legend><label><input type="radio" name="d5" value="nichts"> Die Weizenfelder erinnern ihn an die goldenen Haare des Prinzen.</label><label><input type="radio" name="d5" value="bleibt"> Er bekommt einen neuen Freund, der bei ihm bleibt.</label><label><input type="radio" name="d5" value="essen"> Er kann nun Weizen essen.</label></fieldset>
+          <fieldset class="question" data-answer="Kaufen"><legend>Was kritisiert der Fuchs an den Menschen? (Z. 29–33)</legend><label><input type="radio" name="d6" value="Kaufen"> Sie kaufen fertige Dinge, haben keine Zeit zum Kennenlernen und deshalb wenige Freunde.</label><label><input type="radio" name="d6" value="Gras"> Sie sitzen zu lange im Gras und beobachten Tiere.</label><label><input type="radio" name="d6" value="Farbe"> Sie können die Farbe von Weizen nicht erkennen.</label></fieldset>
+          <fieldset class="question" data-answer="Kursiv"><legend>Welche Aussage über die kursiven Zeilen stimmt?</legend><label><input type="radio" name="d7" value="Kursiv"> Sie sind Erzählertext und zeigen den Rahmen bzw. einen Zeitsprung.</label><label><input type="radio" name="d7" value="leise"> Der Fuchs spricht diese Sätze leise.</label><label><input type="radio" name="d7" value="Glossar"> Sie sind Wörter aus dem Glossar.</label></fieldset>
+          <div class="task-actions"><button class="check-button" type="button" data-check="detail">Detailverstehen prüfen</button><output class="task-result" id="result-detail" aria-live="polite"></output></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="finish" id="bilan" aria-labelledby="finish-title">
+      <div class="finish-content">
+        <p class="kicker">À toi de jouer</p>
+        <h2 id="finish-title">Was bleibt im Herzen?</h2>
+        <p>Schreib in einem Satz auf Deutsch oder Französisch, warum der Fuchs die Weizenfelder nach der Begegnung anders sieht.</p>
+        <label class="sr-only" for="reflection">Deine Antwort</label><textarea id="reflection" rows="3" placeholder="Der Fuchs sieht die Weizenfelder jetzt anders, weil …"></textarea>
+        <div class="finish-actions"><button class="finish-button" id="finishButton" type="button">Lernstand abschließen</button><span id="finalMessage" role="status"></span></div>
+        <div class="scoreboard" id="scoreboard" hidden><span>Dein Ergebnis</span><strong id="finalScore">0 / 27</strong><p id="scoreAdvice"></p></div>
+      </div>
+      <div class="finish-mark" aria-hidden="true"><span>le</span><strong>cœur</strong><span>voit</span></div>
+    </section>
+
+    <details class="sources">
+      <summary>Didaktische Anregungen und Quellen</summary>
+      <p>Die Lernfolge orientiert sich an der Unterscheidung zwischen Leseüberblick und vertiefter Lektüre sowie am Einsatz von Kontext, Textsorte und gezielter Belegsuche.</p>
+      <ul>
+        <li><a href="https://www.lepointdufle.net/p/comprehension-ecrite.htm" target="_blank" rel="noopener">Le Point du FLE · Compréhension écrite</a> – Sammlung zu Lesestrategien, Überfliegen und genauem Lesen.</li>
+        <li><a href="https://enseigner.tv5monde.com/fiches-pedagogiques-fle/adolescents" target="_blank" rel="noopener">TV5MONDE · Fiches pédagogiques pour adolescents</a> – handlungsorientierte FLE-Unterrichtsmodule für Jugendliche.</li>
+      </ul>
+      <p class="source-note">Textgrundlage und Bild: bereitgestellter Unterrichtsauszug zu Antoine de Saint-Exupéry, <i>Le Petit Prince</i>.</p>
+    </details>
+  </main>
+
+  <footer><span>Français 9e</span><span>Lire · comprendre · relier</span></footer>
+</body>
+</html>
