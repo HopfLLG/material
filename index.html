@@ -11,6 +11,10 @@ body{background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMa
 body[data-fach="Chemie"]{--f:#0f766e}
 body[data-fach="Französisch"]{--f:#a3324f}
 body[data-fach="Verwaltung"]{--f:#4b5a8a}
+body[data-fach="Chemie"]{--bg:#eef5fb}
+body[data-fach="Französisch"]{--bg:#fbf0f3}
+@media (prefers-color-scheme:dark){body[data-fach="Chemie"]{--bg:#141b21}body[data-fach="Französisch"]{--bg:#1d171a}}
+body{transition:background-color .3s}
 .breit{max-width:1080px;margin:0 auto;padding:0 20px}
 header{padding:40px 0 22px}
 h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
