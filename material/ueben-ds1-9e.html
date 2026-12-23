@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Üben nach der DS N°1</title>
+<meta name="description" content="Französisch 9e: Übungsmodule zu den Förderhinweisen der Klassenarbeit N°1 – mit persönlichen Pflichtaufgaben per Code.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#eef2fb; --surface:#ffffff; --surface2:#e3eaf8; --ink:#141f47; --muted:#56618a; --line:#cfd9ef;
+  --primary:#233c8e; --on-primary:#ffffff; --red:#d91e2b; --on-red:#ffffff; --sky:#7fa6de; --sky-soft:#e6eefb;
+  --ok:#dcf3e4; --ok-ink:#17693a; --bad:#fde1e3; --bad-ink:#b0182a; --near:#fff1cc; --near-ink:#8a5a00;
+  --shadow:0 4px 16px rgba(35,60,142,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0d1430; --surface:#161f45; --surface2:#1f2a58; --ink:#edf1ff; --muted:#aab5da; --line:#2d3a70;
+    --primary:#9db8ff; --on-primary:#0d1430; --red:#ff5b66; --on-red:#1a0508; --sky:#6f93d0; --sky-soft:#1c2a55;
+    --ok:#143a26; --ok-ink:#7fe0a5; --bad:#471a20; --bad-ink:#ff9ca5; --near:#3d3014; --near-ink:#ffd27a;
+    --shadow:0 4px 16px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0d1430; --surface:#161f45; --surface2:#1f2a58; --ink:#edf1ff; --muted:#aab5da; --line:#2d3a70;
+  --primary:#9db8ff; --on-primary:#0d1430; --red:#ff5b66; --on-red:#1a0508; --sky:#6f93d0; --sky-soft:#1c2a55;
+  --ok:#143a26; --ok-ink:#7fe0a5; --bad:#471a20; --bad-ink:#ff9ca5; --near:#3d3014; --near-ink:#ffd27a;
+  --shadow:0 4px 16px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+h1,h2,h3{font-family:"Baloo 2","Nunito",system-ui,sans-serif;text-wrap:balance}
+a{color:var(--primary)}
+.wrap{max-width:1000px;margin:auto;padding-inline:16px}
+header.top{padding-block:1.2rem .4rem}
+.eyebrow{margin:0;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800}
+h1{margin:.1rem 0 .2rem;font-size:clamp(1.7rem,4.4vw,2.5rem);line-height:1.1;color:var(--primary);font-weight:800}
+.sub{margin:0;color:var(--muted);max-width:62ch}
+main{padding-bottom:3rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.15rem 1.25rem;margin:1rem 0;box-shadow:var(--shadow)}
+h2{margin:.1rem 0 .5rem;font-size:1.55rem;line-height:1.15;color:var(--primary);font-weight:800}
+h3{margin:1rem 0 .4rem;font-size:1.15rem}
+.muted{color:var(--muted)}.small{font-size:.9rem}
+.btn{display:inline-block;border:0;border-radius:999px;padding:.55rem 1.05rem;background:var(--primary);color:var(--on-primary);font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
+.btn.ghost{background:var(--surface2);color:var(--ink)}
+.btn.small{padding:.35rem .8rem;font-size:.9rem}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+input.txt{font:inherit;padding:.5rem .7rem;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-width:0}
+input.txt.ok{border-color:var(--ok-ink);background:var(--ok)}
+input.txt.bad{border-color:var(--bad-ink);background:var(--bad)}
+.codein{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;width:13rem}
+.notice{background:var(--sky-soft);border-left:5px solid var(--sky);padding:.75rem 1rem;border-radius:8px;margin:.8rem 0}
+.goal{background:var(--ok);color:var(--ok-ink);border-radius:12px;padding:.9rem 1rem;margin:.8rem 0;font-weight:700}
+.goal .done{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.5rem;letter-spacing:.1em;display:block;margin-top:.2rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem;margin-top:.6rem}
+.tile{text-align:left;border:2px solid var(--line);border-radius:14px;background:var(--surface);padding:.75rem .85rem;cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;gap:.35rem}
+.tile:hover{border-color:var(--primary)}
+.tile b{font-size:1.02rem;line-height:1.25}
+.tile .tag{align-self:flex-start;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:.08rem .45rem;background:var(--surface2);color:var(--muted)}
+.tile.pflicht{border-color:var(--red)}
+.tile.pflicht .tag{background:var(--red);color:var(--on-red)}
+.tile.empf .tag{background:var(--sky);color:#0d1430}
+.tile.fertig{border-color:var(--ok-ink)}
+.bar{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--primary)}
+.tile.fertig .bar i{background:var(--ok-ink)}
+.rule{background:var(--sky-soft);border-radius:12px;padding:.8rem 1rem;margin:.5rem 0 1rem}
+.rule p{margin:.35rem 0}
+.rule ul{margin:.3rem 0;padding-left:1.2rem}
+.rule table{border-collapse:collapse;margin:.4rem 0}
+.rule td,.rule th{border:1px solid var(--line);padding:.25rem .55rem;text-align:left}
+.fr{font-style:italic}
+.item{border-top:1px solid var(--line);padding:.85rem 0}
+.item:first-of-type{border-top:0}
+.item .q{margin:0 0 .45rem}
+.item .num{display:inline-block;min-width:1.7rem;height:1.7rem;border-radius:50%;background:var(--surface2);text-align:center;font-weight:800;margin-right:.4rem;font-size:.85rem;line-height:1.7rem}
+.item.solved .num{background:var(--ok-ink);color:var(--surface)}
+.item input.txt{flex:1 1 240px}
+.fb{margin-top:.35rem;font-weight:700;min-height:1.2em}
+.fb.ok{color:var(--ok-ink)}.fb.bad{color:var(--bad-ink)}.fb.warn{color:var(--near-ink)}
+.opts{display:flex;flex-wrap:wrap;gap:.4rem}
+.opt{border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:.45rem .8rem;font:inherit;cursor:pointer;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--primary)}
+.opt.bad{background:var(--bad);border-color:var(--bad-ink);color:var(--bad-ink)}
+.opt.ok{background:var(--ok);border-color:var(--ok-ink);color:var(--ok-ink)}
+.tilesrc,.tiledst{display:flex;flex-wrap:wrap;gap:.35rem;min-height:2.6rem;padding:.35rem;border-radius:10px}
+.tiledst{background:var(--surface2);border:2px dashed var(--line)}
+.wt{border:2px solid var(--primary);background:var(--surface);color:var(--ink);border-radius:8px;padding:.3rem .6rem;font:inherit;cursor:pointer}
+.accents{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.35rem}
+.accents button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:6px;min-width:2rem;padding:.15rem .4rem;font:inherit;font-weight:700;cursor:pointer}
+.modhead{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.pill{font-weight:800;border-radius:99px;padding:.2rem .7rem;background:var(--surface2)}
+.pill.ok{background:var(--ok);color:var(--ok-ink)}
+.words3 .w{display:grid;grid-template-columns:7rem repeat(3,minmax(0,1fr));gap:.4rem;align-items:center;margin:.4rem 0}
+.words3 .w b{font-size:1.05rem}
+@media (max-width:560px){.words3 .w{grid-template-columns:1fr 1fr 1fr}.words3 .w b{grid-column:1/-1}.card{padding:1rem .9rem}}
+footer{color:var(--muted);font-size:.85rem;padding-bottom:2rem}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <p class="eyebrow">Französisch 9e · Förderung nach der DS N°1</p>
+  <h1>Üben nach der Klassenarbeit</h1>
+  <p class="sub">Übe genau das, was in deiner Klassenarbeit noch nicht ganz geklappt hat. Jede Aufgabe kontrolliert sich selbst.</p>
+</header>
+<main class="wrap" id="app"></main>
+<footer class="wrap" id="foot">Dein Fortschritt wird nur in diesem Browser gespeichert. Am besten übst du immer auf demselben Gerät.</footer>
+
+<script>
+"use strict";
+/* =========================================================
+   Module – die Reihenfolge NICHT ändern (Freischaltcodes!)
+   ========================================================= */
+const MODS=[
+{id:'akzente',title:'Akzente richtig setzen',strict:true,
+ rule:`<p>Im Französischen gehören die Akzente zum Wort – ohne Akzent ist das Wort falsch geschrieben.</p>
+ <ul><li><b>é</b> (accent aigu): <span class="fr">défilé, été, préparé</span></li>
+ <li><b>è</b> (accent grave): <span class="fr">mère, père, frère, très, après</span></li>
+ <li><b>ê</b> (accent circonflexe): <span class="fr">fête, fenêtre</span></li>
+ <li><b>à</b>: <span class="fr">à Paris, déjà, voilà</span> · <b>ç</b>: <span class="fr">ça, français</span></li></ul>
+ <p>Tipp: Die Akzent-Knöpfe unter dem Eingabefeld helfen beim Tippen.</p>`,
+ items:[
+  {t:'fill',q:'die Mutter',a:['la mère','mère']},
+  {t:'fill',q:'der Vater',a:['le père','père']},
+  {t:'fill',q:'der Bruder',a:['le frère','frère']},
+  {t:'fill',q:'sehr',a:['très']},
+  {t:'fill',q:'danach, nach (zeitlich)',a:['après']},
+  {t:'fill',q:'der Umzug, die Parade',a:['le défilé','défilé']},
+  {t:'fill',q:'schon',a:['déjà']},
+  {t:'fill',q:'der Sommer',a:["l'été",'été']},
+  {t:'fill',q:'das Fest',a:['la fête','fête']},
+  {t:'fill',q:'das Fenster',a:['la fenêtre','fenêtre']}
+ ]},
+{id:'neg_pc',title:'Verneinung im passé composé',
+ rule:`<p>Die Verneinung umschließt das <b>Hilfsverb</b>: <b>ne + Hilfsverb + pas + Partizip</b>.</p>
+ <p class="fr">Je n’ai pas mangé. · Elle n’est pas venue.</p>
+ <p>Bei reflexiven Verben gehört das Reflexivpronomen mit in die „Klammer“: <b>ne + me/te/se … + Hilfsverb + pas + Partizip</b>.</p>
+ <p class="fr">Je ne me suis pas levé(e). · Ils ne se sont pas reposés.</p>
+ <p>Vor einem Vokal wird <b>ne</b> zu <b>n’</b>: <span class="fr">Je n’ai pas …</span></p>`,
+ items:[
+  {t:'fill',q:'Elle est allée au parc. → Elle ___ au parc.',a:["n'est pas allée"]},
+  {t:'fill',q:'Nous avons regardé le défilé. → Nous ___ le défilé.',a:["n'avons pas regardé"]},
+  {t:'fill',q:'Je me suis levé tôt. → Je ___ tôt.',a:['ne me suis pas levé']},
+  {t:'fill',q:'Ils se sont reposés. → Ils ___ .',a:['ne se sont pas reposés']},
+  {t:'fill',q:'Tu as ouvert la fenêtre. → Tu ___ la fenêtre.',a:["n'as pas ouvert"]},
+  {t:'fill',q:'Vous vous êtes amusés ? → Vous ___ ?',a:['ne vous êtes pas amusés']},
+  {t:'fill',q:'Emma s’est dépêchée. → Emma ___ .',a:["ne s'est pas dépêchée"]},
+  {t:'fill',q:'Lotte a visité l’Atomium. → Lotte ___ l’Atomium.',a:["n'a pas visité"]},
+  {t:'order',q:'Ich (Emma) bin nicht spät ins Bett gegangen.',w:['Je','ne','me','suis','pas','couchée','tard.']},
+  {t:'order',q:'Wir haben nicht im See gebadet.',w:['Nous','ne','nous','sommes','pas','baignés','dans','le','lac.']},
+  {t:'fill',q:'Nous nous sommes couchés tard. → Nous ___ tard.',a:['ne nous sommes pas couchés']},
+  {t:'fill',q:'Léa, tu t’es reposée ? → Léa, tu ___ ?',a:["ne t'es pas reposée"]},
+  {t:'fill',q:'Les filles se sont déguisées. → Les filles ___ .',a:['ne se sont pas déguisées']},
+  {t:'fill',q:'Je me suis baigné dans le lac. → Je ___ dans le lac.',a:['ne me suis pas baigné']},
+  {t:'fill',q:'Paul s’est entraîné samedi. → Paul ___ samedi.',a:["ne s'est pas entraîné"]},
+  {t:'fill',q:'Emma et Lotte, vous vous êtes préparées pour la fête ? → Emma et Lotte, vous ___ pour la fête ?',a:['ne vous êtes pas préparées']},
+  {t:'order',q:'Mein Bruder hat sich nicht beeilt.',w:['Mon','frère','ne','s’est','pas','dépêché.']},
+  {t:'order',q:'Ihr (Léa und Emma) habt euch nicht gelangweilt.',w:['Vous','ne','vous','êtes','pas','ennuyées.']}
+ ]},
+{id:'refl_pc',title:'Reflexive Verben im passé composé',
+ rule:`<p>Reflexive Verben bilden das passé composé <b>immer mit être</b>.</p>
+ <p>Reihenfolge: <b>Subjekt + Reflexivpronomen + être + Partizip</b></p>
+ <table><tr><td class="fr">je me suis levé(e)</td><td class="fr">nous nous sommes levé(e)s</td></tr>
+ <tr><td class="fr">tu t’es levé(e)</td><td class="fr">vous vous êtes levé(e)(s)</td></tr>
+ <tr><td class="fr">il/on s’est levé · elle s’est levée</td><td class="fr">ils se sont levés · elles se sont levées</td></tr></table>
+ <p>Das Partizip richtet sich nach dem Subjekt: weiblich <b>+e</b>, Plural <b>+s</b>.</p>`,
+ items:[
+  {t:'fill',q:'Emma : « Samedi, je ___ à sept heures. » (se lever)',a:['me suis levée']},
+  {t:'fill',q:'Paul ___ pour prendre le bus. (se dépêcher)',a:["s'est dépêché"]},
+  {t:'fill',q:'Les filles ___ au défilé. (s’amuser)',a:['se sont amusées']},
+  {t:'fill',q:'Lucas : « Mon frère et moi, nous ___ au parc. » (se reposer)',a:['nous sommes reposés']},
+  {t:'fill',q:'Léa, tu ___ très vite ! (se préparer)',a:["t'es préparée"]},
+  {t:'fill',q:'Mes parents ___ dans le lac. (se baigner)',a:['se sont baignés']},
+  {t:'fill',q:'Ma sœur ___ en princesse. (se déguiser)',a:["s'est déguisée"]},
+  {t:'fill',q:'Monsieur Martin, vous ___ tard ? (se coucher)',a:['vous êtes couché']},
+  {t:'order',q:'Ich (Noah) habe mich beeilt.',w:['Je','me','suis','dépêché.']},
+  {t:'order',q:'Sie (Emma und Lotte) haben sich gut amüsiert.',w:['Elles','se','sont','bien','amusées.']}
+ ]},
+{id:'refl_fc',title:'Reflexive Verben im futur composé',
+ rule:`<p><b>futur composé = aller (Präsens) + Infinitiv</b></p>
+ <p>Bei reflexiven Verben steht das Reflexivpronomen <b>direkt vor dem Infinitiv</b> und passt zum Subjekt:</p>
+ <p class="fr">Je vais me lever. · Tu vas te lever. · Nous allons nous lever. · Ils vont se lever.</p>
+ <p>Die Verneinung umschließt <b>aller</b>: <span class="fr">Je ne vais pas me lever.</span></p>`,
+ items:[
+  {t:'fill',q:'Demain, je ___ tôt. (se lever)',a:['vais me lever']},
+  {t:'fill',q:'Ce soir, tu ___ à dix heures. (se coucher)',a:['vas te coucher']},
+  {t:'fill',q:'Samedi, nous ___ dans le lac. (se baigner)',a:['allons nous baigner']},
+  {t:'fill',q:'Elles ___ pour la fête. (se préparer)',a:['vont se préparer']},
+  {t:'fill',q:'Vous ___ cet après-midi ? (se reposer)',a:['allez vous reposer']},
+  {t:'fill',q:'Il ___ . (ne pas – se dépêcher)',a:['ne va pas se dépêcher']},
+  {t:'fill',q:'Je ___ pour la fête. (ne pas – se déguiser)',a:['ne vais pas me déguiser']},
+  {t:'fill',q:'Nous ___ sans toi. (ne pas – s’amuser)',a:["n'allons pas nous amuser"]},
+  {t:'order',q:'Wir werden uns nicht beeilen.',w:['Nous','n’allons','pas','nous','dépêcher.']},
+  {t:'order',q:'Er wird im See baden.',w:['Il','va','se','baigner','dans','le','lac.']}
+ ]},
+{id:'accord',title:'Angleichung des Partizips',
+ rule:`<p>Mit <b>être</b> richtet sich das Partizip nach dem Subjekt – wie ein Adjektiv:</p>
+ <table><tr><th></th><th>Singular</th><th>Plural</th></tr>
+ <tr><td>männlich</td><td class="fr">il est allé</td><td class="fr">ils sont allé<b>s</b></td></tr>
+ <tr><td>weiblich</td><td class="fr">elle est allé<b>e</b></td><td class="fr">elles sont allé<b>es</b></td></tr></table>
+ <p>Gemischte Gruppe (Jungen und Mädchen): männlich, also <b>+s</b>. Mit <b>avoir</b> gibt es keine Angleichung: <span class="fr">Elle a mangé.</span></p>`,
+ items:[
+  {t:'mc',q:'Elle est arrivé__ .',o:['— (nichts)','e','s','es'],c:1},
+  {t:'mc',q:'Ils sont parti__ .',o:['— (nichts)','e','s','es'],c:2},
+  {t:'mc',q:'Les filles se sont amusé__ .',o:['— (nichts)','e','s','es'],c:3},
+  {t:'mc',q:'Tom et moi, nous sommes allé__ au parc.',o:['— (nichts)','e','s','es'],c:2},
+  {t:'mc',q:'Marie s’est levé__ tôt.',o:['— (nichts)','e','s','es'],c:1},
+  {t:'mc',q:'Léa, tu es venu__ en bus ?',o:['— (nichts)','e','s','es'],c:1},
+  {t:'mc',q:'Mes frères se sont dépêché__ .',o:['— (nichts)','e','s','es'],c:2},
+  {t:'mc',q:'Paul : « Je suis resté__ à la maison. »',o:['— (nichts)','e','s','es'],c:0},
+  {t:'mc',q:'Emma et Lotte sont rentré__ tard.',o:['— (nichts)','e','s','es'],c:3},
+  {t:'mc',q:'Elle a mangé__ une glace.',o:['— (nichts)','e','s','es'],c:0,why:'Mit avoir wird das Partizip nicht angeglichen.'}
+ ]},
+{id:'avoir_etre',title:'passé composé: avoir oder être?',
+ rule:`<p>Die meisten Verben bilden das passé composé mit <b>avoir</b>: <span class="fr">j’ai mangé, j’ai ouvert, j’ai fait.</span></p>
+ <p>Mit <b>être</b> stehen</p>
+ <ul><li>alle <b>reflexiven Verben</b>: <span class="fr">je me suis levé(e)</span></li>
+ <li>Verben der Bewegung und des Bleibens: <span class="fr">aller, venir, arriver, partir, entrer, sortir, rester, rentrer, monter, descendre, tomber</span></li></ul>
+ <p>Mit être wird das Partizip angeglichen (<span class="fr">elle est venue</span>), mit avoir nicht.</p>`,
+ items:[
+  {t:'mc',q:'Hier, nous ___ au cinéma. (aller)',o:['sommes allés','avons allé'],c:0},
+  {t:'mc',q:'Lotte ___ des frites. (manger)',o:['a mangé','est mangée'],c:0},
+  {t:'mc',q:'Mes amis ___ à dix heures. (arriver)',o:['ont arrivé','sont arrivés'],c:1},
+  {t:'mc',q:'___ la fenêtre. (je – ouvrir)',o:['J’ai ouvert','Je suis ouvert'],c:0},
+  {t:'mc',q:'Emma ___ à la maison. (rester)',o:['est restée','a resté'],c:0},
+  {t:'mc',q:'Nous ___ un cadeau à Lotte. (offrir)',o:['avons offert','sommes offerts'],c:0},
+  {t:'mc',q:'Elles ___ très tôt. (se lever)',o:['ont levé','se sont levées'],c:1},
+  {t:'mc',q:'Tu ___ tes devoirs ? (faire)',o:['as fait','es fait'],c:0},
+  {t:'mc',q:'Paul ___ en train. (venir)',o:['est venu','a venu'],c:0},
+  {t:'mc',q:'Les enfants ___ le défilé. (regarder)',o:['ont regardé','sont regardés'],c:0}
+ ]},
+{id:'konjugation',title:'Die Verbform passt zum Subjekt',
+ rule:`<p>Das Verb richtet sich immer nach dem <b>Subjekt</b> (Person und Zahl). Achte besonders auf die unregelmäßigen Verben:</p>
+ <table><tr><th>être</th><th>avoir</th><th>aller</th><th>faire</th></tr>
+ <tr><td class="fr">je suis<br>tu es<br>il est<br>nous sommes<br>vous êtes<br>ils sont</td><td class="fr">j’ai<br>tu as<br>il a<br>nous avons<br>vous avez<br>ils ont</td><td class="fr">je vais<br>tu vas<br>il va<br>nous allons<br>vous allez<br>ils vont</td><td class="fr">je fais<br>tu fais<br>il fait<br>nous faisons<br>vous faites<br>ils font</td></tr></table>
+ <p>Auch im passé composé muss das Hilfsverb passen: <span class="fr">nous sommes allés, ils ont mangé.</span></p>`,
+ items:[
+  {t:'fill',q:'Nous ___ au parc. (aller)',a:['allons']},
+  {t:'fill',q:'Ils ___ un pique-nique. (faire)',a:['font']},
+  {t:'fill',q:'Vous ___ fatigués ? (être)',a:['êtes']},
+  {t:'fill',q:'Elle ___ visiter Bruxelles. (vouloir)',a:['veut']},
+  {t:'fill',q:'Mes parents ___ le train. (prendre)',a:['prennent']},
+  {t:'fill',q:'Tu ___ venir samedi ? (pouvoir)',a:['peux']},
+  {t:'fill',q:'Nous ___ des frites. (manger)',a:['mangeons']},
+  {t:'fill',q:'Emma et Lotte ___ une idée. (avoir)',a:['ont']},
+  {t:'fill',q:'Les garçons ___ arrivés à midi. (Hilfsverb être)',a:['sont']},
+  {t:'fill',q:'Mon frère et moi, nous ___ regardé le défilé. (Hilfsverb avoir)',a:['avons']}
+ ]},
+{id:'adverbes',title:'Wo steht das Adverb?',
+ rule:`<p>Im passé composé stehen kurze Adverbien wie <span class="fr">bien, mal, beaucoup, trop, déjà, souvent, toujours, encore</span> <b>zwischen Hilfsverb und Partizip</b>:</p>
+ <p class="fr">J’ai bien dormi. · Nous nous sommes beaucoup amusés. · Elle a déjà visité l’Atomium.</p>
+ <p>Zeitangaben wie <span class="fr">hier, aujourd’hui, demain, le matin</span> stehen am Satzanfang oder am Satzende: <span class="fr">Hier, j’ai mangé une glace.</span></p>
+ <p>Mit Verneinung: <span class="fr">Je n’ai pas bien dormi. · Je ne suis jamais allé à Paris.</span></p>`,
+ items:[
+  {t:'mc',q:'Welcher Satz ist richtig?',o:['J’ai bien dormi.','J’ai dormi bien.'],c:0},
+  {t:'mc',q:'Welcher Satz ist richtig?',o:['Nous nous sommes beaucoup amusés.','Nous nous sommes amusés beaucoup.'],c:0},
+  {t:'mc',q:'Welcher Satz ist richtig?',o:['Elle a déjà visité l’Atomium.','Elle a visité déjà l’Atomium.'],c:0},
+  {t:'mc',q:'Welcher Satz ist richtig?',o:['Hier, nous avons mangé des frites.','Nous avons hier mangé des frites.'],c:0},
+  {t:'mc',q:'Welcher Satz ist richtig?',o:['Je ne suis jamais allé à Paris.','Je ne suis allé jamais à Paris.'],c:0},
+  {t:'mc',q:'Welcher Satz ist richtig?',o:['Tu as trop mangé !','Tu as mangé trop !'],c:0},
+  {t:'mc',q:'Welcher Satz ist richtig?',o:['Ils ont souvent pris le train.','Ils ont pris souvent le train.'],c:0},
+  {t:'mc',q:'Welcher Satz ist richtig?',o:['Je n’ai pas bien dormi.','Je n’ai bien pas dormi.'],c:0},
+  {t:'order',q:'Wir haben gut gearbeitet.',w:['Nous','avons','bien','travaillé.']},
+  {t:'order',q:'Emma hat sich schon angezogen.',w:['Emma','s’est','déjà','habillée.']}
+ ]},
+{id:'adverbes_bildung',title:'Adverbien bilden',
+ rule:`<p>Viele Adverbien bildet man aus der <b>weiblichen Form des Adjektivs + -ment</b>:</p>
+ <p class="fr">lent → lente → lentement · heureux → heureuse → heureusement</p>
+ <p>Endet das Adjektiv auf einen Vokal, nimmt man die männliche Form: <span class="fr">vrai → vraiment · rapide → rapidement</span></p>
+ <p>Ausnahmen: <span class="fr">bon → bien · mauvais → mal</span></p>
+ <p>Das Adverb beschreibt ein Verb: <span class="fr">Elle parle lentement.</span> (Sie spricht langsam.)</p>`,
+ items:[
+  {t:'fill',q:'lent → ?',a:['lentement']},
+  {t:'fill',q:'heureux → ?',a:['heureusement']},
+  {t:'fill',q:'rapide → ?',a:['rapidement']},
+  {t:'fill',q:'vrai → ?',a:['vraiment']},
+  {t:'fill',q:'facile → ?',a:['facilement']},
+  {t:'fill',q:'bon → ?',a:['bien']},
+  {t:'fill',q:'mauvais → ?',a:['mal']},
+  {t:'fill',q:'doux → ?',a:['doucement']},
+  {t:'fill',q:'seul → ?',a:['seulement']},
+  {t:'fill',q:'complet → ?',a:['complètement']}
+ ]},
+{id:'futur_compose',title:'Das futur composé',
+ rule:`<p><b>futur composé = aller im Präsens + Infinitiv</b></p>
+ <p class="fr">je vais visiter · tu vas visiter · il/elle/on va visiter · nous allons visiter · vous allez visiter · ils/elles vont visiter</p>
+ <p>Die Verneinung umschließt die Form von <b>aller</b>: <span class="fr">Je ne vais pas venir.</span></p>
+ <p>Signalwörter: <span class="fr">demain, ce soir, la semaine prochaine, bientôt</span></p>`,
+ items:[
+  {t:'fill',q:'Demain, je ___ l’Atomium. (visiter)',a:['vais visiter']},
+  {t:'fill',q:'Ce soir, nous ___ le train. (prendre)',a:['allons prendre']},
+  {t:'fill',q:'Samedi, ils ___ un pique-nique. (faire)',a:['vont faire']},
+  {t:'fill',q:'Tu ___ à la fête ? (ne pas – venir)',a:['ne vas pas venir']},
+  {t:'fill',q:'La semaine prochaine, Emma ___ ses grands-parents. (voir)',a:['va voir']},
+  {t:'fill',q:'Vous ___ au restaurant ? (manger)',a:['allez manger']},
+  {t:'fill',q:'Bientôt, on ___ à Bruxelles. (aller)',a:['va aller']},
+  {t:'fill',q:'Je ___ la fenêtre. (ne pas – ouvrir)',a:['ne vais pas ouvrir']},
+  {t:'mc',q:'Welche Form passt? « Demain, nous ___ au parc. »',o:['allons aller','sommes allés'],c:0},
+  {t:'mc',q:'Welche Form passt? « Hier, j’___ un cadeau à ma mère. »',o:['ai offert','vais offrir'],c:0}
+ ]},
+{id:'zeitangaben',title:'Zeitangaben',
+ rule:`<table><tr><td class="fr">le lundi</td><td>montags (jeden Montag)</td></tr>
+ <tr><td class="fr">lundi</td><td>am (kommenden) Montag</td></tr>
+ <tr><td class="fr">le matin / l’après-midi / le soir</td><td>morgens / nachmittags / abends</td></tr>
+ <tr><td class="fr">ce matin / ce soir</td><td>heute Morgen / heute Abend</td></tr>
+ <tr><td class="fr">le week-end</td><td>am Wochenende</td></tr>
+ <tr><td class="fr">à huit heures</td><td>um acht Uhr</td></tr>
+ <tr><td class="fr">hier / demain</td><td>gestern / morgen</td></tr>
+ <tr><td class="fr">la semaine prochaine</td><td>nächste Woche</td></tr></table>
+ <p>Achtung: Vor Wochentagen und Tageszeiten steht <b>kein</b> <span class="fr">à</span> oder <span class="fr">en</span>.</p>`,
+ items:[
+  {t:'fill',q:'montags (jeden Montag)',a:['le lundi']},
+  {t:'fill',q:'am Samstag (diesen Samstag)',a:['samedi']},
+  {t:'fill',q:'morgens, am Morgen',a:['le matin']},
+  {t:'fill',q:'heute Abend',a:['ce soir']},
+  {t:'fill',q:'am Wochenende',a:['le week-end','le weekend']},
+  {t:'fill',q:'um zehn Uhr',a:['à dix heures','à 10 heures','à 10h','à 10 h']},
+  {t:'fill',q:'gestern',a:['hier']},
+  {t:'fill',q:'nachmittags, am Nachmittag',a:["l'après-midi"]},
+  {t:'fill',q:'nächste Woche',a:['la semaine prochaine']},
+  {t:'mc',q:'« Le dimanche, je fais du vélo. » bedeutet:',o:['Sonntags fahre ich Rad.','Am (kommenden) Sonntag fahre ich Rad.'],c:0}
+ ]},
+{id:'konnektoren',title:'Konnektoren: Sätze verbinden',
+ rule:`<p>Konnektoren machen aus einzelnen Sätzen einen zusammenhängenden Text:</p>
+ <table><tr><td class="fr">d’abord</td><td>zuerst</td><td class="fr">parce que</td><td>weil</td></tr>
+ <tr><td class="fr">ensuite / puis</td><td>dann</td><td class="fr">mais</td><td>aber</td></tr>
+ <tr><td class="fr">après</td><td>danach</td><td class="fr">alors</td><td>also, da</td></tr>
+ <tr><td class="fr">le soir</td><td>am Abend</td><td class="fr">enfin</td><td>schließlich</td></tr></table>
+ <p>In deinem nächsten Text: Benutze mindestens vier verschiedene Konnektoren!</p>`,
+ items:[
+  {t:'mc',q:'Cher journal, ___, je me suis levée à six heures.',o:['d’abord','enfin','mais'],c:0},
+  {t:'mc',q:'Je me suis dépêchée ___ le défilé a commencé à dix heures.',o:['parce que','d’abord','ensuite'],c:0},
+  {t:'mc',q:'___, nous avons pris le métro.',o:['Ensuite','Parce que','Mais'],c:0},
+  {t:'mc',q:'Le défilé était super, ___ il y avait beaucoup de monde.',o:['mais','d’abord','enfin'],c:0},
+  {t:'mc',q:'___ le défilé, nous avons mangé des frites.',o:['Après','Parce que','Mais'],c:0},
+  {t:'mc',q:'___, nous nous sommes reposées au parc.',o:['Puis','Parce que','Mais'],c:0},
+  {t:'mc',q:'___, nous avons regardé le feu d’artifice.',o:['Le soir','D’abord','Parce que'],c:0},
+  {t:'mc',q:'___, je me suis couchée très tard. Quelle journée !',o:['Enfin','D’abord','Parce que'],c:0},
+  {t:'fill',q:'zuerst',a:["d'abord"]},
+  {t:'fill',q:'weil',a:['parce que']}
+ ]},
+{id:'y',title:'Das Pronomen y an der richtigen Stelle',
+ rule:`<p><b>y</b> ersetzt eine Ortsangabe (<span class="fr">à Paris, au parc, en France, dans le lac …</span>).</p>
+ <ul><li>y steht <b>vor dem konjugierten Verb</b>: <span class="fr">J’y vais. · Je n’y vais pas.</span></li>
+ <li>Gibt es einen <b>Infinitiv</b> (nach aller, vouloir, pouvoir …), steht y <b>direkt vor dem Infinitiv</b>: <span class="fr">Je vais y aller. · Je ne veux pas y rester. · On peut s’y baigner.</span></li>
+ <li>Im passé composé steht y vor dem Hilfsverb: <span class="fr">Nous y sommes allés.</span></li></ul>`,
+ items:[
+  {t:'fill',q:'Ersetze die Ortsangabe durch y: Nous allons au parc.',a:['Nous y allons']},
+  {t:'fill',q:'Ersetze die Ortsangabe durch y: Lotte ne va jamais à la piscine.',a:["Lotte n'y va jamais"]},
+  {t:'fill',q:'Ersetze die Ortsangabe durch y: Je vais aller à Bruxelles.',a:['Je vais y aller']},
+  {t:'fill',q:'Ersetze die Ortsangabe durch y: Emma veut rester à Lyon.',a:['Emma veut y rester']},
+  {t:'fill',q:'Ersetze die Ortsangabe durch y: Ils ne vont pas aller au cinéma.',a:['Ils ne vont pas y aller']},
+  {t:'fill',q:'Ersetze die Ortsangabe durch y: On peut se baigner dans le lac.',a:["On peut s'y baigner"]},
+  {t:'fill',q:'Ersetze die Ortsangabe durch y: Vous habitez à Marseille ?',a:['Vous y habitez']},
+  {t:'fill',q:'Ersetze die Ortsangabe durch y: Tu ne peux pas rester au parc.',a:['Tu ne peux pas y rester']},
+  {t:'order',q:'Ich werde nicht dorthin gehen.',w:['Je','ne','vais','pas','y','aller.']},
+  {t:'order',q:'Wir sind gestern dorthin gegangen.',w:['Nous','y','sommes','allés','hier.']}
+ ]},
+{id:'possessifs',title:'Possessivbegleiter',
+ rule:`<table><tr><th></th><th>männlich</th><th>weiblich</th><th>Plural</th></tr>
+ <tr><td>mein</td><td class="fr">mon</td><td class="fr">ma</td><td class="fr">mes</td></tr>
+ <tr><td>dein</td><td class="fr">ton</td><td class="fr">ta</td><td class="fr">tes</td></tr>
+ <tr><td>sein / ihr</td><td class="fr">son</td><td class="fr">sa</td><td class="fr">ses</td></tr>
+ <tr><td>unser</td><td class="fr" colspan="2">notre</td><td class="fr">nos</td></tr>
+ <tr><td>euer / Ihr</td><td class="fr" colspan="2">votre</td><td class="fr">vos</td></tr>
+ <tr><td>ihr (mehrere Besitzer)</td><td class="fr" colspan="2">leur</td><td class="fr">leurs</td></tr></table>
+ <p>Vor einem Vokal steht auch bei weiblichen Nomen <b>mon/ton/son</b>: <span class="fr">mon amie, ton école.</span></p>
+ <p>Wichtig: <b>son/sa/ses</b> richtet sich nach dem <b>Besitz</b>, nicht nach dem Besitzer: <span class="fr">Emma et son frère · Paul et sa sœur.</span></p>`,
+ items:[
+  {t:'mc',q:'Emma parle avec ___ père.',o:['son','sa','ses'],c:0},
+  {t:'mc',q:'Paul va au parc avec ___ sœur.',o:['sa','son','ses'],c:0},
+  {t:'mc',q:'___ amie s’appelle Lotte. (meine)',o:['Mon','Ma','Mes'],c:0},
+  {t:'mc',q:'Nous visitons Bruxelles avec ___ parents.',o:['nos','notre','leurs'],c:0},
+  {t:'mc',q:'Les filles regardent ___ photos.',o:['leurs','leur','ses'],c:0},
+  {t:'mc',q:'Vous avez ___ billets ?',o:['vos','votre','leurs'],c:0},
+  {t:'mc',q:'Lotte et Emma prennent ___ train.',o:['leur','leurs','son'],c:0},
+  {t:'mc',q:'Tu vas à ___ école ? (dein · école ist weiblich)',o:['ton','ta','tes'],c:0},
+  {t:'mc',q:'___ drapeau est rouge, jaune et noir. (unser)',o:['Notre','Nos','Votre'],c:0},
+  {t:'mc',q:'Emma aime ___ ville. (ihre)',o:['sa','son','ses'],c:0}
+ ]},
+{id:'de_adj',title:'des wird zu de vor Adjektiven',
+ rule:`<p>Steht ein Adjektiv im Plural <b>vor</b> dem Nomen, wird <b>des</b> zu <b>de</b>:</p>
+ <p class="fr">des choses → de belles choses · des amis → de bons amis</p>
+ <p>Steht das Adjektiv <b>nach</b> dem Nomen, bleibt <b>des</b>: <span class="fr">des amis sympas, des villes intéressantes.</span></p>
+ <p>Vor dem Nomen stehen z. B. <span class="fr">beau, bon, grand, petit, nouveau, vieux, jeune, joli.</span></p>`,
+ items:[
+  {t:'mc',q:'Je vois ___ belles choses.',o:['des','de'],c:1},
+  {t:'mc',q:'Il y a ___ fêtes intéressantes.',o:['des','de'],c:0},
+  {t:'mc',q:'Nous avons ___ bons amis à Lyon.',o:['des','de'],c:1},
+  {t:'mc',q:'Bruxelles a ___ grands parcs.',o:['des','de'],c:1},
+  {t:'mc',q:'On mange ___ frites délicieuses.',o:['des','de'],c:0},
+  {t:'mc',q:'Elle a ___ petits frères.',o:['des','de'],c:1},
+  {t:'mc',q:'Il y a ___ musées célèbres.',o:['des','de'],c:0},
+  {t:'mc',q:'Lotte achète ___ jolies cartes postales.',o:['des','de'],c:1},
+  {t:'mc',q:'Nous visitons ___ vieilles maisons.',o:['des','de'],c:1},
+  {t:'mc',q:'Ils ont ___ idées géniales.',o:['des','de'],c:0}
+ ]},
+{id:'ouvrir',title:'ouvrir und offrir',
+ rule:`<p><b>ouvrir</b> (öffnen) und <b>offrir</b> (schenken) werden im Präsens wie Verben auf -er konjugiert:</p>
+ <p class="fr">j’ouvre, tu ouvres, il ouvre, nous ouvrons, vous ouvrez, ils ouvrent</p>
+ <p class="fr">j’offre, tu offres, il offre, nous offrons, vous offrez, ils offrent</p>
+ <p>Das passé composé bildet man mit <b>avoir</b> und einem unregelmäßigen Partizip: <span class="fr">j’ai ouvert, j’ai offert</span> – genauso <span class="fr">découvrir → découvert</span>.</p>`,
+ items:[
+  {t:'fill',q:'Tu ___ la porte ? (ouvrir)',a:['ouvres']},
+  {t:'fill',q:'Nous ___ des fleurs à Emma. (offrir)',a:['offrons']},
+  {t:'fill',q:'Ils ___ un cadeau. (offrir)',a:['offrent']},
+  {t:'fill',q:'Vous ___ la fenêtre ? (ouvrir)',a:['ouvrez']},
+  {t:'fill',q:'Hier, Lotte ___ un livre à son frère. (offrir, passé composé)',a:['a offert']},
+  {t:'fill',q:'Les magasins ___ à neuf heures. (ouvrir)',a:['ouvrent']},
+  {t:'fill',q:'Nous ___ le cadeau. (ouvrir, passé composé)',a:['avons ouvert']},
+  {t:'fill',q:'Demain, tu ___ des fleurs ? (offrir, futur composé)',a:['vas offrir']},
+  {t:'fill',q:'Elle ___ la porte. (ne pas – ouvrir)',a:["n'ouvre pas"]},
+  {t:'fill',q:'Ils ___ la ville. (découvrir, passé composé)',a:['ont découvert']}
+ ]},
+{id:'vocab',title:'Wortschatz der Unité 1',
+ rule:`<p>Lerne die Wörter mit Artikel. Tipp: Schreibe jedes Wort, das du nicht wusstest, dreimal auf.</p>`,
+ items:[
+  {t:'fill',q:'die Fahne, die Flagge',a:['le drapeau','drapeau']},
+  {t:'fill',q:'das Feuerwerk',a:["le feu d'artifice","feu d'artifice"]},
+  {t:'fill',q:'der Umzug, die Parade',a:['le défilé','défilé']},
+  {t:'fill',q:'zweisprachig',a:['bilingue']},
+  {t:'fill',q:'die Währung',a:['la monnaie','monnaie']},
+  {t:'fill',q:'der Nationalfeiertag',a:['la fête nationale','fête nationale']},
+  {t:'fill',q:'die Sprache',a:['la langue','langue']},
+  {t:'fill',q:'niederländisch',a:['néerlandais']},
+  {t:'fill',q:'der Ort',a:['le lieu','lieu']},
+  {t:'fill',q:'typisch',a:['typique']}
+ ]},
+{id:'defi',title:'Expertenmodul: Le grand défi',
+ rule:`<p>Für alle, die schon (fast) alles können: Hier ist alles gemischt – reflexive Verben, Verneinung, y, Adverbien und mehr. Lies die Aufgaben genau!</p>`,
+ items:[
+  {t:'fill',q:'Emma et Lotte ___ hier. (ne pas – se reposer, passé composé)',a:['ne se sont pas reposées']},
+  {t:'fill',q:'Demain, nous ___ dans le lac. (ne pas – se baigner, futur composé)',a:["n'allons pas nous baigner"]},
+  {t:'mc',q:'Je vois ___ belles maisons.',o:['de','des'],c:0},
+  {t:'fill',q:'Ersetze durch y: Elle ne veut pas aller au musée.',a:['Elle ne veut pas y aller']},
+  {t:'fill',q:'Les filles ___ des fleurs à leur mère. (offrir, passé composé)',a:['ont offert']},
+  {t:'mc',q:'Welcher Satz ist richtig?',o:['Nous nous sommes bien amusés.','Nous nous bien sommes amusés.','Nous nous sommes amusés bien.'],c:0},
+  {t:'fill',q:'Bilde das Adverb: sérieux → ?',a:['sérieusement']},
+  {t:'mc',q:'Lotte et son frère se sont ___ .',o:['levés','levées','levé'],c:0,why:'Gemischte Gruppe: männliche Pluralform.'},
+  {t:'order',q:'Wir sind nie dorthin gegangen.',w:['Nous','n’y','sommes','jamais','allés.']},
+  {t:'fill',q:'Demain, Paul ___ tard. (se lever, futur composé)',a:['va se lever']}
+ ]}
+];
+const IDX=MODS.map(m=>m.id);
+
+/* ---------- Freischaltcode ---------- */
+const B32='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+function enc(n,len){let s='';for(let i=0;i<len;i++){s=B32[n%32]+s;n=Math.floor(n/32);}return s;}
+function dec(s){let n=0;for(const c of s){const v=B32.indexOf(c);if(v<0)return -1;n=n*32+v;}return n;}
+function checksum(s){let t=0;for(let i=0;i<s.length;i++)t+=(i+1)*B32.indexOf(s[i]);return B32[t%32];}
+function fnv(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h>>>0;}
+function doneCode(code){return enc(fnv(code+'|fertig')%1048576,4);}
+function cleanCode(raw){return raw.toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');}
+function parseCode(raw){
+  const c=cleanCode(raw);if(c.length!==9)return null;
+  const body=c.slice(0,8);if(checksum(body)!==c[8])return null;
+  const p=dec(body.slice(0,4)),e=dec(body.slice(4,8));if(p<0||e<0)return null;
+  const bits=m=>IDX.filter((_,i)=>m&(1<<i));
+  return {code:c,pflicht:bits(p),empf:bits(e)};
+}
+
+/* ---------- Speicher ---------- */
+const KEY='f9e-ds1-foerderung-v1';
+let ST={code:null,words:[],solved:{},w3:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')ST=Object.assign(ST,s);}catch(e){}
+
+/* ---------- Moodle (SCORM 1.2): Fortschritt im Moodle-Konto speichern ---------- */
+const LMS=(function(){
+  function find(w){for(let n=0;w&&n<12;n++){try{if(w.API)return w.API;}catch(e){return null;}if(!w.parent||w.parent===w)break;w=w.parent;}return null;}
+  let api=find(window);if(!api){try{if(window.opener)api=find(window.opener);}catch(e){}}
+  if(!api)return null;
+  try{const r=api.LMSInitialize('');if(String(r)!=='true')return null;}catch(e){return null;}
+  return api;
+})();
+if(LMS){
+  try{
+    const sd=LMS.LMSGetValue('cmi.suspend_data');
+    ST={code:null,words:[],solved:{},w3:{}};
+    if(sd){const s=JSON.parse(sd);if(s&&typeof s==='object')ST=Object.assign(ST,s);}
+    const st=LMS.LMSGetValue('cmi.core.lesson_status');
+    if(st==='not attempted'||!st)LMS.LMSSetValue('cmi.core.lesson_status','incomplete');
+  }catch(e){}
+  let ended=false;
+  const end=()=>{if(ended)return;ended=true;try{LMS.LMSCommit('');LMS.LMSFinish('');}catch(e){}};
+  window.addEventListener('pagehide',end);window.addEventListener('beforeunload',end);
+}
+function lmsReport(){
+  if(!LMS)return;
+  try{
+    LMS.LMSSetValue('cmi.suspend_data',JSON.stringify(ST));
+    const info=ST.code?parseCode(ST.code):null;
+    if(info){
+      const mods=info.pflicht.map(id=>MODS[IDX.indexOf(id)]);
+      let tot=mods.reduce((n,m)=>n+m.items.length,0),got=mods.reduce((n,m)=>n+Math.min(solvedOf(m.id).length,m.items.length),0);
+      if(ST.words.length){tot+=ST.words.length*3;got+=ST.words.reduce((n,w)=>n+Math.min(ST.w3[w]||0,3),0);}
+      const pct=tot?Math.round(got/tot*100):0;
+      LMS.LMSSetValue('cmi.core.lesson_location',fmt(info.code));
+      LMS.LMSSetValue('cmi.core.score.min','0');LMS.LMSSetValue('cmi.core.score.max','100');
+      LMS.LMSSetValue('cmi.core.score.raw',String(pct));
+      LMS.LMSSetValue('cmi.core.lesson_status',tot&&got>=tot?'completed':'incomplete');
+    }
+    LMS.LMSCommit('');
+  }catch(e){}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}lmsReport();}
+
+/* ---------- Wörter zum Dreimal-Schreiben je Code (wird von build_rueckmeldungen.py gefüllt) ---------- */
+/*CODEWORDS-START*/const CODEWORDS={"007712082": ["mère", "père", "après"], "000512085": ["mère", "père", "après", "très"], "000D020G0": ["très", "défilé"], "001N12088": ["à la", "journée", "très amusé", "voilà"], "00041608S": ["beaucoup de"], "001N16080": ["très", "préparé", "après", "c'était"]};/*CODEWORDS-END*/
+function applyWords(){if(ST.code&&!(ST.words&&ST.words.length)&&CODEWORDS[ST.code]){ST.words=CODEWORDS[ST.code].slice();save();}}
+
+/* ---------- Code aus dem Link (QR) ---------- */
+(function(){
+  const h=new URLSearchParams(location.hash.slice(1));
+  const c=h.get('c');
+  if(c&&parseCode(c)){ST.code=cleanCode(c);}
+  const w=h.get('w');
+  if(w){ST.words=w.split(',').map(x=>x.trim()).filter(Boolean).slice(0,12);}
+  if(c||w){save();history.replaceState(null,'',location.pathname+location.search);}
+  applyWords();
+})();
+
+/* ---------- Hilfen ---------- */
+const app=document.getElementById('app');
+function E(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+function B(c,h,f){const b=E('button',c,h);b.type='button';if(f)b.addEventListener('click',f);return b;}
+function norm(s){return s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s*'\s*/g,"'").replace(/\s+([?!:;.,])/g,'$1').replace(/[.!?]+$/,'').replace(/\s+/g,' ').trim();}
+function plain(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/œ/g,'oe');}
+function shuffle(a,seed){const r=a.slice();let x=seed||7;for(let i=r.length-1;i>0;i--){x=(Math.imul(x,1103515245)+12345)>>>0;const j=x%(i+1);[r[i],r[j]]=[r[j],r[i]];}return r;}
+function hash(s){return fnv(s)||1;}
+function solvedOf(id){return ST.solved[id]||[];}
+function isDone(m){return solvedOf(m.id).length>=m.items.length;}
+function markSolved(id,i){const s=solvedOf(id);if(!s.includes(i)){s.push(i);ST.solved[id]=s;save();}}
+
+let VIEW=null; // offenes Modul
+
+/* ---------- Übersicht ---------- */
+function render(){
+  app.innerHTML='';
+  const info=ST.code?parseCode(ST.code):null;
+  if(VIEW){app.append(moduleView(VIEW,info));return;}
+
+  const codeCard=E('section','card');
+  if(info){
+    const all=info.pflicht.length+(ST.words.length?1:0);
+    const done=info.pflicht.filter(id=>isDone(MODS[IDX.indexOf(id)])).length+(ST.words.length&&w3Done()?1:0);
+    codeCard.append(E('h2','','Meine Pflichtaufgaben'));
+    codeCard.append(E('p','muted small',`Freigeschaltet mit Code <b>${fmt(info.code)}</b> · ${done} von ${all} erledigt`));
+    const t=E('div','tiles');
+    if(ST.words.length)t.append(w3Tile());
+    info.pflicht.forEach(id=>t.append(tile(MODS[IDX.indexOf(id)],'pflicht')));
+    codeCard.append(t);
+    if(all&&done===all){
+      codeCard.append(E('div','goal',`Geschafft! Du hast alle Pflichtaufgaben erledigt. Zeige diesen Code deiner Lehrerin:<span class="done">${doneCode(info.code)}</span>`));
+    }
+    if(info.empf.length){
+      codeCard.append(E('h3','','Zusätzlich empfohlen'));
+      const t2=E('div','tiles');info.empf.forEach(id=>t2.append(tile(MODS[IDX.indexOf(id)],'empf')));codeCard.append(t2);
+    }
+    const r=E('div','row');r.style.marginTop='.9rem';
+    r.append(B('btn ghost small','Anderen Code eingeben',()=>{if(confirm('Code entfernen? Dein Übungsfortschritt bleibt gespeichert.')){ST.code=null;ST.words=[];save();render();}}));
+    codeCard.append(r);
+  }else{
+    codeCard.append(E('h2','','Pflichtaufgaben freischalten'));
+    codeCard.append(E('p','','Scanne den QR-Code auf deinem Rückmeldebogen – oder gib den Code hier ein:'));
+    const r=E('div','row');const inp=E('input','txt codein');inp.placeholder='XXXX-XXXX-X';inp.setAttribute('aria-label','Freischaltcode');inp.autocomplete='off';
+    const fb=E('div','fb');
+    const go=()=>{const p=parseCode(inp.value);if(!p){fb.className='fb bad';fb.textContent='Dieser Code stimmt nicht. Prüfe ihn auf deinem Rückmeldebogen (0 = Null).';return;}ST.code=p.code;save();applyWords();render();};
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+    r.append(inp,B('btn','Freischalten',go));codeCard.append(r,fb);
+  }
+  app.append(codeCard);
+
+  const all=E('section','card');
+  all.append(E('h2','','Alle Übungen'));
+  all.append(E('p','muted small','Du kannst jedes Modul freiwillig üben – auch ohne Code.'));
+  const t=E('div','tiles');
+  MODS.forEach(m=>{const k=info&&info.pflicht.includes(m.id)?'pflicht':info&&info.empf.includes(m.id)?'empf':'';t.append(tile(m,k));});
+  all.append(t);app.append(all);
+}
+function fmt(c){return c.slice(0,4)+'-'+c.slice(4,8)+'-'+c[8];}
+function tile(m,kind){
+  const n=solvedOf(m.id).length,N=m.items.length,done=n>=N;
+  const b=B('tile'+(kind?' '+kind:'')+(done?' fertig':''),'',()=>{VIEW=m.id;render();window.scrollTo(0,0);});
+  b.append(E('span','tag',done?'✓ erledigt':kind==='pflicht'?'Pflicht':kind==='empf'?'empfohlen':'freiwillig'));
+  b.append(E('b','',m.title));
+  const bar=E('div','bar');bar.append(E('i',''));bar.firstChild.style.width=Math.round(n/N*100)+'%';b.append(bar);
+  b.append(E('span','muted small',`${n} von ${N} Aufgaben`));
+  return b;
+}
+
+/* ---------- Dreimal schreiben ---------- */
+function w3Done(){return ST.words.length>0&&ST.words.every(w=>(ST.w3[w]||0)>=3);}
+function w3Tile(){
+  const n=ST.words.filter(w=>(ST.w3[w]||0)>=3).length,N=ST.words.length;
+  const b=B('tile pflicht'+(n>=N?' fertig':''),'',()=>{VIEW='__w3';render();window.scrollTo(0,0);});
+  b.append(E('span','tag',n>=N?'✓ erledigt':'Pflicht'));b.append(E('b','','Meine Wörter: dreimal schreiben'));
+  const bar=E('div','bar');bar.append(E('i',''));bar.firstChild.style.width=Math.round(n/N*100)+'%';b.append(bar);
+  b.append(E('span','muted small',`${n} von ${N} Wörtern`));return b;
+}
+function w3View(){
+  const c=E('section','card words3');
+  c.append(backRow());
+  c.append(E('h2','','Meine Wörter: dreimal schreiben'));
+  c.append(E('div','rule','<p>Diese Wörter hast du in der Klassenarbeit falsch geschrieben. Schreibe jedes Wort <b>dreimal</b> richtig – mit allen Akzenten. Sprich es dabei leise mit.</p>'));
+  ST.words.forEach(w=>{
+    const row=E('div','w');row.append(E('b','fr',w));
+    for(let k=0;k<3;k++){
+      const inp=E('input','txt');inp.autocomplete='off';inp.setAttribute('aria-label',`${w}, ${k+1}. Mal`);
+      if(k<(ST.w3[w]||0)){inp.value=w;inp.classList.add('ok');inp.disabled=true;}
+      inp.addEventListener('change',()=>{
+        if(norm(inp.value)===norm(w)){inp.classList.remove('bad');inp.classList.add('ok');inp.disabled=true;ST.w3[w]=Math.max(ST.w3[w]||0,k+1);save();
+          const nx=row.querySelectorAll('input')[k+1];if(nx){nx.disabled=false;nx.focus();}}
+        else{inp.classList.add('bad');}
+      });
+      if(k>(ST.w3[w]||0))inp.disabled=true;
+      row.append(inp);
+    }
+    c.append(row);
+  });
+  c.append(accentBar());
+  return c;
+}
+
+/* ---------- Modulansicht ---------- */
+function backRow(){const r=E('div','row');r.append(B('btn ghost small','← Zur Übersicht',()=>{VIEW=null;render();window.scrollTo(0,0);}));return r;}
+let lastInput=null;
+function accentBar(){
+  const a=E('div','accents');a.setAttribute('aria-label','Akzente einfügen');
+  ['é','è','ê','à','â','ç','î','ô','û','ë','ï','œ'].forEach(ch=>a.append(B('',ch,()=>{
+    const i=lastInput;if(!i||i.disabled)return;const s=i.selectionStart??i.value.length,e=i.selectionEnd??i.value.length;
+    i.value=i.value.slice(0,s)+ch+i.value.slice(e);i.focus();i.setSelectionRange(s+1,s+1);
+  })));
+  return a;
+}
+document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input.txt'))lastInput=e.target;});
+
+function moduleView(id,info){
+  if(id==='__w3')return w3View();
+  const m=MODS[IDX.indexOf(id)];
+  const c=E('section','card');
+  c.append(backRow());
+  const head=E('div','modhead');head.append(E('h2','',m.title));
+  const pill=E('span','pill');head.append(pill);c.append(head);
+  if(info&&info.pflicht.includes(m.id))c.append(E('p','small','<b style="color:var(--red)">Pflichtmodul</b> – bearbeite alle Aufgaben, bis jede einmal richtig gelöst ist.'));
+  c.append(E('div','rule',m.rule));
+  const list=E('div','');
+  const upd=()=>{const n=solvedOf(m.id).length;pill.textContent=`${n} / ${m.items.length}`;pill.className='pill'+(n>=m.items.length?' ok':'');};
+  m.items.forEach((it,i)=>list.append(itemView(m,it,i,upd)));
+  c.append(list);
+  if(m.items.some(it=>it.t==='fill')){c.append(E('p','muted small','Akzente einfügen (klicke vorher in ein Eingabefeld):'));c.append(accentBar());}
+  upd();
+  const r=E('div','row');r.style.marginTop='1rem';
+  r.append(B('btn ghost small','Modul zurücksetzen',()=>{if(confirm('Alle Antworten in diesem Modul löschen?')){ST.solved[m.id]=[];save();render();}}));
+  c.append(r);
+  return c;
+}
+
+function itemView(m,it,i,upd){
+  const box=E('div','item'+(solvedOf(m.id).includes(i)?' solved':''));
+  const q=E('p','q');q.innerHTML=`<span class="num">${i+1}</span>`;q.append(document.createTextNode(it.q));box.append(q);
+  const fb=E('div','fb');
+  const win=(msg,cls)=>{markSolved(m.id,i);box.classList.add('solved');fb.className='fb '+(cls||'ok');fb.innerHTML=msg||'Richtig!';upd();};
+  const already=solvedOf(m.id).includes(i);
+  let tries=0;
+
+  if(it.t==='fill'){
+    const r=E('div','row');const inp=E('input','txt');inp.autocomplete='off';inp.spellcheck=false;inp.setAttribute('aria-label','Antwort zu Aufgabe '+(i+1));
+    if(already){inp.value=it.a[0];inp.classList.add('ok');fb.className='fb ok';fb.textContent='Richtig!';}
+    const check=()=>{
+      const v=norm(inp.value);if(!v)return;
+      const A=it.a.map(norm);
+      if(A.includes(v)){inp.className='txt ok';win('Richtig!');return;}
+      if(A.map(plain).includes(plain(v))){
+        if(m.strict){tries++;inp.className='txt bad';fb.className='fb warn';fb.textContent='Fast! Achte auf die Akzente.';more();return;}
+        inp.className='txt ok';win('Richtig – aber achte auf die Akzente: <span class="fr">'+it.a[0]+'</span>','warn');return;}
+      tries++;inp.className='txt bad';fb.className='fb bad';fb.textContent='Noch nicht richtig. Lies die Regel oben noch einmal.';more();
+    };
+    const more=()=>{if(tries>=2&&!box.querySelector('.sol')){const s=B('btn ghost small sol','Lösung zeigen',()=>{fb.className='fb warn';fb.innerHTML='Lösung: <span class="fr">'+it.a[0]+'</span> – tippe sie ab, dann zählt die Aufgabe.';});r.append(s);}};
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter')check();});
+    r.append(inp,B('btn small','Prüfen',check));box.append(r);
+  }
+  else if(it.t==='mc'){
+    const o=E('div','opts');
+    shuffle(it.o.map((t,k)=>k),hash(m.id+i)).forEach(k=>{
+      const b=B('opt',it.o[k],()=>{
+        if(k===it.c){o.querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add('ok');win('Richtig!'+(it.why?' '+it.why:''));}
+        else{b.classList.add('bad');b.disabled=true;fb.className='fb bad';fb.textContent='Leider falsch – versuch es noch einmal.';}
+      });
+      if(already){b.disabled=true;if(k===it.c)b.classList.add('ok');}
+      o.append(b);});
+    if(already){fb.className='fb ok';fb.textContent='Richtig!';}
+    box.append(o);
+  }
+  else if(it.t==='order'){
+    const dst=E('div','tiledst'),src=E('div','tilesrc');let seq=[];
+    const words=it.w;let order=shuffle(words.map((_,k)=>k),hash(m.id+i));if(order.every((v,k)=>v===k))order.reverse();
+    const draw=()=>{
+      dst.innerHTML='';src.innerHTML='';
+      seq.forEach((k,pos)=>dst.append(B('wt',words[k],()=>{seq.splice(pos,1);draw();})));
+      order.forEach(k=>{if(!seq.includes(k))src.append(B('wt',words[k],()=>{seq.push(k);draw();if(seq.length===words.length)check();}));});
+    };
+    const check=()=>{
+      const got=seq.map(k=>words[k]).join(' '),want=words.join(' ');
+      if(norm(got)===norm(want)){win('Richtig!');src.innerHTML='';dst.querySelectorAll('button').forEach(b=>b.disabled=true);}
+      else{fb.className='fb bad';fb.textContent='Die Reihenfolge stimmt noch nicht. Klicke auf ein Wort oben, um es zurückzulegen.';}
+    };
+    if(already){dst.innerHTML='';words.forEach(w=>{const b=B('wt',w);b.disabled=true;dst.append(b);});fb.className='fb ok';fb.textContent='Richtig!';box.append(dst);}
+    else{draw();box.append(dst,src);}
+  }
+  box.append(fb);
+  return box;
+}
+
+if(LMS){document.getElementById('foot').textContent='Dein Fortschritt wird in deinem Moodle-Konto gespeichert – du kannst auf jedem Gerät weiterüben.';lmsReport();}
+render();
+</script>
+</body>
+</html>

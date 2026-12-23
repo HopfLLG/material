@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation – Épreuve orale 9e</title>
+<style>
+/*CSS*/
+.badge.sim { background: var(--warn-soft); color: #5c3c00; }
+.codes { background: var(--accent-soft); border-radius: 10px; padding: 10px 14px; margin: 0 0 4px; }
+.codes b { letter-spacing: .06em; }
+.result { max-width: 820px; margin: 0 auto; display: grid; gap: 16px; }
+.result h2 { color: var(--accent); outline: 0; } a.btn { color: var(--ink); }
+.result ul.ticks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2px 18px; }
+.result label { font-weight: 400; margin: 0; display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+.result input[type=checkbox], .result input[type=radio] { width: 20px; height: 20px; margin: 3px 0 0; flex: 0 0 auto; accent-color: var(--accent); }
+fieldset { border: 0; border-top: 1px solid var(--line); margin: 0; padding: 12px 0; min-width: 0; }
+legend { font-weight: 800; padding: 0; float: left; width: 100%; margin-bottom: 4px; }
+legend + * { clear: both; }
+.model p { margin-bottom: .6em; }
+.model summary { cursor: pointer; font-weight: 800; color: var(--accent); }
+@media (max-height: 820px) { .banner { aspect-ratio: 1800 / 360; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <img class="banner" src="%BANNER%" alt="Kursbild Français 9e">
+  <div class="titlebar">
+    <p class="eyebrow">Landrat-Lucas-Gymnasium · Klasse 9e</p>
+    <h1>Simulation · Décris l’image</h1>
+    <p class="sub">Entraînement pour l’épreuve orale · La PACA</p>
+  </div>
+</div></header>
+<main class="wrap">
+
+<section id="s-start" class="card narrow">
+  <h2>C’est parti&nbsp;!</h2>
+  <p lang="de">Hier übst du den Ablauf der mündlichen Prüfung mit einem anderen Bild: 2 Minuten Vorbereitung, dann sprichst du 2 bis 3 Minuten. Es gibt keine Nachfragen.</p>
+  <p class="codes" lang="de">Zum Üben gibst du ein: <b>TEST</b> und <b>marseille</b></p>
+  <form id="f-start" autocomplete="off">
+    <label for="in-name">Ton code personnel</label>
+    <input id="in-name" type="text" maxlength="12" required autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;letter-spacing:.15em">
+    <label for="in-code">Code de l’épreuve</label>
+    <input id="in-code" type="text" maxlength="40" required autocapitalize="off" spellcheck="false">
+    <p class="note mt" lang="de">Dein Browser fragt nach dem Mikrofon. Klicke auf <b>Zulassen</b>. Deine Aufnahme bleibt auf deinem Gerät: Niemand sonst kann sie hören.</p>
+    <div class="row mt"><button class="btn primary" type="submit" id="b-start">Commencer</button>
+    <button class="btn" type="button" id="b-nomic" hidden lang="de">Ohne Aufnahme üben</button></div>
+    <div class="error" id="e-start" role="alert" lang="de"></div>
+  </form>
+</section>
+
+<section id="s-exam" hidden>
+  <div class="topbar"><h1>Décris l’image</h1><span class="badge sim">Simulation</span></div>
+  <div class="exam">
+    <div class="stage"><div class="card picture">
+      <img src="%BILD%" alt="Dessin : le Vieux-Port de Marseille avec la mer, trois bateaux à voile, des maisons colorées, une colline avec une basilique, le soleil, un nuage et des oiseaux.">
+      <p class="situation">Tu as passé tes vacances à Marseille. Tu montres ce dessin à ta correspondante. <b>Décris l’image (2 à 3 minutes).</b></p>
+    </div></div>
+    <aside class="side">
+      <div class="minibar" id="minibar" aria-hidden="true">
+        <div class="mb-text"><span class="mb-phase" id="mb-phase"></span><span class="mb-clock" id="mb-clock"></span></div>
+        <button class="mbbtn" id="mb-btn" type="button" tabindex="-1"><span class="dot"></span></button>
+      </div>
+      <div class="card recorder">
+        <div class="steps" aria-hidden="true"><span id="st1"></span><span id="st2"></span><span id="st3"></span></div>
+        <div class="phase" id="r-phase" aria-live="polite"></div>
+        <div class="clock" id="r-clock">2:00</div>
+        <button class="recbtn" id="r-btn" type="button"><span class="dot"></span></button>
+        <div class="reclabel" id="r-label" aria-live="polite"></div>
+        <div class="meter" id="r-meterbox" aria-hidden="true"><div id="r-meter"></div></div>
+        <div class="micok" id="r-mic">Parle un peu pour tester ton micro.</div>
+      </div>
+      <div class="card"><h3>N’oublie pas</h3><ol class="checklist">
+        <li>Commence&nbsp;: C’est un dessin de … / Sur l’image, on voit …</li>
+        <li>Décris les détails&nbsp;: au premier plan, au centre, à l’arrière-plan, à gauche, à droite …</li>
+        <li>Le temps et l’ambiance</li>
+        <li>Ton avis&nbsp;: Tu voudrais passer tes vacances ici&nbsp;? Pourquoi (pas)&nbsp;?</li>
+        <li>Parle 2 à 3 minutes sans t’arrêter. Il n’y a pas de questions après.</li>
+      </ol></div>
+      <div class="card"><h3>Vocabulaire</h3><dl class="words">
+        <dt>le bateau à voile</dt><dd>das Segelboot</dd><dt>la vague</dt><dd>die Welle</dd><dt>le quai</dt><dd>der Kai</dd>
+        <dt>la colline</dt><dd>der Hügel</dd><dt>la basilique</dt><dd>die Basilika</dd><dt>le toit</dt><dd>das Dach</dd>
+      </dl></div>
+      <div class="card"><h3>Expressions utiles</h3>
+        <details class="rmgroup" open><summary>Pour commencer</summary><ul class="rm"><li>C’est un dessin de …</li><li>Sur l’image, on voit …</li></ul></details>
+        <details class="rmgroup" open><summary>Où&nbsp;?</summary><ul class="rm"><li>Au premier plan, il y a …</li><li>Au centre, …</li><li>À l’arrière-plan, on voit …</li><li>À gauche / à droite de …</li><li>devant / derrière / sur …</li></ul></details>
+        <details class="rmgroup" open><summary>Le temps et l’ambiance</summary><ul class="rm"><li>Il fait beau / chaud / …</li><li>L’image est calme / magique / impressionnante …</li></ul></details>
+        <details class="rmgroup" open><summary>Ton avis</summary><ul class="rm"><li>Moi, je voudrais passer mes vacances ici parce que …</li><li>Je (ne) trouve (pas) … parce que …</li></ul></details>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="s-done" class="result" lang="de" hidden>
+  <div class="card">
+    <h2 tabindex="-1" id="d-title">Geschafft!</h2>
+    <p id="d-time"></p>
+    <p id="d-info">In der echten Prüfung wird deine Aufnahme jetzt automatisch abgeschickt. Hier kannst du sie dir anhören.</p>
+    <audio id="player" controls></audio>
+    <div class="row"><a class="btn small" id="b-dl" download>Aufnahme speichern</a></div>
+    <p class="muted mt" id="d-warn">Wenn du die Seite schließt oder neu beginnst, ist die Aufnahme weg.</p>
+  </div>
+  <div class="card"><h2>1. Was hast du gesagt?</h2><p id="d-tickhint">Höre dir die Aufnahme an und hake ab.</p><ul class="ticks" id="ticks"></ul></div>
+  <div class="card"><h2>2. Wie gut war es?</h2><p>Wähle in jedem Bereich, was am besten passt. Deine Angaben werden nicht gespeichert und zählen nicht für die Note.</p>
+    <form id="f-self"></form>
+    <p class="total" id="d-total" aria-live="polite"></p><p id="d-tip" aria-live="polite"></p>
+  </div>
+  <div class="card model"><h2>3. Vergleiche mit einem Beispiel</h2>
+    <details><summary>Beispiel zeigen</summary><div id="model" lang="fr" class="mt">
+      <p>C’est un dessin du Vieux-Port de Marseille. Marseille est une grande ville dans le sud de la France. Sur l’image, on voit la mer, des bateaux, des maisons et une colline.</p>
+      <p>Au premier plan, il y a la mer. L’eau est bleue et il y a de petites vagues. À gauche, on voit un grand bateau à voile. Il est blanc et il a deux voiles&nbsp;: une voile jaune et une voile blanche. À droite, il y a deux autres bateaux. Ils sont plus petits. Le premier bateau est orange et le deuxième est vert.</p>
+      <p>Au centre, derrière les bateaux, il y a le quai et huit maisons. Elles sont jaunes, roses, orange et bleues et elles ont des toits rouges. Je trouve les maisons très jolies.</p>
+      <p>À l’arrière-plan, à droite, il y a une colline verte. Sur la colline, on voit la basilique Notre-Dame de la Garde. En haut de la basilique, il y a une statue dorée.</p>
+      <p>Dans le ciel, il y a un nuage blanc et trois oiseaux. À gauche, on voit le soleil. Il fait beau et il fait chaud. L’image est calme et très colorée.</p>
+      <p>Moi, je voudrais passer mes vacances ici parce que j’adore la mer et le soleil. Le matin, je voudrais faire du bateau et l’après-midi, je voudrais visiter la basilique. Mais je n’aime pas beaucoup les grandes villes parce qu’il y a trop de bruit. Alors, une semaine à Marseille, c’est parfait pour moi&nbsp;!</p>
+    </div><button class="btn small" type="button" id="b-tts" hidden>Beispiel anhören</button></details>
+  </div>
+  <div class="row"><button class="btn primary" type="button" id="b-again">Noch einmal üben</button></div>
+</section>
+</main>
+
+<div class="overlay" id="dlg" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+  <h2 id="dlg-t">Tu veux vraiment arrêter&nbsp;?</h2><p id="dlg-p"></p>
+  <div class="row"><button class="btn primary" id="dlg-yes">Oui, arrêter</button><button class="btn" id="dlg-no">Non, je continue</button></div>
+</div></div>
+
+<script>
+(() => {
+'use strict';
+const PREP_S = 120, MIN_S = 120, MAX_S = 180;
+const $ = (id) => document.getElementById(id);
+const fmt = (s) => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+// ---------- SCORM 1.2: nur Status + Zeit, keine Punkte, keine Aufnahme ----------
+const scorm = (() => {
+  let api = null, open = false; const t0 = Date.now();
+  const find = (w) => { for (let i = 0; w && i < 12; i++) { try { if (w.API) return w.API; } catch { return null; } if (w.parent === w) break; w = w.parent; } return null; };
+  try { api = find(window) || (window.opener && find(window.opener)); } catch {}
+  const call = (f, ...a) => { try { return api && api[f](...a); } catch { return ''; } };
+  if (api) {
+    open = String(call('LMSInitialize', '')) === 'true';
+    const s = call('LMSGetValue', 'cmi.core.lesson_status');
+    if (s !== 'completed' && s !== 'passed') { call('LMSSetValue', 'cmi.core.lesson_status', 'incomplete'); call('LMSCommit', ''); }
+  }
+  return {
+    complete() { if (open) { call('LMSSetValue', 'cmi.core.lesson_status', 'completed'); call('LMSCommit', ''); } },
+    finish() {
+      if (!open) return; open = false;
+      const s = Math.round((Date.now() - t0) / 1000), p = (n, l = 2) => String(n).padStart(l, '0');
+      call('LMSSetValue', 'cmi.core.session_time', p(Math.floor(s / 3600), 4) + ':' + p(Math.floor(s / 60) % 60) + ':' + p(s % 60));
+      call('LMSCommit', ''); call('LMSFinish', '');
+    },
+  };
+})();
+window.addEventListener('pagehide', scorm.finish);
+
+const st = { phase: 'start', stream: null, actx: null, recorder: null, chunks: [], timer: null, t0: 0, dur: 0, url: '', run: 0 };
+const show = (id) => {
+  ['s-start', 's-exam', 's-done'].forEach((s) => { $(s).hidden = s !== id; });
+  document.body.classList.toggle('compact', id !== 's-start');
+  window.scrollTo(0, 0);
+};
+const elapsed = () => (performance.now() - st.t0) / 1000;
+function tick(fn) { clearInterval(st.timer); st.t0 = performance.now(); st.timer = setInterval(fn, 250); fn(); }
+
+// ---------- Start ----------
+function codesOk() {
+  const name = $('in-name').value.toUpperCase().replace(/[^A-Z0-9]/g, ''), code = $('in-code').value.trim().toLowerCase();
+  $('e-start').textContent = !/^[A-Z2-9]{4}$/.test(name) ? 'Der persönliche Code hat 4 Zeichen. Zum Üben: TEST'
+    : code !== 'marseille' ? 'Der Prüfungscode stimmt nicht. Zum Üben: marseille' : '';
+  return !$('e-start').textContent;
+}
+$('f-start').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  if (!codesOk()) return;
+  if (!window.MediaRecorder || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { noMic('Dieser Browser kann hier nicht aufnehmen.'); return; }
+  try { st.actx = new (window.AudioContext || window.webkitAudioContext)(); } catch { st.actx = null; }
+  $('b-start').disabled = true;
+  try {
+    st.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  } catch { noMic('Kein Zugriff auf das Mikrofon. Erlaube es im Browser (Symbol neben der Adresse) und klicke noch einmal auf „Commencer“.'); return; }
+  finally { $('b-start').disabled = false; }
+  meter(); startPrep();
+});
+function noMic(msg) { $('e-start').textContent = msg + ' Du kannst auch ohne Aufnahme üben.'; $('b-nomic').hidden = false; }
+$('b-nomic').addEventListener('click', () => { if (codesOk()) { st.stream = null; startPrep(); } });
+
+function meter() {
+  if (!st.actx) return;
+  const run = ++st.run; let an, heard = false;
+  try { an = st.actx.createAnalyser(); an.fftSize = 512; st.actx.createMediaStreamSource(st.stream).connect(an); } catch { return; }
+  const buf = new Uint8Array(an.fftSize);
+  (function loop() {
+    if (run !== st.run) return;
+    an.getByteTimeDomainData(buf);
+    let sum = 0; for (const b of buf) sum += ((b - 128) / 128) ** 2;
+    const lvl = Math.min(1, Math.sqrt(sum / buf.length) * 4.5);
+    $('r-meter').style.width = Math.round(lvl * 100) + '%';
+    if (lvl > .18 && !heard) { heard = true; $('r-mic').textContent = '✓ Ton micro fonctionne.'; $('r-mic').classList.add('ok'); }
+    requestAnimationFrame(loop);
+  })();
+}
+
+// ---------- Ablauf ----------
+const steps = (n) => ['st1', 'st2', 'st3'].forEach((id, i) => $(id).classList.toggle('on', i < n));
+function btn(rec, label) {
+  $('r-btn').classList.toggle('stop', rec); $('r-btn').classList.toggle('live', rec); $('r-btn').disabled = false;
+  $('r-btn').setAttribute('aria-label', rec ? 'Arrêter' : 'Commencer à parler'); $('r-label').textContent = label;
+}
+function startPrep() {
+  st.phase = 'prep'; steps(1); show('s-exam');
+  $('r-meterbox').hidden = !st.stream;
+  $('r-mic').classList.remove('ok');
+  $('r-mic').textContent = st.stream ? 'Parle un peu pour tester ton micro.' : 'Sans micro : parle à voix haute.';
+  $('r-phase').textContent = 'Préparation';
+  btn(false, 'Prêt·e ? Clique pour commencer.');
+  tick(() => {
+    const left = Math.max(0, PREP_S - elapsed());
+    $('r-clock').textContent = fmt(Math.ceil(left)); $('r-clock').classList.toggle('warn', left <= 15);
+    if (left <= 0) { clearInterval(st.timer); $('r-label').textContent = 'C’est à toi ! Clique sur le bouton rouge.'; }
+  });
+}
+$('r-btn').addEventListener('click', () => {
+  if (st.actx && st.actx.state === 'suspended') st.actx.resume().catch(() => {});
+  if (st.phase === 'prep') startRec(); else if (st.phase === 'rec') askStop();
+});
+function startRec() {
+  st.chunks = []; st.recorder = null;
+  if (st.stream) {
+    const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'].find((m) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m));
+    try { st.recorder = new MediaRecorder(st.stream, mime ? { mimeType: mime } : undefined); } catch { st.recorder = new MediaRecorder(st.stream); }
+    st.recorder.ondataavailable = (e) => { if (e.data && e.data.size) st.chunks.push(e.data); };
+    st.recorder.onstop = result;
+    st.recorder.start(1000);
+  }
+  st.phase = 'rec'; steps(2);
+  $('r-phase').textContent = (st.stream ? 'Enregistrement' : 'À toi') + ' · 2 à 3 minutes';
+  btn(true, 'Décris l’image… (au moins 2 minutes)');
+  let ok = false;
+  tick(() => {
+    const t = elapsed();
+    $('r-clock').textContent = fmt(t) + ' / ' + fmt(MAX_S); $('r-clock').classList.toggle('warn', MAX_S - t <= 20);
+    if (t >= MIN_S && !ok) { ok = true; $('r-label').textContent = '✓ 2 minutes. Continue ou clique pour terminer.'; }
+    if (t >= MAX_S) stopRec();
+  });
+}
+function askStop() {
+  const t = elapsed();
+  if (t >= MIN_S) { stopRec(); return; }
+  $('dlg-p').textContent = `Tu as parlé seulement ${Math.round(t)} secondes. Il faut parler 2 à 3 minutes – l’image a encore beaucoup de détails !`;
+  $('dlg').hidden = false; $('dlg-no').focus();
+}
+$('dlg-no').addEventListener('click', () => { $('dlg').hidden = true; $('r-btn').focus(); });
+$('dlg-yes').addEventListener('click', stopRec);
+function stopRec() {
+  $('dlg').hidden = true;
+  if (st.phase !== 'rec') return;
+  st.phase = 'stopping'; st.dur = Math.min(MAX_S, Math.round(elapsed())); clearInterval(st.timer); $('r-btn').disabled = true;
+  if (st.recorder && st.recorder.state !== 'inactive') st.recorder.stop(); else result();
+}
+
+// ---------- Mini-Leiste ----------
+const sync = () => {
+  $('mb-phase').textContent = $('r-phase').textContent; $('mb-clock').textContent = $('r-clock').textContent;
+  ['stop', 'live'].forEach((c) => $('mb-btn').classList.toggle(c, $('r-btn').classList.contains(c)));
+  const r = document.querySelector('.recorder').getBoundingClientRect();
+  const vis = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+  $('minibar').classList.toggle('show', ['prep', 'rec'].includes(st.phase) && vis < r.height * .35);
+};
+setInterval(sync, 250); addEventListener('scroll', sync, { passive: true });
+$('mb-btn').addEventListener('click', () => $('r-btn').click());
+
+// ---------- Auswertung ----------
+const TICKS = ['Einstieg: C’est un dessin de …', 'das Meer (la mer)', 'das große Segelboot', 'die zwei kleinen Boote', 'der Kai und die bunten Häuser',
+  'der Hügel mit der Basilika', 'Sonne, Wolke oder Vögel', 'mindestens drei Ortsangaben (au premier plan, à gauche …)', 'das Wetter (il fait …)', 'die Wirkung (l’image est …)', 'meine Meinung mit „parce que“'];
+const CRIT = [
+  ['Inhalt', [[4, 'Ich habe alles genau und geordnet beschrieben: mindestens sechs Details, Wetter oder Wirkung, Meinung mit Begründung.'], [3, 'Ich habe alle Bildbereiche beschrieben, mit Einstieg und Meinung.'], [2, 'Ich habe ungefähr vier Details genannt. Wirkung oder Meinung waren kurz.'], [1, 'Ich habe nur wenige Dinge genannt.']],
+    'Gehe beim nächsten Mal der Reihe nach vor: vorne, Mitte, hinten, Himmel. Nenne zu jedem Teil zwei Details.'],
+  ['Vortrag', [[2, 'Ich habe frei, flüssig und mit klarem Aufbau gesprochen.'], [1.5, 'Ich habe meistens flüssig und geordnet gesprochen.'], [1, 'Ein Aufbau war da, aber ich habe öfter gestockt.'], [.5, 'Ich habe oft gestockt und bin durcheinandergekommen.']],
+    'Überlege dir in der Vorbereitung nur die Reihenfolge und den ersten Satz zu jedem Bildteil.'],
+  ['Aussprache', [[2, 'Alles war klar und richtig ausgesprochen.'], [1.5, 'Fast alles war klar, mit wenigen Fehlern.'], [1, 'Man versteht mich, aber es gab mehrere Fehler.'], [.5, 'Manche Stellen versteht man nicht.']],
+    'Höre dir das Beispiel an und sprich es Satz für Satz nach. Achte auf stumme Endungen.'],
+  ['Wortschatz', [[2, 'Ich habe viele passende und verschiedene Wörter benutzt.'], [1.5, 'Meine Wörter waren meistens treffend.'], [1, 'Meine Wörter waren einfach, aber passend.'], [.5, 'Mir haben viele Wörter gefehlt, oder ich habe mich oft wiederholt.']],
+    'Wechsle ab: il y a, on voit, je vois. Füge Adjektive hinzu, zum Beispiel grand, petit, joli oder calme.'],
+  ['Grammatik', [[2, 'Ich habe verschiedene Satzmuster benutzt und kaum Fehler gemacht.'], [1.5, 'Es gab nur wenige Fehler.'], [1, 'Einfache Sätze gingen, es gab aber einige Fehler.'], [.5, 'Auch einfache Sätze waren oft falsch.']],
+    'Prüfe zwei Dinge: Passt das Adjektiv zum Nomen? Heißt es „à droite du“ oder „à droite de la“?'],
+];
+TICKS.forEach((t) => { const li = document.createElement('li'), l = document.createElement('label'), i = document.createElement('input'); i.type = 'checkbox'; l.append(i, t); li.append(l); $('ticks').append(li); });
+CRIT.forEach(([name, lv], k) => {
+  const f = document.createElement('fieldset'), g = document.createElement('legend'); g.textContent = `${name} (bis ${lv[0][0]} Punkte)`; f.append(g);
+  lv.forEach(([p, t]) => { const l = document.createElement('label'), i = document.createElement('input'); i.type = 'radio'; i.name = 'c' + k; i.value = p; l.append(i, t); f.append(l); });
+  $('f-self').append(f);
+});
+$('f-self').addEventListener('submit', (e) => e.preventDefault());
+$('f-self').addEventListener('change', () => {
+  const v = CRIT.map((_, k) => { const r = document.querySelector(`input[name=c${k}]:checked`); return r ? Number(r.value) : null; });
+  if (v.includes(null)) return;
+  $('d-total').textContent = `Deine Einschätzung: ${String(v.reduce((a, b) => a + b)).replace('.', ',')} von 12 Punkten`;
+  const rel = v.map((x, k) => x / CRIT[k][1][0][0]), low = Math.min(...rel);
+  $('d-tip').textContent = low === 1 ? 'Sehr gut! Versuche es beim nächsten Mal, ohne auf die Hilfen zu schauen.' : 'Tipp: ' + CRIT[rel.indexOf(low)][2];
+  scorm.complete();
+});
+
+function result() {
+  st.phase = 'done'; st.run++;
+  const has = !!st.recorder && st.chunks.length > 0;
+  if (st.stream) st.stream.getTracks().forEach((t) => t.stop());
+  if (st.actx) { st.actx.close().catch(() => {}); st.actx = null; }
+  $('d-time').textContent = `Du hast ${fmt(st.dur)} Minuten gesprochen.` + (st.dur < MIN_S ? ' Ziel sind 2 bis 3 Minuten. Beschreibe beim nächsten Mal mehr Details.' : ' Das passt.');
+  $('d-info').textContent = has ? 'In der echten Prüfung wird deine Aufnahme jetzt automatisch abgeschickt. Hier kannst du sie dir anhören.' : 'Du hast ohne Aufnahme geübt.';
+  $('d-tickhint').textContent = has ? 'Höre dir die Aufnahme an und hake ab.' : 'Überlege, was du gesagt hast, und hake ab.';
+  ['player', 'b-dl', 'd-warn'].forEach((id) => { $(id).hidden = !has; });
+  if (has) {
+    const type = st.recorder.mimeType || 'audio/webm';
+    st.url = URL.createObjectURL(new Blob(st.chunks, { type }));
+    const a = $('player'); a.src = st.url;
+    // WebM-Aufnahmen kennen ihre Länge erst nach einem Sprung ans Ende
+    a.onloadedmetadata = () => { if (a.duration === Infinity) { a.ontimeupdate = () => { a.ontimeupdate = null; a.currentTime = 0; }; a.currentTime = 1e7; } };
+    $('b-dl').href = st.url; $('b-dl').download = 'simulation-marseille.' + (type.includes('mp4') ? 'm4a' : type.includes('ogg') ? 'ogg' : 'webm');
+  }
+  show('s-done'); $('d-title').focus({ preventScroll: true });
+}
+$('b-again').addEventListener('click', () => {
+  stopTts(); $('player').pause(); $('player').removeAttribute('src'); if (st.url) URL.revokeObjectURL(st.url); st.url = '';
+  $('f-self').reset(); document.querySelectorAll('#ticks input').forEach((i) => { i.checked = false; });
+  $('d-total').textContent = $('d-tip').textContent = ''; document.querySelector('.model details').open = false;
+  st.phase = 'start'; show('s-start');
+});
+
+// ---------- Beispiel vorlesen (Stimme des Geräts) ----------
+const synth = window.speechSynthesis;
+const frVoice = () => synth && synth.getVoices().find((v) => /^fr/i.test(v.lang));
+const voices = () => { $('b-tts').hidden = !frVoice(); };
+function stopTts() { if (synth) synth.cancel(); $('b-tts').textContent = 'Beispiel anhören'; }
+if (synth) {
+  voices(); if (synth.addEventListener) synth.addEventListener('voiceschanged', voices);
+  addEventListener('pagehide', stopTts);
+  $('b-tts').addEventListener('click', () => {
+    if (synth.speaking) { stopTts(); return; }
+    const ps = [...document.querySelectorAll('#model p')];
+    ps.forEach((p, i) => { const u = new SpeechSynthesisUtterance(p.textContent); u.voice = frVoice(); u.lang = 'fr-FR'; u.rate = .9; if (i === ps.length - 1) u.onend = stopTts; synth.speak(u); });
+    $('b-tts').textContent = 'Stopp';
+  });
+}
+addEventListener('beforeunload', (e) => { if (st.phase === 'rec') { e.preventDefault(); e.returnValue = ''; } });
+})();
+</script>
+</body>
+</html>

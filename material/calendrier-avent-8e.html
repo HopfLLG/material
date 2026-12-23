@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendrier de l’Avent · Français 8e</title>
+<style>
+:root{
+  --night:#0b1d33; --night2:#173a61; --cream:#f6eedc; --paper:#fbf7ee; --ink:#1d2633; --muted:#5d6878;
+  --red:#a8222a; --green:#1d5a3c; --gold:#d6a640; --blue:#24497a;
+  --mur:#c2502b; --mur-d:#93391c; --fen:#2f84c6; --fen-d:#1f5f92;
+  --ok:#2e8b57; --bad:#c0392b; --r:14px;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+:root{color-scheme:dark}
+.sheet{color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--sans);color:var(--cream);min-height:100vh;
+  background:radial-gradient(ellipse 120% 70% at 50% 0%,#24507f 0%,#13304f 45%,#0a1a2e 100%) fixed}
+body.noscroll{overflow:hidden}
+button{font:inherit;cursor:pointer}
+kbd{font:600 .7em var(--sans);padding:.1em .45em;border-radius:5px;border:1px solid currentColor;opacity:.75;margin-left:.4em}
+#snow,#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#snow{z-index:0}
+#confetti{z-index:60}
+
+/* ── Kopf ── */
+.top{position:relative;z-index:1;display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2.6fr) minmax(150px,1fr);gap:18px;align-items:center;
+  max-width:1240px;margin:0 auto;padding:22px 20px 10px}
+.center{text-align:center}
+.top>.center{min-width:0}
+.kicker{margin:0;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;color:var(--gold);font-weight:600}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,3.7vw,3.1rem);white-space:nowrap;margin:.1em 0 .25em;line-height:1.05;
+  text-shadow:0 2px 0 rgba(0,0,0,.25)}
+h1 .star{color:var(--gold)}
+.banner{font-size:clamp(1rem,1.9vw,1.35rem);line-height:1.45;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  border-radius:999px;padding:.5em 1.1em;display:inline-block;max-width:100%}
+.who-btn{border:none;border-radius:999px;padding:.12em .65em;margin:0 .2em;color:#fff;font-weight:700}
+.who-btn.mur{background:var(--mur)} .who-btn.fen{background:var(--fen)}
+.count{margin:.6em 0 0;font-size:.98rem;color:#d9e3f0}
+.count .opened{display:inline-block;margin-left:.8em;padding:.1em .7em;border-radius:999px;background:rgba(0,0,0,.25)}
+.profbadge{display:inline-block;margin-left:.6em;padding:.1em .7em;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:700;font-size:.85em}
+.tug{display:flex;height:10px;border-radius:999px;overflow:hidden;margin:12px auto 0;max-width:520px;background:rgba(255,255,255,.1)}
+.tug span{transition:width .6s ease;height:100%}
+#tug-mur{background:var(--mur)} #tug-fen{background:var(--fen)}
+.team{border-radius:18px;padding:12px 10px 14px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.25)}
+.team.mur{background:linear-gradient(160deg,var(--mur),var(--mur-d))}
+.team.fen{background:linear-gradient(160deg,var(--fen),var(--fen-d))}
+.t-emoji{font-size:2rem;line-height:1}
+.t-name{font-weight:700;font-size:1.1rem;margin-top:4px}
+.t-score{font-family:var(--serif);font-size:clamp(2.6rem,5vw,4rem);font-weight:700;line-height:1;margin-top:4px}
+.t-unit{font-size:.8rem;opacity:.85}
+.team.bump{animation:bump .5s ease}
+@keyframes bump{40%{transform:scale(1.08)}}
+
+/* ── Türchen ── */
+main{position:relative;z-index:1;padding:14px 20px 30px}
+.doors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(92px,14vh,138px);gap:14px;grid-auto-flow:dense;max-width:1240px;margin:0 auto}
+.dw{position:relative;perspective:1000px}
+.dw.wide{grid-column:span 2}
+.dw.big{grid-column:span 2;grid-row:span 2}
+.behind,.door{position:absolute;inset:0;border-radius:12px;border:none}
+.behind{background:radial-gradient(circle at 50% 40%,#2b2116,#120d08);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  box-shadow:inset 0 0 0 2px rgba(214,166,64,.45),inset 0 8px 24px rgba(0,0,0,.6);padding:6px 8px 6px 22px;text-align:center}
+.b-ic{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1}
+.big .b-ic{font-size:clamp(2.6rem,6vw,4.4rem)}
+.b-ti{font-size:.85rem;font-weight:600;line-height:1.15}
+.big .b-ti{font-size:1.1rem}
+.b-by{font-size:.72rem;opacity:.75}
+.b-ok{position:absolute;top:6px;right:8px;background:var(--ok);color:#fff;border-radius:999px;width:22px;height:22px;display:grid;place-items:center;font-size:.8rem}
+.door{transform-origin:left center;transition:transform 1s cubic-bezier(.35,.75,.25,1),box-shadow 1s;backface-visibility:hidden;
+  box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.22);display:grid;place-items:center;color:var(--cream);overflow:hidden}
+.door::before{content:"";position:absolute;inset:7px;border:1.5px dashed rgba(255,255,255,.28);border-radius:8px;pointer-events:none}
+.door::after{content:"";position:absolute;right:12px;top:50%;width:9px;height:9px;margin-top:-4px;border-radius:50%;background:var(--gold);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.num{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,4vw,3.1rem);text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.big .num{font-size:clamp(3.6rem,8vw,6rem)}
+.door:hover{filter:brightness(1.1)}
+.door:focus-visible,.behind:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c0{background:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 7px,transparent 7px 16px),var(--red)}
+.c1{background:radial-gradient(rgba(255,255,255,.14) 1.6px,transparent 2.2px) 0 0/15px 15px,var(--green)}
+.c2{background:repeating-linear-gradient(-45deg,rgba(0,0,0,.08) 0 6px,transparent 6px 15px),var(--gold);color:#3b2a0b}
+.c2 .num{text-shadow:none}
+.c3{background:radial-gradient(rgba(168,34,42,.18) 2px,transparent 2.6px) 0 0/18px 18px,#efe3c8;color:var(--red)}
+.c3 .num{text-shadow:none}
+.c4{background:radial-gradient(rgba(255,255,255,.2) 1px,transparent 1.6px) 0 0/11px 11px,var(--blue)}
+.dw.open .door{transform:rotateY(-78deg);box-shadow:-12px 8px 18px rgba(0,0,0,.4);pointer-events:none}
+.dw.today .door{animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 4px var(--gold),0 0 30px 6px rgba(214,166,64,.75)}}
+.dw.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+.foot{position:relative;z-index:1;display:flex;gap:10px;justify-content:center;padding:0 20px 28px;flex-wrap:wrap}
+.foot button{background:rgba(255,255,255,.1);color:var(--cream);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.45em 1em}
+.foot button:hover{background:rgba(255,255,255,.2)}
+
+/* ── Fenster (Türchen-Inhalt) ── */
+.modal{position:fixed;inset:0;z-index:20;background:rgba(4,10,20,.78);backdrop-filter:blur(3px);display:grid;place-items:center;padding:2vh 2vw}
+.modal[hidden]{display:none}
+.sheet{background:var(--paper);color:var(--ink);width:min(1120px,96vw);max-height:96vh;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);border-top:8px solid var(--red)}
+.m-head{display:flex;align-items:center;gap:16px;padding:16px 22px 10px}
+.m-num{flex:none;width:56px;height:56px;border-radius:12px;background:var(--red);color:var(--cream);display:grid;place-items:center;font:700 1.9rem var(--serif)}
+.m-head h2{margin:0;font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,2rem)}
+.m-kind{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+.x{margin-left:auto;align-self:flex-start;background:none;border:none;font-size:1.6rem;color:var(--muted);padding:4px 8px;border-radius:8px}
+.x:hover{background:#eee5d2}
+.m-scroll{overflow:auto;padding:0 22px 16px}
+.m-intro{background:#f1e8d4;border-radius:12px;padding:10px 16px;margin-bottom:14px}
+.m-intro .fr{margin:0;font-size:1.12rem;font-weight:600}
+.m-intro .de{margin:.3em 0 0;color:var(--muted);font-size:.92rem;font-style:italic}
+.m-award{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 22px;background:#efe6d3;border-top:1px solid #e0d4ba;flex-wrap:wrap}
+.aw-side{display:flex;align-items:center;gap:6px}
+.aw-side .lab{font-weight:700;margin-right:4px}
+.aw-side.mur .lab{color:var(--mur-d)} .aw-side.fen .lab{color:var(--fen-d)}
+
+/* Knöpfe */
+.btn{border:none;border-radius:10px;padding:.6em 1.1em;font-weight:650;background:var(--ink);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:.3em}
+.btn:hover{filter:brightness(1.12)}
+.btn:disabled{opacity:.4;cursor:default;filter:none}
+.btn.sm{padding:.4em .8em;font-size:.92rem}
+.btn.mur{background:var(--mur)} .btn.fen{background:var(--fen)}
+.btn.ok{background:var(--ok)} .btn.bad{background:var(--bad)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #b9ad94}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.yt{background:#c4302b}
+.btn.done{background:var(--green)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.row.center{justify-content:center}
+.hint{color:var(--muted);font-size:.92rem}
+p.center{text-align:center}
+.pill{display:inline-block;padding:.2em .8em;border-radius:999px;background:var(--ink);color:#fff;font-size:.85rem;font-weight:600}
+.pill.soft{background:#e6dcc5;color:var(--ink)}
+.tag{font-weight:700} .tag.mur{color:var(--mur-d)} .tag.fen{color:var(--fen-d)}
+.finished{font-size:1.3rem;font-weight:700;color:var(--green)}
+
+/* Buzzer-Quiz */
+.bz-meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.bz-q{font-size:clamp(1.3rem,2.7vw,2.1rem);text-align:center;margin:18px auto 10px;max-width:900px;line-height:1.35;font-weight:600}
+.bz-q.big{font-size:clamp(2.6rem,7vw,5rem);letter-spacing:.06em}
+.bz-q .flag{display:inline-block;font-size:.55em;vertical-align:middle;padding:.15em .5em;border-radius:6px;background:#e6dcc5;margin-right:.4em;letter-spacing:.05em}
+.opts{list-style:none;padding:0;margin:8px auto;max-width:820px;display:grid;gap:8px}
+.opts li{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid #e3d8c0;border-radius:12px;padding:.55em 1em;font-size:1.15rem}
+.opts li b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+.opts li.ok{border-color:var(--ok);background:#e5f4ea}
+.opts li.ok b{background:var(--ok)}
+.opts li.dim{opacity:.45}
+.bz-ans{min-height:1.6em;text-align:center;font-size:1.35rem;margin:8px 0}
+.bz-ans .sol{color:var(--muted);font-size:.85em}
+.bz-ans .note{font-size:.92rem;color:var(--muted);margin-top:6px}
+.buzzers{display:flex;gap:16px;margin:14px 0 4px}
+.buzzer{flex:1;border:none;border-radius:16px;padding:22px 12px;color:#fff;font-size:clamp(1.1rem,2.2vw,1.6rem);font-weight:800;
+  box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .08s}
+.buzzer:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.buzzer.mur{background:var(--mur)} .buzzer.fen{background:var(--fen)}
+.buzzer:disabled{opacity:.3}
+.answering{text-align:center;font-size:clamp(1.4rem,3vw,2.2rem);font-weight:800;padding:.4em;border-radius:14px;color:#fff;animation:pop .3s}
+.answering.mur{background:var(--mur)} .answering.fen{background:var(--fen)}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.tiles,.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tiles span{width:1.6em;height:1.7em;display:grid;place-items:center;background:var(--gold);color:var(--ink);border-radius:8px;font-family:var(--serif);font-size:1.3em;box-shadow:0 3px 0 #a37a22}
+.chips span{background:#fff;border:2px solid #d8ccb2;border-radius:10px;padding:.2em .6em;font-size:.95em}
+
+/* Memory */
+.mem-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.turn{font-weight:800;padding:.35em 1em;border-radius:999px;color:#fff}
+.turn.mur{background:var(--mur)} .turn.fen{background:var(--fen)}
+.mem{display:grid;grid-template-columns:1.8em repeat(6,minmax(0,1fr));gap:10px;margin-top:10px;align-items:center}
+.mh{text-align:center;font:700 clamp(1rem,2vw,1.4rem) var(--serif);color:var(--muted)}
+.mc .co{position:absolute;right:8px;bottom:5px;font:800 clamp(.75rem,1.4vw,1rem) var(--sans);color:rgba(255,255,255,.85);letter-spacing:.04em}
+.mc.up .co,.mc.found .co{display:none}
+.mem-say{background:#fff;border:1.5px solid #e3d8c0;border-radius:12px;padding:8px 14px;margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
+.mem-say b{font-size:1.1rem} .mem-say span{color:var(--muted);font-size:.92rem}
+.mc{aspect-ratio:3/2;border:none;border-radius:12px;font-weight:700;font-size:clamp(.8rem,1.5vw,1.1rem);padding:6px;line-height:1.15;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 6px,transparent 6px 13px),var(--green);color:transparent;position:relative}
+.mc::after{content:"❄";position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.75);font-size:1.6rem}
+.mc.up,.mc.found{color:var(--ink)}
+.mc.up::after,.mc.found::after{content:none}
+.mc.up.fr,.mc.found.fr{background:#dbe9f7}
+.mc.up.de,.mc.found.de{background:#f7efd9}
+.mc .lg{position:absolute;top:4px;left:6px;font-size:.65rem;opacity:.6}
+.mc.found{outline:3px solid var(--ok);opacity:.75}
+.mc.found.mur{outline-color:var(--mur)} .mc.found.fen{outline-color:var(--fen)}
+.memscore{display:flex;gap:10px}
+
+/* Bonhomme de neige (pendu) */
+.pd{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:20px;align-items:start}
+.pd svg{width:100%;height:auto;background:linear-gradient(#dbe9f7,#f4f8fc);border-radius:14px}
+.pd-err{text-align:center;color:var(--muted);margin:.4em 0}
+.pd-meta{display:flex;gap:8px;flex-wrap:wrap}
+.pd-word{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0;justify-content:center}
+.pd-word .slot{width:1.5em;height:1.7em;border-bottom:4px solid var(--ink);font:700 clamp(1.4rem,3vw,2.2rem) var(--serif);display:grid;place-items:center}
+.pd-word .gap{width:1em}
+.pd-word .sym{font:700 clamp(1.4rem,3vw,2.2rem) var(--serif);align-self:end}
+.pd-turn{display:inline-block;font-weight:800;padding:.3em 1em;border-radius:999px;color:#fff}
+.pd-turn.mur{background:var(--mur)} .pd-turn.fen{background:var(--fen)}
+.kbd{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;margin-top:12px}
+.kbd button{border:none;border-radius:8px;padding:.5em 0;font-weight:700;background:#e6dcc5;color:var(--ink)}
+.kbd button.hit{background:var(--ok);color:#fff}
+.kbd button.miss{background:#d7cfc0;color:#9a9182;text-decoration:line-through}
+.pd-end{font-size:1.4rem;font-weight:700;text-align:center;margin:10px 0}
+.part{opacity:0;transition:opacity .4s}
+.part.on{opacity:1}
+
+/* Karten */
+.card-big{min-height:200px;border-radius:18px;margin:14px auto;max-width:760px;display:grid;place-items:center;text-align:center;padding:24px;
+  font-family:var(--serif);font-size:clamp(1.6rem,4vw,2.8rem);font-weight:700;background:#fff;border:3px solid #e1d5bb;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.card-big.closed{background:repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 8px,transparent 8px 18px),var(--red);color:var(--cream);font-size:clamp(1.3rem,3vw,2rem)}
+.card-big.closed small{display:block;font-family:var(--sans);font-size:.55em;font-weight:500;opacity:.9;margin-top:.5em}
+.card-big.twister{font-size:clamp(1.3rem,3vw,2.2rem);line-height:1.4}
+.timer{display:flex;align-items:center;justify-content:center;gap:10px}
+.t-val{font:700 2.2rem var(--serif);min-width:4.5ch;text-align:center;font-variant-numeric:tabular-nums}
+.t-val.zero{color:var(--bad);animation:pulse .6s 3}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.help{background:#fff;border:1.5px solid #e3d8c0;border-radius:12px;padding:10px 16px;margin-top:14px}
+.help h4{margin:.2em 0 .4em}
+.help ul{margin:0;padding-left:1.2em;columns:2;column-gap:28px}
+.help li{margin:.15em 0;break-inside:avoid}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* Lieder */
+.karaoke{background:radial-gradient(ellipse at 50% 0%,#244c7c,#0f2340);color:#e8eef7;border-radius:16px;padding:18px 20px 14px;text-align:center;margin-top:10px}
+.ka-head{color:var(--gold);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;min-height:1.2em}
+.ka-line{font-family:var(--serif);line-height:1.3;margin:.25em 0}
+.ka-line.prev{opacity:.4;font-size:1.2rem}
+.ka-line.nxt{opacity:.55;font-size:1.25rem}
+.ka-line.cur{font-size:clamp(1.7rem,3.8vw,2.7rem);font-weight:700;color:#fff;text-shadow:0 0 18px rgba(214,166,64,.45)}
+.ka-line.cur.sweep{background:linear-gradient(90deg,var(--gold) 50%,#fff 50%) 100% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:sweep var(--dur) linear forwards;text-shadow:none}
+@keyframes sweep{to{background-position:0 0}}
+.ka-prog{height:5px;background:rgba(255,255,255,.15);border-radius:9px;margin-top:12px;overflow:hidden}
+.ka-prog span{display:block;height:100%;background:var(--gold);transition:width .3s}
+.speed{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:.9rem}
+.vocab{margin-top:14px;background:#fff;border:1.5px solid #e3d8c0;border-radius:12px;padding:8px 16px}
+.vocab summary{font-weight:700;cursor:pointer}
+.vocab dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 20px;margin:.6em 0}
+.vocab dl div{display:flex;gap:8px;border-bottom:1px dotted #ddd;padding:2px 0}
+.vocab dt{font-weight:700} .vocab dd{margin:0;color:var(--muted)}
+.jury{margin-top:16px;border-radius:14px;background:#f1e8d4;padding:12px 16px}
+.jury h4{margin:.1em 0 .3em;font-size:1.15rem}
+.ap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.ap-col{text-align:center}
+.ap-meter{height:26px;border-radius:999px;background:#e0d6c1;overflow:hidden}
+.ap-meter span{display:block;height:100%;width:0;transition:width .1s}
+.ap-col.mur .ap-meter span{background:linear-gradient(90deg,#f3b08f,var(--mur))}
+.ap-col.fen .ap-meter span{background:linear-gradient(90deg,#9fd0f2,var(--fen))}
+.ap-val{font:700 1.8rem var(--serif);margin:4px 0}
+.ap-res{text-align:center;font-size:1.25rem;font-weight:700;min-height:1.4em}
+.finale-btn{font-size:1.2rem;padding:.8em 1.6em}
+
+/* Online */
+.linkcard{display:flex;gap:14px;align-items:center;background:#fff;border:2px solid #e3d8c0;border-radius:14px;padding:12px 16px;margin:10px 0;color:var(--ink);text-decoration:none}
+.linkcard:hover{border-color:var(--gold)}
+.lc-ic{font-size:2rem}
+.linkcard small{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
+.lc-go{margin-left:auto;font-size:1.4rem;color:var(--muted)}
+
+/* Lehrkraft-Fenster */
+.prof .sheet{border-top-color:var(--gold);max-width:760px}
+.prof fieldset{border:1.5px solid #e3d8c0;border-radius:12px;margin:0 0 12px;padding:8px 14px 12px}
+.prof legend{font-weight:700;padding:0 6px}
+.prof label{display:flex;gap:8px;align-items:center;margin:6px 0}
+.prof input[type=text],.prof input[type=date],.prof input[type=number]{font:inherit;padding:.3em .5em;border:1.5px solid #cfc3a8;border-radius:8px}
+.log{max-height:180px;overflow:auto;font-size:.88rem;margin:0;padding-left:1.2em}
+
+/* Finale */
+.finale{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(4,10,20,.85)}
+.finale[hidden]{display:none}
+.fi-box{text-align:center;color:var(--cream);padding:20px}
+.fi-k{font-size:1.4rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.fi-drum{font-size:6rem;animation:drum .15s infinite alternate}
+@keyframes drum{to{transform:rotate(-8deg) scale(1.05)}}
+.fi-box h2{font-family:var(--serif);font-size:clamp(2.4rem,7vw,5rem);margin:.2em 0}
+.fi-sc{font-size:2rem;font-weight:700}
+.fi-j{font-size:1.4rem}
+
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;transition:.3s;z-index:70;background:var(--ink);color:#fff;
+  padding:.7em 1.3em;border-radius:999px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4);pointer-events:none;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.fly{position:fixed;z-index:80;font:800 4rem var(--serif);pointer-events:none;animation:fly 1.1s ease-out forwards;text-shadow:0 4px 14px rgba(0,0,0,.35)}
+.fly.mur{color:var(--mur)} .fly.fen{color:var(--fen)}
+@keyframes fly{from{transform:translate(-50%,-50%) scale(.6);opacity:0}25%{opacity:1;transform:translate(-50%,-60%) scale(1.15)}to{transform:translate(-50%,-160%) scale(1);opacity:0}}
+
+@media (max-width:900px){
+  .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .top .center{grid-column:1/-1;order:-1}
+  .doors{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pd{grid-template-columns:1fr}
+  .pd svg{max-width:200px;margin:auto;display:block}
+  .kbd{grid-template-columns:repeat(9,1fr)}
+  .help ul{columns:1}
+  .two{grid-template-columns:1fr}
+}
+@media (max-width:560px){.doors{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.dw.big{grid-row:span 1}h1{white-space:normal;font-size:1.6rem}.banner{border-radius:16px;font-size:1rem}.t-score{font-size:2.4rem}.mem{gap:5px}.mc{aspect-ratio:1;font-size:.62rem;padding:3px}.mc .lg{display:none}.top{padding-left:16px;padding-right:16px}main{padding-left:16px;padding-right:16px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="top">
+  <section class="team mur" id="team-mur" aria-label="Punkte Wandseite">
+    <div class="t-emoji">🧱</div><div class="t-name" data-name="mur">Côté mur</div>
+    <div class="t-score" id="score-mur">0</div><div class="t-unit">points</div>
+  </section>
+  <div class="center">
+    <p class="kicker">Français · Classe 8</p>
+    <h1><span class="star">✦</span> Calendrier de l’Avent <span class="star">✦</span></h1>
+    <div class="banner" id="banner"></div>
+    <div class="tug" aria-hidden="true"><span id="tug-mur"></span><span id="tug-fen"></span></div>
+    <p class="count" id="count"></p>
+  </div>
+  <section class="team fen" id="team-fen" aria-label="Punkte Fensterseite">
+    <div class="t-emoji">🪟</div><div class="t-name" data-name="fen">Côté fenêtre</div>
+    <div class="t-score" id="score-fen">0</div><div class="t-unit">points</div>
+  </section>
+</header>
+
+<main><div class="doors" id="doors"></div></main>
+
+<footer class="foot">
+  <button type="button" id="btn-full">⛶ Plein écran</button>
+  <button type="button" id="btn-sound"></button>
+  <button type="button" id="btn-prof">⚙️ Lehrkraft</button>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-title" tabindex="-1">
+    <header class="m-head">
+      <span class="m-num" id="m-num"></span>
+      <div><h2 id="m-title"></h2><p class="m-kind" id="m-kind"></p></div>
+      <button type="button" class="x" id="m-close" aria-label="Fermer">✕</button>
+    </header>
+    <div class="m-scroll"><div class="m-intro" id="m-intro"></div><div id="m-body"></div></div>
+    <footer class="m-award" id="m-award"></footer>
+  </div>
+</div>
+
+<div class="modal prof" id="prof" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="p-title">
+    <header class="m-head"><span class="m-num" style="background:var(--gold);color:var(--ink)">⚙️</span>
+      <div><h2 id="p-title">Einstellungen für die Lehrkraft</h2><p class="m-kind">Alles wird nur in diesem Browser gespeichert.</p></div>
+      <button type="button" class="x" id="p-close" aria-label="Schließen">✕</button></header>
+    <div class="m-scroll" id="p-body"></div>
+  </div>
+</div>
+
+<div class="finale" id="finale" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+'use strict';
+const D = {"doors": [{"icon": "❓", "title": "Devinettes de Noël", "kind": "Rätsel · Buzzer", "type": "buzz", "qlabel": "Devinette", "fr": "Écoutez la devinette. Qui connaît la réponse ? Vite, appuyez sur le buzzer !", "de": "Hört das Rätsel. Wer die Lösung weiß, drückt schnell auf den Buzzer (Taste A = Wand, L = Fenster). Lösung mit Artikel!", "items": [{"q": "Je suis vert. En décembre, on me met dans le salon et on me décore avec des boules. Qui suis-je ?", "a": "le sapin (de Noël) 🎄"}, {"q": "Je suis blanc et j’ai froid tout le temps. Je n’ai pas de jambes, mais j’ai un nez en carotte. Qui suis-je ?", "a": "le bonhomme de neige ⛄"}, {"q": "J’ai une barbe blanche et un manteau rouge. Je travaille seulement une nuit par an. Qui suis-je ?", "a": "le Père Noël 🎅"}, {"q": "Je brille dans le ciel la nuit. On me met aussi tout en haut du sapin. Qui suis-je ?", "a": "l’étoile ⭐"}, {"q": "J’ai quatre pattes et de grands bois sur la tête. Je tire le traîneau du Père Noël. Qui suis-je ?", "a": "le renne 🦌"}, {"q": "Je suis petite. Quand on m’allume, je donne de la lumière, mais après, je suis de plus en plus petite. Qui suis-je ?", "a": "la bougie 🕯️"}, {"q": "Je tombe du ciel en hiver, mais je ne me fais jamais mal. Qui suis-je ?", "a": "la neige ❄️"}, {"q": "J’ai 24 petites portes, mais personne ne peut entrer dans ma maison. Qui suis-je ?", "a": "le calendrier de l’Avent 📅", "note": "… comme cette page ! 😉"}]}, {"icon": "⚔️", "title": "Vokabel-Duell I : Noël", "kind": "Vokabelduell · Buzzer", "type": "buzz", "mode": "duel", "list": "noel", "qlabel": "Mot", "fr": "Traduisez le mot en français – avec l’article ! Le côté le plus rapide gagne le point.", "de": "Übersetzt ins Französische (mit Artikel). Wer zuerst buzzert, antwortet. Falsch? Dann darf die andere Seite.", "count": 12}, {"icon": "🃏", "title": "Memory de Noël", "kind": "Memory", "type": "memory", "fr": "Trouvez les paires : un mot français + le mot allemand. Une paire = 1 point. Si vous trouvez une paire, vous rejouez !", "de": "Die Seiten decken abwechselnd zwei Karten auf (ein Kind kommt nach vorn oder sagt die Nummer an). Paar gefunden = 1 Punkt und nochmal.", "pairs": [["le Père Noël", "der Weihnachtsmann"], ["le sapin", "der Tannenbaum"], ["le cadeau", "das Geschenk"], ["l’étoile", "der Stern"], ["la bougie", "die Kerze"], ["la neige", "der Schnee"], ["le bonhomme de neige", "der Schneemann"], ["le renne", "das Rentier"], ["le traîneau", "der Schlitten"], ["la cloche", "die Glocke"], ["l’ange", "der Engel"], ["la chaussette", "die Socke"], ["la crèche", "die Krippe"], ["le lutin", "der Wichtel"], ["le pain d’épices", "der Lebkuchen"], ["la cheminée", "der Kamin"]], "count": 12}, {"icon": "😀", "title": "Rébus emoji", "kind": "Emoji-Rätsel · Buzzer", "type": "buzz", "shuffle": true, "qlabel": "Rébus", "fr": "Qu’est-ce que les emojis veulent dire ? Répondez en français !", "de": "Was bedeuten die Emojis? Antwortet auf Französisch – ganze Wörter oder ein kleiner Satz.", "items": [{"q": "⛄", "a": "le bonhomme de neige", "big": true}, {"q": "🎅 + 🦌 + 🛷", "a": "le Père Noël, le renne et le traîneau", "big": true}, {"q": "🎄 + ⭐", "a": "l’étoile sur le sapin", "big": true}, {"q": "🧦 + 🎁", "a": "un cadeau dans la chaussette", "big": true}, {"q": "☕ + 🍫", "a": "le chocolat chaud", "big": true}, {"q": "❄️ ❄️ ❄️", "a": "Il neige ! / les flocons de neige", "big": true}, {"q": "🕯️🕯️🕯️🕯️ + 🌿", "a": "la couronne de l’Avent", "big": true}, {"q": "🎅 + 😴 + 🛋️", "a": "Le Père Noël dort sur le canapé.", "big": true}, {"q": "🧒 + ✉️ + 🎅", "a": "L’enfant écrit une lettre au Père Noël.", "big": true}, {"q": "🥶 + 🧣 + 🧤", "a": "Il fait froid : je mets mon écharpe et mes gants.", "big": true}]}, {"icon": "🎄", "title": "Chanson : Mon beau sapin", "kind": "Lied · Karaoke", "type": "song", "bonus": 3, "secs": 4.5, "fr": "Chantons ensemble ! D’abord tout le monde, puis chaque côté chante une strophe. Le côté qui chante le plus beau gagne 3 points.", "de": "Erst singen alle die 1. Strophe, dann singt jede Seite eine Strophe. Melodie: „O Tannenbaum“.", "yt": "https://www.youtube.com/results?search_query=mon+beau+sapin+karaok%C3%A9+paroles", "lyrics": [{"head": "Strophe 1", "lines": ["Mon beau sapin, roi des forêts,", "Que j’aime ta verdure !", "Quand par l’hiver, bois et guérets", "Sont dépouillés de leurs attraits,", "Mon beau sapin, roi des forêts,", "Tu gardes ta parure."]}, {"head": "Strophe 2", "lines": ["Toi que Noël planta chez nous", "Au saint anniversaire,", "Joli sapin, comme ils sont doux", "Et tes bonbons et tes joujoux !", "Toi que Noël planta chez nous", "Par les mains de ma mère."]}, {"head": "Strophe 3", "lines": ["Mon beau sapin, tes verts sommets", "Et leur fidèle ombrage,", "De la foi qui ne ment jamais,", "De la constance et de la paix,", "Mon beau sapin, tes verts sommets", "M’offrent la douce image."]}], "vocab": [["le roi", "der König"], ["la verdure", "das Grün"], ["les guérets (m)", "die Felder"], ["dépouillé", "kahl"], ["la parure", "der Schmuck"], ["les joujoux (m)", "die Spielsachen"], ["le sommet", "die Spitze"], ["la paix", "der Frieden"]]}, {"size": "wide", "icon": "🎅🏻", "title": "La Saint-Nicolas : vrai ou faux ?", "kind": "Landeskunde · Buzzer", "type": "buzz", "qlabel": "Phrase", "fr": "Aujourd’hui, c’est la Saint-Nicolas ! Vrai ou faux ? Buzzez et répondez avec « C’est vrai » ou « C’est faux ».", "de": "Heute ist Nikolaus! Stimmt der Satz? Für den Punkt: „C’est vrai / C’est faux“ – bei „faux“ möglichst mit Verbesserung.", "items": [{"q": "On fête la Saint-Nicolas le 6 décembre.", "opts": ["vrai", "faux"], "ok": 0}, {"q": "En France, on fête surtout la Saint-Nicolas dans l’Est, par exemple en Lorraine et en Alsace.", "opts": ["vrai", "faux"], "ok": 0}, {"q": "Saint Nicolas porte un manteau vert et des lunettes de soleil.", "opts": ["vrai", "faux"], "ok": 1, "note": "Il porte un long manteau (rouge) et une mitre (Bischofsmütze)."}, {"q": "En Lorraine, saint Nicolas arrive avec un âne.", "opts": ["vrai", "faux"], "ok": 0, "note": "l’âne = der Esel"}, {"q": "Le compagnon méchant de saint Nicolas s’appelle le Père Fouettard.", "opts": ["vrai", "faux"], "ok": 0, "note": "= Knecht Ruprecht"}, {"q": "Les enfants sages reçoivent souvent du pain d’épices, des clémentines et du chocolat.", "opts": ["vrai", "faux"], "ok": 0}, {"q": "En France, tous les élèves ont un jour de vacances le 6 décembre.", "opts": ["vrai", "faux"], "ok": 1, "note": "Non, c’est un jour d’école normal."}, {"q": "En Allemagne, les enfants mettent leurs bottes devant la porte le soir du 5 décembre.", "opts": ["vrai", "faux"], "ok": 0}]}, {"icon": "⛄", "title": "Le bonhomme de neige", "kind": "Galgenmännchen", "type": "pendu", "fr": "Devinez le mot lettre par lettre. Bonne lettre : vous rejouez. Erreur : c’est à l’autre côté – et le bonhomme de neige grandit ! Quand il est fini, personne ne gagne.", "de": "Wie Galgenmännchen, aber mit Schneemann. Akzente zählen nicht (E findet auch É/È). Wer das ganze Wort weiß, sagt es – richtig = Punkt.", "words": [{"w": "GUIRLANDE", "hint": "au sapin, ça brille"}, {"w": "CHAUSSETTE", "hint": "on la met au pied"}, {"w": "TRAÎNEAU", "hint": "le Père Noël voyage avec"}, {"w": "CALENDRIER", "hint": "24 portes"}, {"w": "PAIN D’ÉPICES", "hint": "à manger, très bon"}, {"w": "CHOCOLAT CHAUD", "hint": "à boire en hiver"}, {"w": "BONHOMME DE NEIGE", "hint": "blanc, avec un nez en carotte"}, {"w": "RÉVEILLON", "hint": "le grand repas du 24 décembre"}, {"w": "CHEMINÉE", "hint": "le Père Noël passe par là"}, {"w": "ÉTOILE", "hint": "dans le ciel"}]}, {"icon": "🔤", "title": "Mots mélangés", "kind": "Anagramme · Buzzer", "type": "buzz", "mode": "anagram", "shuffle": true, "qlabel": "Mot", "fr": "Les lettres sont mélangées. Trouvez le mot de Noël – avec l’article !", "de": "Die Buchstaben sind durcheinander. Findet das Wort und nennt es mit Artikel.", "items": [{"w": "CADEAU", "a": "le cadeau"}, {"w": "NEIGE", "a": "la neige"}, {"w": "BOUGIE", "a": "la bougie"}, {"w": "SAPIN", "a": "le sapin"}, {"w": "CLOCHE", "a": "la cloche"}, {"w": "RENNE", "a": "le renne"}, {"w": "LUTIN", "a": "le lutin"}, {"w": "HIVER", "a": "l’hiver"}, {"w": "CRÈCHE", "a": "la crèche"}, {"w": "ÉCHARPE", "a": "l’écharpe"}, {"w": "BONNET", "a": "le bonnet"}, {"w": "GANTS", "a": "les gants"}]}, {"icon": "🕹️", "title": "Le village du Père Noël", "kind": "Online-Spiel", "type": "online", "bonus": 2, "fr": "Jouons en ligne ! Une personne de chaque côté joue au tableau. Le meilleur score gagne 2 points. Le public encourage – en français, bien sûr !", "de": "Google „Santa Tracker“ auf Französisch (nur im Dezember voll freigeschaltet). Ein Spiel auswählen, je eine Person pro Seite spielt am Beamer.", "links": [{"icon": "🎅", "title": "Le village du Père Noël (Google Santa Tracker, français)", "url": "https://santatracker.google.com/intl/fr/", "desc": "Kleine Spiele im Weihnachtsdorf – Oberfläche auf Französisch, kostenlos, ohne Anmeldung."}], "rules": ["Choisissez un jeu ensemble.", "Une personne du côté mur joue, puis une personne du côté fenêtre.", "Le meilleur score gagne 2 points.", "Bonus : celui ou celle qui explique le jeu en français (2–3 phrases) gagne 1 point."], "phrases_title": "Encourager en français", "phrases": ["Vas-y ! / Allez !", "Bravo ! Super !", "Plus vite !", "Attention !", "Oh non, dommage !", "Tu es le / la champion(ne) !"]}, {"icon": "🎭", "title": "Mime de Noël", "kind": "Pantomime · Karten", "type": "cards", "mode": "secret", "alternate": true, "time": 60, "fr": "Une personne mime, son côté devine en français : « Tu fais un bonhomme de neige ! » Vous avez 60 secondes.", "de": "Pantomime: Die Klasse schließt die Augen, wenn die Karte gezeigt wird. Die eigene Seite rät in einem ganzen Satz (Tu …). Richtig = +1, sonst darf die andere Seite einmal raten.", "cards": ["Tu fais un bonhomme de neige.", "Tu ouvres un cadeau.", "Tu décores le sapin.", "Tu fais du patin à glace.", "Tu manges une bûche de Noël.", "Tu es un renne.", "Tu emballes un cadeau.", "Tu fais de la luge.", "Tu as très froid.", "Tu bois un chocolat chaud.", "Tu es le Père Noël dans la cheminée.", "Tu allumes une bougie.", "Tu chantes une chanson de Noël.", "Tu fais une bataille de boules de neige."], "help_title": "Pour deviner", "help": ["Tu fais … / Tu es … / Tu as …", "C’est … ?", "Encore une fois, s’il te plaît !", "Je ne sais pas."]}, {"icon": "🌬️", "title": "Chanson : Vive le vent", "kind": "Lied · Karaoke", "type": "song", "bonus": 3, "fr": "Vive le vent ! Écoutez la chanson et chantez avec la vidéo karaoké. Puis le duel : quel côté chante le plus beau ?", "de": "Melodie: „Jingle Bells“. Der französische Text ist urheberrechtlich geschützt – deshalb hier nur die Karaoke-Videos und die wichtigsten Wörter.", "yt": "https://www.youtube.com/results?search_query=vive+le+vent+karaok%C3%A9+paroles", "note": "Text im Karaoke-Video", "vocab": [["le vent", "der Wind"], ["l’hiver (m)", "der Winter"], ["siffler", "pfeifen"], ["souffler", "blasen, wehen"], ["les grands sapins blancs", "die großen weißen Tannen"], ["Bonne année, grand-mère !", "Frohes neues Jahr, Oma!"], ["Joyeux, joyeux Noël", "Frohe, frohe Weihnachten"], ["aux mille bougies", "mit tausend Kerzen"]]}, {"size": "wide", "icon": "🔢", "title": "Calcul mental en français", "kind": "Zahlen · Buzzer", "type": "buzz", "qlabel": "Calcul", "fr": "Calcul mental ! Écoutez le calcul et donnez le résultat en français.", "de": "Kopfrechnen: Die Lehrkraft (oder ein Kind) liest die Aufgabe vor. Das Ergebnis muss auf Französisch gesagt werden.", "items": [{"q": "vingt-trois + seize = ?", "a": "trente-neuf (39)"}, {"q": "quarante-huit − douze = ?", "a": "trente-six (36)"}, {"q": "soixante-dix + quinze = ?", "a": "quatre-vingt-cinq (85)"}, {"q": "quatre-vingts − trente-trois = ?", "a": "quarante-sept (47)"}, {"q": "douze × deux = ?", "a": "vingt-quatre (24) – le jour du réveillon ! 🎄"}, {"q": "cinquante-cinq + dix-sept = ?", "a": "soixante-douze (72)"}, {"q": "quatre-vingt-dix-neuf − vingt et un = ?", "a": "soixante-dix-huit (78)"}, {"q": "six × onze = ?", "a": "soixante-six (66)"}, {"q": "trente et un + soixante = ?", "a": "quatre-vingt-onze (91)"}, {"q": "cent − vingt-cinq = ?", "a": "soixante-quinze (75)"}]}, {"icon": "🇫🇷", "title": "Quiz : Noël en France", "kind": "Landeskunde · Buzzer", "type": "buzz", "qlabel": "Question", "fr": "Comment est-ce qu’on fête Noël en France ? A, B ou C ?", "de": "Quiz zur französischen Weihnacht: buzzern und den Buchstaben sagen.", "items": [{"q": "Comment s’appelle le grand repas du 24 décembre au soir ?", "opts": ["le réveillon", "le goûter", "le petit-déjeuner"], "ok": 0}, {"q": "Qu’est-ce que la bûche de Noël ?", "opts": ["un morceau de bois pour la cheminée", "un gâteau", "une chanson"], "ok": 1, "note": "Un gâteau roulé en forme de bûche (Holzscheit)."}, {"q": "Où est-ce que les enfants mettent traditionnellement leurs chaussures ?", "opts": ["devant la cheminée ou sous le sapin", "dans le frigo", "dans le jardin"], "ok": 0}, {"q": "Les santons de Provence, ce sont …", "opts": ["des petits gâteaux", "des petites figurines pour la crèche", "des chansons"], "ok": 1}, {"q": "En Provence, combien de desserts est-ce qu’on mange traditionnellement à Noël ?", "opts": ["trois", "sept", "treize"], "ok": 2, "note": "Les treize desserts !"}, {"q": "Quelle ville a un très grand marché de Noël et s’appelle « capitale de Noël » ?", "opts": ["Strasbourg", "Marseille", "Nice"], "ok": 0}, {"q": "En janvier, pour l’Épiphanie, on mange …", "opts": ["la galette des rois", "une crêpe", "une pizza"], "ok": 0}, {"q": "Tu trouves la fève dans la galette. Alors, tu es …", "opts": ["le roi ou la reine", "le Père Noël", "malade"], "ok": 0}, {"q": "Le Père Noël apporte les cadeaux dans la nuit du …", "opts": ["24 au 25 décembre", "31 décembre au 1er janvier", "5 au 6 décembre"], "ok": 0}, {"q": "Qu’est-ce qu’on dit le 1er janvier ?", "opts": ["Joyeux Noël !", "Bonne année !", "Bon appétit !"], "ok": 1}]}, {"icon": "🧩", "title": "Phrases en désordre", "kind": "Satzbau · Buzzer", "type": "buzz", "mode": "chips", "shuffle": true, "qlabel": "Phrase", "fr": "Les mots sont mélangés. Remettez-les dans le bon ordre et lisez la phrase à haute voix !", "de": "Satzbau: Wörter in die richtige Reihenfolge bringen und den ganzen Satz vorlesen (passé composé, futur composé, Fragen).", "items": [{"c": ["Pour Noël,", "je", "vais", "offrir", "un livre", "à", "ma sœur."], "a": "Pour Noël, je vais offrir un livre à ma sœur."}, {"c": ["Le Père Noël", "a", "mangé", "tous", "les", "biscuits."], "a": "Le Père Noël a mangé tous les biscuits."}, {"c": ["Est-ce que", "tu", "as", "déjà", "décoré", "le sapin ?"], "a": "Est-ce que tu as déjà décoré le sapin ?"}, {"c": ["Demain,", "nous", "allons", "faire", "un bonhomme", "de neige."], "a": "Demain, nous allons faire un bonhomme de neige."}, {"c": ["Mes grands-parents", "sont", "arrivés", "le", "24", "décembre."], "a": "Mes grands-parents sont arrivés le 24 décembre."}, {"c": ["Il fait froid,", "alors", "je", "mets", "mon bonnet", "et", "mes gants."], "a": "Il fait froid, alors je mets mon bonnet et mes gants."}, {"c": ["Qu’est-ce que", "tu", "veux", "pour", "Noël ?"], "a": "Qu’est-ce que tu veux pour Noël ?"}, {"c": ["Le soir", "du réveillon,", "on", "mange", "une bûche", "au chocolat."], "a": "Le soir du réveillon, on mange une bûche au chocolat."}]}, {"icon": "✏️", "title": "Dessine-moi Noël !", "kind": "Zeichnen · Karten", "type": "cards", "mode": "secret", "alternate": true, "time": 60, "fr": "Une personne dessine au tableau, son côté devine le mot en français. Interdit de parler et d’écrire des lettres !", "de": "Montagsmaler: Die Klasse schließt die Augen, wenn die Karte gezeigt wird. 60 Sekunden. Richtig geraten (mit Artikel) = +1.", "cards": ["le sapin", "le bonhomme de neige", "le renne", "la cloche", "la bougie", "le cadeau", "la chaussette", "l’étoile", "le traîneau", "le Père Noël", "l’ange", "la bûche de Noël", "le flocon de neige", "la cheminée", "le marché de Noël", "le chocolat chaud"], "help_title": "Pour deviner", "help": ["C’est un / une … ?", "C’est le / la … !", "Oui ! / Non !", "Je ne sais pas."]}, {"icon": "👅", "title": "Virelangues", "kind": "Zungenbrecher · Stoppuhr", "type": "cards", "mode": "twister", "alternate": true, "fr": "Qui peut dire la phrase trois fois, vite et sans faute ? On chronomètre !", "de": "Je eine Person pro Seite spricht den Zungenbrecher dreimal hintereinander. Stoppuhr starten – fehlerfrei und schneller = +1.", "cards": ["Les chaussettes de l’archiduchesse sont-elles sèches ? Archi-sèches !", "Un chasseur sachant chasser doit savoir chasser sans son chien.", "Trois tortues trottaient sur un trottoir très étroit.", "Si six scies scient six cyprès, six cent six scies scient six cent six cyprès.", "Ton thé t’a-t-il ôté ta toux ?", "Le Père Noël porte peu de paquets pour peu de petits.", "Cinq chiens chassent six chats.", "Seize chaises sèchent."]}, {"size": "wide", "icon": "🎶", "title": "Chanson : Il est né le divin enfant", "kind": "Lied · Karaoke", "type": "song", "bonus": 3, "secs": 3.5, "fr": "Une chanson de Noël très connue en France. Tout le monde chante le refrain, chaque côté chante un couplet !", "de": "Traditionelles französisches Weihnachtslied (18./19. Jh.). Den Refrain singen alle, die Strophen je eine Seite.", "yt": "https://www.youtube.com/results?search_query=il+est+n%C3%A9+le+divin+enfant+karaok%C3%A9+paroles", "lyrics": [{"head": "Refrain", "lines": ["Il est né le divin enfant,", "Jouez hautbois, résonnez musettes !", "Il est né le divin enfant,", "Chantons tous son avènement !"]}, {"head": "Couplet 1", "lines": ["Depuis plus de quatre mille ans,", "Nous le promettaient les prophètes ;", "Depuis plus de quatre mille ans,", "Nous attendions cet heureux temps."]}, {"head": "Refrain", "lines": ["Il est né le divin enfant,", "Jouez hautbois, résonnez musettes !", "Il est né le divin enfant,", "Chantons tous son avènement !"]}, {"head": "Couplet 2", "lines": ["Ah ! qu’il est beau, qu’il est charmant !", "Ah ! que ses grâces sont parfaites !", "Ah ! qu’il est beau, qu’il est charmant !", "Qu’il est doux ce divin enfant !"]}, {"head": "Refrain", "lines": ["Il est né le divin enfant,", "Jouez hautbois, résonnez musettes !", "Il est né le divin enfant,", "Chantons tous son avènement !"]}], "vocab": [["il est né", "er ist geboren"], ["divin", "göttlich"], ["le hautbois", "die Oboe"], ["résonner", "erklingen"], ["la musette", "der Dudelsack"], ["l’avènement (m)", "die Ankunft"], ["promettre", "versprechen"], ["attendre", "warten auf"]]}, {"icon": "🗝️", "title": "Défi en ligne : Blooket & Escape Game", "kind": "Online-Quiz und Escape Game · passé composé", "type": "online", "bonus": 2, "time": 1200, "fr": "Défi en ligne ! Jouez au Blooket de Noël – ou échappez-vous du sous-marin de Saint-Nazaire avec le passé composé. Quel côté est le plus fort ?", "de": "Variante 1: Blooket (jedes Kind am Tablet, Seite im Namen, z. B. „Mur-Lena“, „Fen-Ali“). Variante 2: Escape Game „Le sous-marin de Saint-Nazaire“ zum passé composé in Zweier- oder Dreiergruppen. Beste Seite → 2 Punkte.", "links": [{"icon": "🟦", "title": "Blooket : le quiz de Noël – jouer maintenant !", "url": "https://play.blooket.com/play?hwId=6b059d3e02577cb0983a8510", "desc": "Direkt-Link zum Blooket der Klasse: öffnen, Namen eingeben, losspielen. Die Ergebnisse sieht die Lehrkraft in ihrem Blooket-Konto."}, {"icon": "🗝️", "title": "Escape Game : Le sous-marin de Saint-Nazaire", "url": "https://claude.ai/artifact/WegtQByoG6YcuoAYva1EMf", "desc": "Passé composé (avoir/être, Partizipien, Angleichung). Gruppen zu 2–3, jede Seite getrennt. Spielzeit am Anfang auf 30 Minuten stellen."}, {"icon": "🟪", "title": "Wayground (früher Quizizz): Christmas in French / Noël FLE", "url": "https://wayground.com/admin/quiz/5fdd0860d7c4eb001cbec327/christmas-in-french-noel-fle", "desc": "Fertiges öffentliches Quiz einer anderen Lehrkraft – bitte vorher durchsehen."}], "rules": ["Blooket : chacun joue sur une tablette, avec son côté dans le nom (Mur-… / Fen-…). On additionne les points des trois meilleurs joueurs de chaque côté.", "Escape Game : en groupes de deux ou trois. Le premier groupe qui sort du sous-marin gagne 2 points pour son côté.", "Bonus (+1) : le côté avec le plus de groupes « libres » après 20 minutes."], "phrases_title": "Parler pendant le jeu", "phrases": ["On essaie … ? / Essayons !", "Je crois que c’est « être » / « avoir ».", "Où est la clé ?", "Zut ! / Super !", "Enfin ! On est libres !"]}, {"icon": "🔍", "title": "L’intrus", "kind": "Wortschatz · Buzzer", "type": "buzz", "qlabel": "Série", "fr": "Quel mot ne va pas avec les autres ? Buzzez et expliquez pourquoi – en français si possible !", "de": "Welches Wort passt nicht? Für den Punkt reicht das Wort; Begründung auf Französisch = Applaus. 😉", "items": [{"q": "Quel est l’intrus ?", "opts": ["le sapin", "l’étoile", "la boule", "la plage"], "ok": 3, "note": "La plage, c’est pour l’été."}, {"q": "Quel est l’intrus ?", "opts": ["l’écharpe", "le bonnet", "les gants", "le maillot de bain"], "ok": 3, "note": "On ne met pas de maillot de bain en hiver."}, {"q": "Quel est l’intrus ?", "opts": ["décembre", "janvier", "février", "juillet"], "ok": 3, "note": "Juillet, c’est en été."}, {"q": "Quel est l’intrus ?", "opts": ["la bûche", "le pain d’épices", "la dinde", "la neige"], "ok": 3, "note": "On ne mange pas la neige ! 😄"}, {"q": "Quel est l’intrus ?", "opts": ["le renne", "le traîneau", "le lutin", "le crocodile"], "ok": 3, "note": "Le crocodile n’aide pas le Père Noël."}, {"q": "Quel est l’intrus ?", "opts": ["rouge", "vert", "blanc", "triste"], "ok": 3, "note": "Triste, ce n’est pas une couleur."}, {"q": "Quel est l’intrus ?", "opts": ["il neige", "il fait froid", "il gèle", "il fait 35 degrés"], "ok": 3, "note": "35 degrés en hiver ? Non !"}, {"q": "Quel est l’intrus ?", "opts": ["offrir", "emballer", "décorer", "nager"], "ok": 3, "note": "Nager, ce n’est pas une préparation de Noël."}]}, {"icon": "✉️", "title": "Lettre au Père Noël", "kind": "Schreiben in Gruppen", "type": "letter", "bonus": 2, "time": 480, "fr": "Chaque côté écrit ensemble une lettre au Père Noël. Puis vous la lisez à la classe. Quelle lettre est la plus drôle ou la plus belle ?", "de": "Jede Seite schreibt gemeinsam (z. B. in 3er-Gruppen, dann die beste Lettre auswählen) einen Brief mit mindestens 6 Sätzen. 8 Minuten.", "starters": ["Cher Père Noël, / Chère Mère Noël,", "Je m’appelle … et j’ai … ans. J’habite à …", "Cette année, j’ai été très sage : j’ai … (passé composé)", "Pour Noël, je voudrais …, parce que …", "Pour ma famille / mon ami(e), je voudrais …", "Le 24 décembre, nous allons … (futur composé)", "Merci beaucoup et joyeux Noël ! Gros bisous, …"], "words": ["un jeu vidéo", "un livre", "un vélo", "des baskets", "un portable", "des bonbons", "un chien / un chat", "un billet pour Paris", "des vacances au soleil", "la paix (Frieden)", "aider mes parents", "ranger ma chambre"], "rules": ["La classe vote : la lettre la plus drôle ou la plus belle gagne 2 points.", "Bonus : +1 pour chaque côté qui utilise un passé composé et un futur composé correct."]}, {"icon": "🤔", "title": "Qui suis-je ?", "kind": "Fragespiel · Karten", "type": "cards", "mode": "open", "alternate": true, "time": 90, "fr": "Une personne tourne le dos au tableau. Elle pose des questions en français. La classe répond seulement « oui » ou « non ». Maximum 10 questions !", "de": "Wer-bin-ich: Die Karte sieht nur die Klasse (Person dreht sich um). Ja/Nein-Fragen mit Est-ce que … ? Geraten in ≤ 10 Fragen und 90 s = +1.", "cards": ["le Père Noël", "le renne", "le sapin", "le bonhomme de neige", "la bûche de Noël", "l’ange", "le lutin", "la bougie", "l’étoile", "le cadeau", "la cloche", "le traîneau", "le chocolat chaud", "la chaussette"], "help_title": "Questions utiles", "help": ["Est-ce que c’est un animal / une personne / une chose ?", "Est-ce que c’est grand / petit ?", "Est-ce qu’on peut le manger / le boire ?", "Est-ce que c’est rouge / vert / blanc ?", "Est-ce que c’est dans la maison ?", "Est-ce que ça brille ?", "Est-ce que ça vole ?", "Est-ce que c’est … ?"]}, {"icon": "⚔️", "title": "Vokabel-Duell II : l’hiver", "kind": "Vokabelduell · Buzzer", "type": "buzz", "mode": "duel", "list": "hiver", "dir": "mix", "qlabel": "Mot", "fr": "Deuxième duel ! Cette fois, on traduit dans les deux sens : français → allemand et allemand → français.", "de": "Winter- und Festwortschatz, abwechselnd DE→FR und FR→DE.", "count": 12}, {"icon": "🧠", "title": "Le grand quiz de l’Avent", "kind": "Großes Quiz · Buzzer · 2 Punkte", "type": "buzz", "pts": 2, "qlabel": "Question", "fr": "Le grand quiz avant Noël : chaque bonne réponse vaut 2 points ! Tout peut revenir : mots, grammaire, Noël en France …", "de": "Gemischtes Abschlussquiz zum Aufholen: jede richtige Antwort = 2 Punkte.", "items": [{"q": "Comment dit-on « Frohe Weihnachten » en français ?", "a": "Joyeux Noël !"}, {"q": "Conjugue « offrir » au présent : nous …", "a": "nous offrons"}, {"q": "Quel est le contraire de « froid » ?", "a": "chaud"}, {"q": "Traduis : « Wir haben den Baum geschmückt. »", "a": "Nous avons décoré le sapin."}, {"q": "Futur composé : « Demain, je (faire) de la luge. »", "a": "Demain, je vais faire de la luge."}, {"q": "Passé composé : « Hier, nous (aller) au marché de Noël. »", "a": "Hier, nous sommes allé(e)s au marché de Noël."}, {"q": "Épelle le mot « cadeau » en français !", "a": "C – A – D – E – A – U"}, {"q": "Le pluriel de « le cadeau » ?", "a": "les cadeaux"}, {"q": "Quel jour est Noël ? Réponds en toutes lettres.", "a": "le vingt-cinq décembre"}, {"q": "Comment s’appellent les petits assistants du Père Noël ?", "a": "les lutins"}, {"q": "Pose la question : « Was wünschst du dir zu Weihnachten? »", "a": "Qu’est-ce que tu veux pour Noël ? / Qu’est-ce que tu voudrais pour Noël ?"}, {"q": "De quelle couleur est le manteau du Père Noël ?", "a": "rouge"}]}, {"size": "big", "icon": "🎁", "title": "Petit Papa Noël & grand final", "kind": "Lied · Karaoke · Siegerehrung", "type": "song", "bonus": 3, "finale": true, "fr": "Le dernier jour ! On chante « Petit Papa Noël » – la chanson de Noël la plus célèbre en France. Et après : qui gagne le calendrier ?", "de": "Lied von 1946 (Tino Rossi), Text urheberrechtlich geschützt – deshalb nur Karaoke-Video und Wörter. Danach: „Le grand final“ für die Siegerehrung.", "yt": "https://www.youtube.com/results?search_query=petit+papa+no%C3%ABl+karaok%C3%A9+paroles", "note": "Text im Karaoke-Video", "vocab": [["descendre du ciel", "vom Himmel herabsteigen"], ["les jouets (m)", "die Spielsachen"], ["par milliers", "zu Tausenden"], ["oublier", "vergessen"], ["le petit soulier", "der kleine Schuh"], ["avoir froid", "frieren"], ["la hotte", "die Kiepe (Rückentrage)"], ["le manteau", "der Mantel"]]}], "layout": [11, 4, 19, 6, 15, 1, 22, 9, 24, 14, 3, 17, 8, 20, 2, 13, 12, 23, 5, 16, 10, 21, 7, 18], "vocab": {"noel": [["le Père Noël", "der Weihnachtsmann"], ["le sapin de Noël", "der Weihnachtsbaum"], ["le cadeau", "das Geschenk"], ["l’étoile (f)", "der Stern"], ["la bougie", "die Kerze"], ["la neige", "der Schnee"], ["le bonhomme de neige", "der Schneemann"], ["la boule de Noël", "die Christbaumkugel"], ["le renne", "das Rentier"], ["le traîneau", "der Schlitten (des Weihnachtsmanns)"], ["la cheminée", "der Kamin"], ["l’ange (m)", "der Engel"], ["la crèche", "die Krippe"], ["la cloche", "die Glocke"], ["le calendrier de l’Avent", "der Adventskalender"], ["le marché de Noël", "der Weihnachtsmarkt"], ["le pain d’épices", "der Lebkuchen"], ["Joyeux Noël !", "Frohe Weihnachten!"], ["le lutin", "der Wichtel"], ["la guirlande", "die Girlande / die Lichterkette"], ["la chaussette", "die Socke"], ["la couronne de l’Avent", "der Adventskranz"]], "hiver": [["l’hiver (m)", "der Winter"], ["le flocon de neige", "die Schneeflocke"], ["l’écharpe (f)", "der Schal"], ["les gants (m)", "die Handschuhe"], ["le bonnet", "die Mütze"], ["le manteau", "der Mantel"], ["il fait froid", "es ist kalt"], ["il neige", "es schneit"], ["faire du patin à glace", "Schlittschuh laufen"], ["faire de la luge", "Schlitten fahren"], ["le chocolat chaud", "die heiße Schokolade"], ["offrir qc à qn", "jdm. etw. schenken"], ["décorer", "schmücken"], ["fêter", "feiern"], ["emballer", "einpacken"], ["le réveillon", "das Festessen an Heiligabend / Silvester"], ["les vacances (f)", "die Ferien"], ["Bonne année !", "Frohes neues Jahr!"], ["la bûche de Noël", "die Weihnachtsbiskuitrolle („Holzscheit“)"], ["la dinde", "der Truthahn"], ["recevoir un cadeau", "ein Geschenk bekommen"], ["la fête", "das Fest"]]}};
+const TEST = false;   // Testversion: alle Türchen sofort offen, eigener Speicher
+
+/* ── Hilfsfunktionen ── */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const shuffleNew=a=>{let s,t=0;do{s=shuffle(a)}while(a.length>1&&s.join('|')===a.join('|')&&t++<30);return s};
+const SIDES=['mur','fen'], other=s=>s==='mur'?'fen':'mur', EMO={mur:'🧱',fen:'🪟'};
+const lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+
+/* ── Speicher ── */
+const KEY='fr8-advent'+(TEST?'-TEST':'')+'-v1';   // pro Klasse eigener Speicher
+const defaults=()=>({scores:{mur:0,fen:0},opened:{},done:{},next:'mur',log:[],prof:false,sound:true,sim:'',names:{mur:'Côté mur',fen:'Côté fenêtre'}});
+let S; try{S=Object.assign(defaults(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=defaults()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const nm=s=>(S.names&&S.names[s])||defaults().names[s];
+const nml=s=>lc(nm(s));
+
+/* ── Datum ── */
+function now(){return S.sim?new Date(S.sim+'T12:00:00'):new Date()}
+function decDay(){const d=now(),m=d.getMonth();if(m===11)return d.getDate();if(m===0)return 32;return 0}
+const openable=n=>TEST||S.prof||n<=decDay();
+
+/* ── Töne (Web Audio, ohne Dateien) ── */
+const snd=(()=>{let ctx;
+  function ac(){if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C()}if(ctx.state==='suspended')ctx.resume();return ctx}
+  function tone(f,d,o={}){if(!S.sound)return;const c=ac();if(!c)return;const {type='sine',vol=.15,at=0,slide=0}=o;const t=c.currentTime+at;
+    const osc=c.createOscillator(),g=c.createGain();osc.type=type;osc.frequency.setValueAtTime(f,t);if(slide)osc.frequency.exponentialRampToValueAtTime(slide,t+d);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);osc.connect(g).connect(c.destination);osc.start(t);osc.stop(t+d+.05)}
+  const bell=(f,at)=>{tone(f,1.1,{vol:.11,at});tone(f*2.76,.5,{vol:.035,at})};
+  return{tone,
+    open(){[1318,1568,1760,2093,2637].forEach((f,i)=>bell(f,i*.08))},
+    point(){[784,988,1175,1568].forEach((f,i)=>tone(f,.22,{type:'triangle',vol:.12,at:i*.07}))},
+    no(){tone(220,.35,{type:'sawtooth',vol:.06,slide:140})},
+    buzz(s){tone(s==='mur'?330:494,.4,{type:'square',vol:.08})},
+    hit(){tone(880,.15,{type:'triangle',vol:.1})},
+    tick(){tone(1000,.05,{type:'square',vol:.03})},
+    end(){[523,659,784,1047].forEach((f,i)=>tone(f,.4,{type:'triangle',vol:.12,at:i*.12}))},
+    drum(sec){for(let i=0;i<sec*14;i++)tone(80+Math.random()*40,.07,{type:'triangle',vol:.04+.12*i/(sec*14),at:i/14})},
+    fanfare(){[[523,0],[523,.15],[523,.3],[659,.45],[784,.8],[659,1.1],[784,1.25],[1047,1.6]].forEach(([f,a])=>tone(f,.4,{type:'sawtooth',vol:.06,at:a}))}};
+})();
+
+/* ── Anzeige: Punkte, Banner, Türchen ── */
+function toast(msg){const t=$('#toast');t.innerHTML=msg;t.classList.add('show');clearTimeout(toast.id);toast.id=setTimeout(()=>t.classList.remove('show'),2600)}
+function renderScores(){
+  SIDES.forEach(s=>{$('#score-'+s).textContent=S.scores[s];const a=$('#aw-'+s);if(a)a.textContent=S.scores[s]});
+  $$('.t-name').forEach(el=>el.textContent=nm(el.dataset.name));
+  const t=S.scores.mur+S.scores.fen, pm=t?S.scores.mur/t*100:50;
+  $('#tug-mur').style.width=pm+'%';$('#tug-fen').style.width=(100-pm)+'%';
+}
+function renderBanner(){
+  const d=decDay(), nOpen=Object.keys(S.opened).length;
+  const who=`<button type="button" class="who-btn ${S.next}" id="who" title="Lehrkraft: Seite wechseln">${EMO[S.next]} ${esc(nml(S.next))}</button>`;
+  let main,sub='';
+  if(d>=1&&d<=24){
+    main=S.opened[d]?`Porte n° ${d} : déjà ouverte ✓ La prochaine porte est pour le ${who}`
+                     :`Aujourd’hui, c’est le ${who} qui ouvre la porte n° <b>${d}</b> !`;
+    const left=25-d;
+    sub=d===24?'C’est le réveillon ! 🎄 Demain, c’est Noël !':left===1?'Plus qu’un dodo avant Noël ! 😴':`Plus que <b>${left}</b> dodos avant Noël ! 😴`;
+  }else if(d>24){main=`Joyeux Noël et bonne année ! 🎉 Prochaine porte : ${who}`}
+  else{const t=now(),days=Math.ceil((new Date(t.getFullYear(),11,1)-t)/864e5);
+    main=`C’est le ${who} qui ouvre la première porte !`;
+    sub=t.getMonth()===10?`Le calendrier commence le 1<sup>er</sup> décembre : encore <b>${days}</b> jour${days>1?'s':''} !`:'Le calendrier commence le 1<sup>er</sup> décembre.'}
+  if(TEST)sub+=' <span class="profbadge">TESTVERSION · alle Türchen offen · eigener Punktestand</span>';
+  else if(S.prof)sub+=' <span class="profbadge">Mode prof : toutes les portes s’ouvrent</span>';
+  $('#banner').innerHTML=main;
+  $('#count').innerHTML=`${sub} <span class="opened">Portes ouvertes : <b>${nOpen}</b> / 24</span>`;
+  $('#who').onclick=()=>{S.next=other(S.next);save();renderBanner()};
+}
+function renderDoors(){
+  const d=decDay(),box=$('#doors');box.innerHTML='';
+  D.layout.forEach(n=>{
+    const door=D.doors[n-1],o=S.opened[n],w=document.createElement('div');
+    w.className=`dw ${door.size||''} ${o?'open':''} ${n===d&&!o?'today':''}`;
+    w.innerHTML=`<button type="button" class="behind" ${o?'':'tabindex="-1" aria-hidden="true"'} aria-label="Porte ${n} : ${esc(door.title)}">
+        <span class="b-ic">${door.icon}</span><span class="b-ti">${esc(door.title)}</span>
+        ${o?`<span class="b-by">ouverte par ${EMO[o.by]}</span>`:''}${S.done[n]?'<span class="b-ok">✓</span>':''}</button>
+      <button type="button" class="door c${(n*3)%5}" ${o?'tabindex="-1" aria-hidden="true"':''} aria-label="Porte ${n}"><span class="num">${n}</span></button>`;
+    w.querySelector('.door').onclick=()=>tryOpen(n,w);
+    w.querySelector('.behind').onclick=()=>{if(S.opened[n])openModal(n)};
+    box.appendChild(w);
+  });
+}
+function tryOpen(n,w){
+  if(!openable(n)){w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');snd.no();
+    toast(`Patience ! La porte ${n} s’ouvre le ${n===1?'1<sup>er</sup>':n} décembre. ⏳`);return}
+  if(S.opened[n]){openModal(n);return}
+  const by=S.next;S.opened[n]={by,t:Date.now()};S.next=other(by);save();
+  w.classList.add('open');w.classList.remove('today');snd.open();
+  toast(`${EMO[by]} Le ${esc(nml(by))} ouvre la porte ${n} !`);renderBanner();
+  setTimeout(()=>{renderDoors();openModal(n)},1000);
+}
+
+/* ── Punkte ── */
+let cur=null, modalKeys=null, cleanup=[];
+function addPoints(side,p,why){
+  S.scores[side]=Math.max(0,S.scores[side]+p);
+  S.log.push({n:cur,s:side,p,t:Date.now(),w:why||''});save();renderScores();
+  if(p>0){snd.point();const f=document.createElement('div');f.className='fly '+side;f.textContent=`+${p} ${EMO[side]}`;
+    f.style.left=(side==='mur'?30:70)+'%';f.style.top='45%';document.body.appendChild(f);setTimeout(()=>f.remove(),1200);
+    const tm=$('#team-'+side);tm.classList.remove('bump');void tm.offsetWidth;tm.classList.add('bump')}
+  else snd.no();
+}
+
+/* ── Türchen-Fenster ── */
+function runCleanup(){cleanup.forEach(f=>{try{f()}catch(e){}});cleanup=[]}
+function openModal(n){
+  runCleanup();modalKeys=null;cur=n;const door=D.doors[n-1];
+  $('#m-num').textContent=n;$('#m-title').textContent=door.title;$('#m-kind').textContent=door.kind;
+  $('#m-intro').innerHTML=`<p class="fr">${door.fr}</p><p class="de">${door.de}</p>`;
+  const body=$('#m-body');body.innerHTML='';ENGINES[door.type](body,door);
+  renderAward();$('#modal').hidden=false;document.body.classList.add('noscroll');$('#modal .m-scroll').scrollTop=0;$('#modal .sheet').focus();
+}
+function closeModal(){runCleanup();$('#modal').hidden=true;document.body.classList.remove('noscroll');cur=null;modalKeys=null;renderDoors()}
+function renderAward(){
+  const door=D.doors[cur-1],b=door.bonus;
+  const side=s=>`<div class="aw-side ${s}"><span class="lab">${EMO[s]} <span id="aw-${s}">${S.scores[s]}</span></span>
+    <button type="button" class="btn ${s} sm" data-p="${s}:1">+1</button>${b?`<button type="button" class="btn ${s} sm" data-p="${s}:${b}">+${b}</button>`:''}
+    <button type="button" class="btn ghost sm" data-p="${s}:-1" aria-label="einen Punkt abziehen">−1</button></div>`;
+  $('#m-award').innerHTML=`${side('mur')}<button type="button" class="btn done" id="aw-done">${S.done[cur]?'✓ Porte terminée – fermer':'Porte terminée ✓'}</button>${side('fen')}`;
+  $$('#m-award [data-p]').forEach(x=>x.onclick=()=>{const [s,p]=x.dataset.p.split(':');addPoints(s,+p,'manuel')});
+  $('#aw-done').onclick=()=>{S.done[cur]=true;save();closeModal()};
+}
+
+/* Zeitnehmer: Countdown oder Stoppuhr */
+function timerUI(el,secs,up){
+  let val=up?0:secs*10,run=false,id=null;
+  el.innerHTML=`<div class="timer"><span class="t-val"></span><button type="button" class="btn sm" data-t="go">▶ Start</button><button type="button" class="btn ghost sm" data-t="re" aria-label="Zurücksetzen">↺</button></div>`;
+  const v=$('.t-val',el),go=$('[data-t=go]',el);
+  const show=()=>{v.textContent=up?(val/10).toFixed(1)+' s':fmt(Math.ceil(val/10))};
+  const stop=()=>{run=false;clearInterval(id);go.textContent='▶ Start'};
+  const tick=()=>{val+=up?1:-1;show();if(!up){if(val%10===0&&val<=50&&val>0)snd.tick();if(val<=0){stop();v.classList.add('zero');snd.end()}}};
+  go.onclick=()=>{if(run){stop();return}if(!up&&val<=0){val=secs*10;v.classList.remove('zero')}run=true;go.textContent='⏸ Pause';id=setInterval(tick,100)};
+  const reset=()=>{stop();val=up?0:secs*10;v.classList.remove('zero');show()};
+  $('[data-t=re]',el).onclick=reset;show();cleanup.push(stop);return{reset};
+}
+
+/* ── Spiel 1: Buzzer-Quiz (Rätsel, Vokabelduell, Emojis, Rechnen, Quiz …) ── */
+function prep(door){
+  if(door.mode==='duel'){
+    return shuffle(D.vocab[door.list]).slice(0,door.count||12).map(([fr,de],k)=>{
+      const toFr=door.dir!=='mix'||k%2===0;
+      return{qHtml:`<span class="flag">${toFr?'DE':'FR'}</span>${esc(toFr?de:fr)}`,aHtml:`<b>${esc(toFr?fr:de)}</b>`,tag:toFr?'en français ?':'en allemand ?'}})}
+  const items=door.shuffle?shuffle(door.items):[...door.items];
+  return items.map(x=>{
+    if(door.mode==='anagram')return{qHtml:`<div class="tiles">${shuffleNew([...x.w]).map(c=>`<span>${esc(c)}</span>`).join('')}</div>`,aHtml:`<b>${esc(x.a)}</b>`,note:x.note};
+    if(door.mode==='chips')return{qHtml:`<div class="chips">${shuffleNew(x.c).map(c=>`<span>${esc(c)}</span>`).join('')}</div>`,aHtml:`<b>${esc(x.a)}</b>`};
+    if(x.opts)return{qHtml:x.q,opts:x.opts,ok:x.ok,aHtml:`<b>${x.opts[x.ok]}</b>`,note:x.note,big:x.big};
+    return{qHtml:x.q,aHtml:x.a,note:x.note,big:x.big};
+  });
+}
+function buzzEngine(el,door){
+  const items=prep(door),pts=door.pts||1;let i=0,phase='wait',who=null,tried=[];
+  function render(){
+    const it=items[i];let st='';
+    if(phase==='wait')st=`<div class="buzzers">${SIDES.map(s=>`<button type="button" class="buzzer ${s}" data-b="${s}" ${tried.includes(s)?'disabled':''}>${EMO[s]} ${esc(nm(s))}<kbd>${s==='mur'?'A':'L'}</kbd></button>`).join('')}</div>
+      <div class="row center">${tried.length?'<span class="hint">À l’autre côté ! 🔄</span>':''}<button type="button" class="btn ghost" data-a="show">Personne ? Montrer la solution 👀<kbd>Espace</kbd></button></div>`;
+    else if(phase==='buzzed')st=`<div class="answering ${who}">${EMO[who]} ${esc(nm(who))} répond !</div>
+      <div class="row center"><button type="button" class="btn ok" data-a="ok">✓ Juste (+${pts})</button><button type="button" class="btn bad" data-a="bad">✗ Faux</button></div>`;
+    else st=`<div class="row center">${i<items.length-1?'<button type="button" class="btn" data-a="next">Question suivante →<kbd>Entrée</kbd></button>':'<span class="finished">Fin de la manche ! 🎉</span>'}</div>`;
+    el.innerHTML=`<div class="bz"><div class="bz-meta"><span class="pill">${door.qlabel||'Question'} ${i+1} / ${items.length}</span>${it.tag?`<span class="pill soft">${it.tag}</span>`:''}</div>
+      <div class="bz-q ${it.big?'big':''}">${it.qHtml}</div>
+      ${it.opts?`<ol class="opts">${it.opts.map((o,k)=>`<li class="${phase==='reveal'?(k===it.ok?'ok':'dim'):''}"><b>${'ABCD'[k]}</b><span>${o}</span></li>`).join('')}</ol>`:''}
+      <div class="bz-ans">${phase==='reveal'?`<span class="sol">Solution :</span> ${it.aHtml}${it.note?`<div class="note">${it.note}</div>`:''}`:''}</div>
+      <div class="bz-st">${st}</div></div>`;
+    $$('[data-b]',el).forEach(b=>b.onclick=()=>buzz(b.dataset.b));
+    $$('[data-a]',el).forEach(b=>b.onclick=()=>act(b.dataset.a));
+  }
+  function buzz(s){if(phase!=='wait'||tried.includes(s))return;who=s;phase='buzzed';snd.buzz(s);render()}
+  function act(a){
+    if(a==='show'){phase='reveal'}
+    else if(a==='ok'){addPoints(who,pts,'quiz');phase='reveal'}
+    else if(a==='bad'){snd.no();tried.push(who);phase=tried.length<2?'wait':'reveal'}
+    else if(a==='next'){i++;phase='wait';tried=[];who=null}
+    render();
+  }
+  modalKeys=e=>{const k=e.key.toLowerCase();
+    if(k==='a')buzz('mur');else if(k==='l')buzz('fen');
+    else if(e.key===' '&&phase==='wait'){e.preventDefault();act('show')}
+    else if(e.key==='Enter'&&phase==='reveal'&&i<items.length-1){e.preventDefault();act('next')}};
+  render();
+}
+
+/* ── Spiel 2: Memory ── */
+function memoryEngine(el,door){
+  const pairs=shuffle(door.pairs).slice(0,door.count||12);
+  const cards=shuffle(pairs.flatMap((p,k)=>[{k,t:p[0],l:'fr'},{k,t:p[1],l:'de'}]));
+  let turn=S.opened[cur]?S.opened[cur].by:'mur',up=[],found={},lock=false,pend=null;const got={mur:0,fen:0};
+  const COLS=[...'ABCDEF'],coord=i=>COLS[i%6]+(Math.floor(i/6)+1);
+  modalKeys=e=>{const k=e.key.toUpperCase();if(COLS.includes(k)){pend=k;return}
+    if(pend&&/^[1-9]$/.test(k)){const i=(+k-1)*6+COLS.indexOf(pend);pend=null;if(i<cards.length)flip(i)}};
+  function render(){
+    const fin=Object.keys(found).length===pairs.length;
+    el.innerHTML=`<div class="mem-top">${fin?`<span class="finished">Toutes les paires sont trouvées ! 🎉</span>`:`<span class="turn ${turn}">C’est au ${esc(nml(turn))} ! ${EMO[turn]}</span>`}
+      <span class="memscore"><span class="pill" style="background:var(--mur)">${EMO.mur} ${got.mur} paires</span><span class="pill" style="background:var(--fen)">${EMO.fen} ${got.fen} paires</span></span></div>
+      <div class="mem-say"><b>🗣️ « Je retourne la carte B3 … et la carte E1 ! »</b><span>Ich decke Karte B3 … und Karte E1 auf.</span>
+        <span>C’est une paire ! = Das ist ein Paar! · Dommage, ce n’est pas une paire. = Schade, kein Paar.</span></div>
+      <div class="mem"><span></span>${COLS.map(c=>`<span class="mh">${c}</span>`).join('')}
+      ${cards.map((c,i)=>{const f=found[c.k],co=coord(i);return`${i%6===0?`<span class="mh">${i/6+1}</span>`:''}<button type="button" class="mc ${c.l} ${up.includes(i)?'up':''} ${f?'found '+f:''}" data-i="${i}" aria-label="${up.includes(i)||f?co+' : '+esc(c.t):'Carte '+co}"><span class="co">${co}</span><span class="lg">${esc(door.labels?door.labels[c.l==='fr'?0:1]:c.l.toUpperCase())}</span>${esc(c.t)}</button>`}).join('')}</div>
+      <p class="hint center">Lehrkraft: Koordinate auch per Tastatur eingeben (z. B. B dann 3).</p>`;
+    $$('.mc',el).forEach(b=>b.onclick=()=>flip(+b.dataset.i));
+  }
+  function flip(i){
+    if(lock||up.includes(i)||found[cards[i].k])return;up.push(i);snd.tone(660,.08,{type:'triangle',vol:.06});render();
+    if(up.length<2)return;
+    const [a,b]=up.map(j=>cards[j]);
+    if(a.k===b.k){found[a.k]=turn;got[turn]++;up=[];addPoints(turn,door.pts||1,'paire');render()}
+    else{lock=true;setTimeout(()=>{up=[];turn=other(turn);lock=false;render()},1500)}
+  }
+  render();
+}
+
+/* ── Spiel 3: Le bonhomme de neige (Galgenmännchen) ── */
+const SNOW_SVG=w=>`<svg viewBox="0 0 200 240" role="img" aria-label="Bonhomme de neige : ${w} erreurs">
+  <ellipse cx="100" cy="228" rx="90" ry="9" fill="#fff"/>
+  <g class="part ${w>=1?'on':''}"><circle cx="100" cy="188" r="44" fill="#fff" stroke="#9db4cc" stroke-width="2"/></g>
+  <g class="part ${w>=2?'on':''}"><circle cx="100" cy="118" r="33" fill="#fff" stroke="#9db4cc" stroke-width="2"/><circle cx="100" cy="108" r="3.5" fill="#333"/><circle cx="100" cy="124" r="3.5" fill="#333"/></g>
+  <g class="part ${w>=3?'on':''}"><circle cx="100" cy="64" r="24" fill="#fff" stroke="#9db4cc" stroke-width="2"/></g>
+  <g class="part ${w>=4?'on':''}"><circle cx="92" cy="60" r="3" fill="#222"/><circle cx="108" cy="60" r="3" fill="#222"/><path d="M90 74 q10 7 20 0" stroke="#222" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+  <g class="part ${w>=5?'on':''}"><path d="M100 64 l22 5 -22 4z" fill="#e8772e"/></g>
+  <g class="part ${w>=6?'on':''}"><rect x="78" y="36" width="44" height="6" rx="2" fill="#222"/><rect x="86" y="12" width="28" height="26" rx="2" fill="#222"/><rect x="86" y="30" width="28" height="5" fill="#a8222a"/></g>
+  <g class="part ${w>=7?'on':''}"><path d="M76 88 q24 10 48 0 l-2 9 q-22 9 -44 0z" fill="#a8222a"/><path d="M112 94 l6 26 9 -3 -7 -24z" fill="#a8222a"/></g>
+  <g class="part ${w>=8?'on':''}"><path d="M70 112 L36 92 M44 97 l-8 -12 M44 97 l-13 0" stroke="#6b4423" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M130 112 L166 92 M158 97 l8 -12 M158 97 l13 0" stroke="#6b4423" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+</svg>`;
+function penduEngine(el,door){
+  const words=shuffle(door.words),MAX=8;
+  const N=c=>c.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
+  let w=0,g=new Set(),wrong=0,over=false,winner=null,turn=S.opened[cur]?S.opened[cur].by:'mur';
+  const L=()=>[...words[w].w], isL=c=>/^[A-Z]$/.test(N(c)), solved=()=>L().every(c=>!isL(c)||g.has(N(c)));
+  function render(){
+    const word=L();
+    el.innerHTML=`<div class="pd"><div>${SNOW_SVG(wrong)}<p class="pd-err">Erreurs : <b>${wrong}</b> / ${MAX}</p></div><div>
+      <div class="pd-meta"><span class="pill">Mot ${w+1} / ${words.length}</span><span class="pill soft">Indice : ${esc(words[w].hint)}</span></div>
+      <div class="pd-word">${word.map(c=>isL(c)?`<span class="slot">${g.has(N(c))||over?esc(c):''}</span>`:c===' '?'<span class="gap"></span>':`<span class="sym">${esc(c)}</span>`).join('')}</div>
+      ${over?`<div class="pd-end">${winner?`${EMO[winner]} Le ${esc(nml(winner))} gagne le mot ! 🎉`:'Le bonhomme de neige est fini… ⛄ Personne ne gagne le point.'}</div>
+        <div class="row center">${w<words.length-1?'<button type="button" class="btn" data-a="next">Mot suivant →</button>':'<span class="finished">Fin du jeu ! 🎉</span>'}</div>`
+      :`<div class="row center"><span class="pd-turn ${turn}">C’est au ${esc(nml(turn))} ! ${EMO[turn]}</span></div>
+        <div class="kbd">${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(x=>`<button type="button" data-l="${x}" ${g.has(x)?'disabled':''} class="${g.has(x)?(word.some(c=>N(c)===x)?'hit':'miss'):''}">${x}</button>`).join('')}</div>
+        <div class="row center"><span class="hint">Le ${esc(nml(turn))} dit le mot entier :</span><button type="button" class="btn ok sm" data-a="wok">✓ Juste</button><button type="button" class="btn bad sm" data-a="wbad">✗ Faux</button></div>`}
+    </div></div>`;
+    $$('[data-l]',el).forEach(b=>b.onclick=()=>guess(b.dataset.l));
+    $$('[data-a]',el).forEach(b=>b.onclick=()=>act(b.dataset.a));
+  }
+  function miss(){wrong++;snd.no();turn=other(turn);if(wrong>=MAX){over=true;winner=null}}
+  function win(s){over=true;winner=s;addPoints(s,door.pts||1,'mot')}
+  function guess(x){if(over||g.has(x))return;g.add(x);
+    if(L().some(c=>N(c)===x)){snd.hit();if(solved()){win(turn)}}else miss();render()}
+  function act(a){
+    if(a==='wok')win(turn);else if(a==='wbad')miss();
+    else if(a==='next'){w++;g=new Set();wrong=0;over=false;winner=null;turn=other(turn)}
+    render()}
+  modalKeys=e=>{if(/^[a-z]$/i.test(e.key)&&!e.metaKey&&!e.ctrlKey)guess(e.key.toUpperCase())};
+  render();
+}
+
+/* ── Spiel 4: Karten (Pantomime, Zeichnen, Wer bin ich?, Zungenbrecher) ── */
+function cardsEngine(el,door){
+  const deck=shuffle(door.cards);let i=-1,shown=false,turn=S.opened[cur]?S.opened[cur].by:'mur';
+  el.innerHTML=`<div class="cards"><div class="row center" id="cd-meta"></div><div class="card-big" id="cd-card"></div>
+    <div class="row center" id="cd-ctrl"></div><div id="cd-timer"></div>
+    ${door.help?`<div class="help"><h4>${door.help_title}</h4><ul>${door.help.map(h=>`<li>${h}</li>`).join('')}</ul></div>`:''}</div>`;
+  const tm=timerUI($('#cd-timer',el),door.time||60,door.mode==='twister');
+  function render(){
+    const card=$('#cd-card',el),meta=$('#cd-meta',el),ctrl=$('#cd-ctrl',el);
+    meta.innerHTML=`<span class="pill">Carte ${i+1<1?0:i+1} / ${deck.length}</span>${door.alternate&&i>=0?` <span class="pd-turn ${turn}">Au tour du ${esc(nml(turn))} ${EMO[turn]}</span>`:''}`;
+    card.className='card-big'+(door.mode==='twister'?' twister':'');
+    if(i<0){card.innerHTML='Prêts ? 🎲'}
+    else if(door.mode==='secret'&&!shown){card.classList.add('closed');card.innerHTML=`🙈 La classe ferme les yeux !<small>Seule la personne qui joue regarde la carte.</small>`}
+    else card.innerHTML=esc(deck[i]);
+    let c='';
+    if(i<0)c='<button type="button" class="btn gold" data-c="next">Première carte 🎴</button>';
+    else{if(door.mode==='secret')c+=shown?'<button type="button" class="btn ghost" data-c="hide">🙈 Cacher la carte</button>':'<button type="button" class="btn gold" data-c="show">👀 Montrer la carte</button>';
+      c+=i<deck.length-1?'<button type="button" class="btn" data-c="next">Carte suivante →</button>':'<span class="finished">Plus de cartes ! 🎉</span>'}
+    ctrl.innerHTML=c;$$('[data-c]',ctrl).forEach(b=>b.onclick=()=>act(b.dataset.c));
+  }
+  function act(a){if(a==='show')shown=true;else if(a==='hide')shown=false;else if(a==='next'){if(i>=0&&door.alternate)turn=other(turn);i++;shown=false;tm.reset()}render()}
+  render();
+}
+
+/* ── Spiel 5: Lieder mit Karaoke und Applaudimètre ── */
+function songEngine(el,door){
+  const L=[];(door.lyrics||[]).forEach(st=>st.lines.forEach(t=>L.push({t,head:st.head})));
+  let curL=0,auto=null,secs=door.secs||4;
+  el.innerHTML=`<div class="song">
+    <div class="row"><a class="btn yt" href="${door.yt}" target="_blank" rel="noopener">▶ Karaoké sur YouTube ↗</a>${(door.links||[]).filter(l=>l.url).map(l=>`<a class="btn ghost" href="${l.url}" target="_blank" rel="noopener">${l.icon} ${esc(l.title)} ↗</a>`).join('')}${door.note?`<span class="hint">${door.note}</span>`:''}</div>
+    ${L.length?`<div class="karaoke" id="ka" aria-live="polite"></div>
+      <div class="row center"><button type="button" class="btn ghost" data-k="prev" aria-label="Zeile zurück">◀</button><button type="button" class="btn" data-k="auto">▶ Auto</button><button type="button" class="btn ghost" data-k="next" aria-label="Nächste Zeile">▶▶</button>
+      <label class="speed">Tempo <input type="range" min="2" max="9" step="0.5" value="${secs}" id="ka-s"> <span id="ka-sv">${secs}</span> s / ligne</label></div>
+      <p class="hint center">Mitlesen: → oder Leertaste = nächste Zeile, ← = zurück. „Auto“ blättert im eingestellten Tempo weiter.</p>`:''}
+    ${door.vocab?`<details class="vocab" open><summary>Mots utiles</summary><dl>${door.vocab.map(([f,d])=>`<div><dt>${esc(f)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></details>`:''}
+    <div class="jury"><h4>🏆 Qui chante le plus beau ?</h4>
+      <p class="hint">Jede Seite singt (eine Strophe oder den Refrain). Danach klatscht die ganze Klasse für die Seite – das Applaudimètre misst 5 Sekunden lang. Der Sieg bringt +${door.bonus||3} Punkte (unten). Ohne Mikrofon entscheidet die Jury per Handzeichen.</p>
+      <div id="applause"></div>
+      ${door.finale?'<div class="row center"><button type="button" class="btn gold finale-btn" id="go-finale">🏆 Le grand final : qui gagne le calendrier ?</button></div>':''}</div></div>`;
+  applauseUI($('#applause',el),door.bonus||3);
+  if(door.finale)$('#go-finale',el).onclick=finale;
+  if(!L.length)return;
+  const ka=$('#ka',el),ab=$('[data-k=auto]',el);
+  function show(){const c=L[curL];
+    ka.innerHTML=`<div class="ka-head">${esc(c.head)}</div><div class="ka-line prev">${curL>0?esc(L[curL-1].t):'&nbsp;'}</div>
+      <div class="ka-line cur ${auto?'sweep':''}" style="--dur:${secs}s">${esc(c.t)}</div>
+      ${[1,2].map(k=>`<div class="ka-line nxt">${L[curL+k]?esc(L[curL+k].t):'&nbsp;'}</div>`).join('')}
+      <div class="ka-prog"><span style="width:${(curL+1)/L.length*100}%"></span></div>`}
+  const step=d=>{curL=Math.min(L.length-1,Math.max(0,curL+d));show();if(auto&&curL===L.length-1)setTimeout(stopAuto,secs*1000)};
+  function stopAuto(){clearInterval(auto);auto=null;ab.textContent='▶ Auto';show()}
+  function startAuto(){if(curL===L.length-1)curL=0;auto=setInterval(()=>step(1),secs*1000);ab.textContent='⏸ Stop';show()}
+  ab.onclick=()=>auto?stopAuto():startAuto();
+  $('[data-k=prev]',el).onclick=()=>step(-1);$('[data-k=next]',el).onclick=()=>step(1);
+  $('#ka-s',el).oninput=e=>{secs=+e.target.value;$('#ka-sv',el).textContent=secs;if(auto){clearInterval(auto);auto=setInterval(()=>step(1),secs*1000);show()}};
+  modalKeys=e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();step(1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}};
+  cleanup.push(()=>clearInterval(auto));show();
+}
+function applauseUI(box,bonus){
+  if(D.opts&&D.opts.nomic){box.innerHTML=`<p class="ap-res">✋ La classe vote à main levée : qui a chanté le plus beau ?</p><div class="row center">${SIDES.map(s=>`<button type="button" class="btn ${s}" data-jury="${s}">+${bonus} pour le ${esc(nml(s))}</button>`).join('')}</div>`;
+    $$('[data-jury]',box).forEach(b=>b.onclick=()=>{addPoints(b.dataset.jury,bonus,'chanson');$$('[data-jury]',box).forEach(x=>x.disabled=true)});return}
+  const res={mur:null,fen:null};let busy=false;
+  box.innerHTML=`<div class="ap">${SIDES.map(s=>`<div class="ap-col ${s}"><div class="ap-meter"><span id="apm-${s}"></span></div><div class="ap-val" id="apv-${s}">–</div>
+    <button type="button" class="btn ${s} sm" data-ap="${s}">🎤 Applaudissements pour le ${esc(nml(s))}</button></div>`).join('')}</div><p class="ap-res" id="ap-res"></p>`;
+  const msg=t=>$('#ap-res',box).innerHTML=t;
+  $$('[data-ap]',box).forEach(b=>b.onclick=()=>measure(b.dataset.ap));
+  async function measure(s){
+    if(busy)return;
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg('Kein Mikrofon verfügbar – die Jury entscheidet per Handzeichen. ✋');return}
+    let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+    catch(e){msg('Mikrofon nicht erlaubt – die Jury entscheidet per Handzeichen. ✋ (In Moodle: SCORM im neuen Fenster öffnen.)');return}
+    busy=true;$$('[data-ap]',box).forEach(b=>b.disabled=true);
+    const C=window.AudioContext||window.webkitAudioContext,ctx=new C(),an=ctx.createAnalyser();an.fftSize=2048;ctx.createMediaStreamSource(stream).connect(an);
+    const buf=new Float32Array(an.fftSize),bar=$('#apm-'+s,box),val=$('#apv-'+s,box);let sum=0,n=0,peak=0;const t0=performance.now();
+    const stopAll=()=>{stream.getTracks().forEach(t=>t.stop());ctx.close()};cleanup.push(stopAll);
+    await new Promise(done=>{(function loop(){
+      an.getFloatTimeDomainData(buf);let r=0;for(const x of buf)r+=x*x;r=Math.sqrt(r/buf.length);
+      const lvl=Math.max(0,Math.min(100,(20*Math.log10(r+1e-9)+60)/55*100));sum+=lvl;n++;peak=Math.max(peak,lvl);
+      bar.style.width=lvl+'%';const left=Math.ceil(5-(performance.now()-t0)/1000);val.textContent=left>0?`… ${left}`:'';
+      if(performance.now()-t0<5000)requestAnimationFrame(loop);else done()})()});
+    stopAll();res[s]=Math.round(sum/n*.6+peak*.4);bar.style.width=res[s]+'%';val.textContent=res[s];
+    busy=false;$$('[data-ap]',box).forEach(b=>b.disabled=false);
+    if(res.mur!=null&&res.fen!=null){
+      if(res.mur===res.fen)msg('Égalité ! 🤝 Beide Seiten bekommen die Punkte.');
+      else{const w=res.mur>res.fen?'mur':'fen';msg(`${EMO[w]} Le ${esc(nml(w))} a gagné ! <button type="button" class="btn ${w} sm" id="ap-give">+${bonus} pour le ${esc(nml(w))}</button>`);
+        $('#ap-give',box).onclick=e=>{addPoints(w,bonus,'chanson');e.target.disabled=true}}
+    }else msg(`Jetzt die andere Seite messen! 👏`);
+  }
+}
+
+/* ── Spiel 6: Online-Spiele und Schreibaufgabe ── */
+function onlineEngine(el,door){
+  el.innerHTML=`${door.links.map(l=>l.url?`<a class="linkcard" href="${l.url}" target="_blank" rel="noopener"><span class="lc-ic">${l.icon}</span><span><b>${esc(l.title)}</b><small>${l.desc}</small></span><span class="lc-go">↗</span></a>`:`<div class="linkcard"><span class="lc-ic">${l.icon}</span><span><b>${esc(l.title)}</b><small>${l.desc}</small></span></div>`).join('')}
+    <div class="two">${door.rules?`<div class="help"><h4>Règles du jeu</h4><ul style="columns:1">${door.rules.map(r=>`<li>${r}</li>`).join('')}</ul></div>`:''}
+    ${door.phrases?`<div class="help"><h4>${door.phrases_title}</h4><ul style="columns:1">${door.phrases.map(r=>`<li>${r}</li>`).join('')}</ul></div>`:''}</div>
+    ${door.time?'<div class="row center"><span class="hint">Zeit:</span><span id="on-timer"></span></div>':''}`;
+  if(door.time)timerUI($('#on-timer',el),door.time);
+}
+function letterEngine(el,door){
+  el.innerHTML=`<div class="two"><div class="help"><h4>Ta lettre</h4><ul style="columns:1">${door.starters.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+    <div class="help"><h4>Mots utiles</h4><ul>${door.words.map(r=>`<li>${r}</li>`).join('')}</ul></div></div>
+    <div class="help"><h4>Wer gewinnt?</h4><ul style="columns:1">${door.rules.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+    <div class="row center"><span class="hint">Schreibzeit:</span><span id="lt-timer"></span></div>`;
+  timerUI($('#lt-timer',el),door.time||480);
+}
+const ENGINES={buzz:buzzEngine,memory:memoryEngine,pendu:penduEngine,cards:cardsEngine,song:songEngine,online:onlineEngine,letter:letterEngine};
+
+/* ── Finale & Konfetti ── */
+function finale(){
+  const f=$('#finale');f.hidden=false;f.innerHTML='<div class="fi-box"><p class="fi-k">Et le gagnant est…</p><div class="fi-drum">🥁</div></div>';snd.drum(3);
+  setTimeout(()=>{const m=S.scores.mur,n=S.scores.fen,w=m===n?null:m>n?'mur':'fen';
+    f.innerHTML=`<div class="fi-box"><p class="fi-k">${w?'Et le gagnant est…':'Incroyable…'}</p><h2>${w?`${EMO[w]} le ${esc(nml(w))} !`:'Égalité ! Tout le monde a gagné ! 🤝'}</h2>
+      <p class="fi-sc">${EMO.mur} ${m} : ${n} ${EMO.fen}</p><p class="fi-j">Joyeux Noël et bonnes vacances ! 🎄✨</p><button type="button" class="btn gold" id="fi-x">Fermer</button></div>`;
+    snd.fanfare();confetti();$('#fi-x').onclick=()=>{f.hidden=true};$('#fi-x').focus()},3000);
+}
+function confetti(){
+  const c=$('#confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const cols=['#d6a640','#a8222a','#1d5a3c','#f6eedc','#2f84c6','#c2502b'];
+  const P=Array.from({length:180},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.6,vx:-1.5+Math.random()*3,vy:2+Math.random()*3,r:Math.random()*6.28,vr:-.2+Math.random()*.4,s:6+Math.random()*7,c:cols[Math.random()*cols.length|0]}));
+  const t0=performance.now();(function f(t){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
+    if(t-t0<6000)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})(t0);
+}
+
+/* ── Schnee ── */
+(function(){const c=$('#snow'),x=c.getContext('2d');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let F=[];
+  function size(){c.width=innerWidth;c.height=innerHeight;F=Array.from({length:Math.min(140,innerWidth/9|0)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:.8+Math.random()*2.6,v:.3+Math.random()*1,w:Math.random()*6.28}))}
+  size();addEventListener('resize',size);
+  (function f(){x.clearRect(0,0,c.width,c.height);x.fillStyle='rgba(255,255,255,.8)';
+    F.forEach(p=>{p.y+=p.v;p.w+=.01;p.x+=Math.sin(p.w)*.4;if(p.y>c.height+5){p.y=-5;p.x=Math.random()*c.width}x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill()});
+    requestAnimationFrame(f)})();})();
+
+/* ── Lehrkraft-Fenster ── */
+function openProf(){
+  const b=$('#p-body');
+  b.innerHTML=`<fieldset><legend>Türchen</legend>
+      <label><input type="checkbox" id="p-prof" ${S.prof?'checked':''}> Mode prof: alle Türchen lassen sich öffnen (zum Nachholen oder Ausprobieren)</label>
+      <label>Datum simulieren: <input type="date" id="p-sim" value="${S.sim}"> <button type="button" class="btn ghost sm" id="p-sim0">heute</button></label>
+      <p class="hint">Normal: Türchen n öffnet sich ab dem n. Dezember; verpasste Türchen bleiben offen (Wochenende, Ferien).</p>
+      <label>Türchen wieder schließen: Nr. <input type="number" id="p-door" min="1" max="24" style="width:5em"> <button type="button" class="btn ghost sm" id="p-close1">schließen</button></label></fieldset>
+    <fieldset><legend>Seiten</legend>
+      <label>Name 1 (🧱): <input type="text" id="p-n1" value="${esc(nm('mur'))}"></label>
+      <label>Name 2 (🪟): <input type="text" id="p-n2" value="${esc(nm('fen'))}"></label>
+      <label>Nächstes Türchen öffnet: <select id="p-next"><option value="mur" ${S.next==='mur'?'selected':''}>${esc(nm('mur'))}</option><option value="fen" ${S.next==='fen'?'selected':''}>${esc(nm('fen'))}</option></select></label></fieldset>
+    <fieldset><legend>Punkte</legend>
+      <label>${EMO.mur} <input type="number" id="p-s1" value="${S.scores.mur}" style="width:6em"> &nbsp; ${EMO.fen} <input type="number" id="p-s2" value="${S.scores.fen}" style="width:6em"> <button type="button" class="btn sm" id="p-sset">übernehmen</button></label>
+      <ol class="log">${S.log.slice(-40).reverse().map(l=>`<li>${new Date(l.t).toLocaleDateString('de-DE')} · Tür ${l.n??'–'} · ${EMO[l.s]} ${l.p>0?'+':''}${l.p}</li>`).join('')||'<li>noch keine Punkte</li>'}</ol></fieldset>
+    <fieldset><legend>Zurücksetzen</legend><div class="row"><button type="button" class="btn bad sm" id="p-r1">Punkte auf 0</button><button type="button" class="btn bad sm" id="p-r2">Alles zurücksetzen (Punkte + Türchen)</button></div></fieldset>`;
+  $('#p-prof').onchange=e=>{S.prof=e.target.checked;save();refresh()};
+  $('#p-sim').onchange=e=>{S.sim=e.target.value;save();refresh()};
+  $('#p-sim0').onclick=()=>{S.sim='';$('#p-sim').value='';save();refresh()};
+  $('#p-close1').onclick=()=>{const n=+$('#p-door').value;if(n>=1&&n<=24){delete S.opened[n];delete S.done[n];save();refresh();toast(`Türchen ${n} ist wieder zu.`)}};
+  $('#p-n1').onchange=e=>{S.names.mur=e.target.value.trim()||'Côté mur';save();refresh()};
+  $('#p-n2').onchange=e=>{S.names.fen=e.target.value.trim()||'Côté fenêtre';save();refresh()};
+  $('#p-next').onchange=e=>{S.next=e.target.value;save();refresh()};
+  $('#p-sset').onclick=()=>{S.scores.mur=Math.max(0,+$('#p-s1').value||0);S.scores.fen=Math.max(0,+$('#p-s2').value||0);save();refresh();toast('Punkte übernommen.')};
+  const twice=(btn,fn)=>{btn.onclick=()=>{if(btn.dataset.sure==='1'){fn();return}btn.dataset.sure='1';const t=btn.textContent;btn.textContent='Sicher? Nochmal klicken';setTimeout(()=>{btn.dataset.sure='';btn.textContent=t},3500)}};
+  twice($('#p-r1'),()=>{S.scores={mur:0,fen:0};S.log=[];save();refresh();openProf();toast('Punkte auf 0 gesetzt.')});
+  twice($('#p-r2'),()=>{const k={prof:S.prof,sound:S.sound,names:S.names};S=Object.assign(defaults(),k);save();refresh();openProf();toast('Alles zurückgesetzt.')});
+  $('#prof').hidden=false;document.body.classList.add('noscroll');$('#p-close').focus();
+}
+function closeProf(){$('#prof').hidden=true;if($('#modal').hidden)document.body.classList.remove('noscroll')}
+function refresh(){renderScores();renderBanner();renderDoors()}
+
+/* ── Start ── */
+$('#m-close').onclick=closeModal;$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+$('#p-close').onclick=closeProf;$('#prof').onclick=e=>{if(e.target.id==='prof')closeProf()};
+$('#btn-prof').onclick=openProf;
+const sb=()=>{$('#btn-sound').textContent=S.sound?'🔔 Son : oui':'🔕 Son : non'};sb();
+$('#btn-sound').onclick=()=>{S.sound=!S.sound;save();sb()};
+$('#btn-full').onclick=()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen();else if(d.documentElement.requestFullscreen)d.documentElement.requestFullscreen().catch(()=>{})};
+document.addEventListener('keydown',e=>{
+  if(e.target.matches&&e.target.matches('input,textarea,select'))return;
+  if(!$('#prof').hidden){if(e.key==='Escape')closeProf();return}
+  if(!$('#finale').hidden){if(e.key==='Escape')$('#finale').hidden=true;return}
+  if($('#modal').hidden)return;
+  if(e.key==='Escape'){closeModal();return}
+  if(e.target.closest&&e.target.closest('button,a')&&(e.key===' '||e.key==='Enter'))return;
+  if(modalKeys)modalKeys(e);
+});
+refresh();
+</script>
+</body>
+</html>

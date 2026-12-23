@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Üben nach der DS N°1</title>
+<meta name="description" content="Französisch 10a: Übungsmodule zu den Förderhinweisen der Klassenarbeit N°1 – mit persönlichen Pflichtaufgaben per Code.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#eef2fb; --surface:#ffffff; --surface2:#e3eaf8; --ink:#141f47; --muted:#56618a; --line:#cfd9ef;
+  --primary:#233c8e; --on-primary:#ffffff; --red:#d91e2b; --on-red:#ffffff; --sky:#7fa6de; --sky-soft:#e6eefb;
+  --ok:#dcf3e4; --ok-ink:#17693a; --bad:#fde1e3; --bad-ink:#b0182a; --near:#fff1cc; --near-ink:#8a5a00;
+  --shadow:0 4px 16px rgba(35,60,142,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0d1430; --surface:#161f45; --surface2:#1f2a58; --ink:#edf1ff; --muted:#aab5da; --line:#2d3a70;
+    --primary:#9db8ff; --on-primary:#0d1430; --red:#ff5b66; --on-red:#1a0508; --sky:#6f93d0; --sky-soft:#1c2a55;
+    --ok:#143a26; --ok-ink:#7fe0a5; --bad:#471a20; --bad-ink:#ff9ca5; --near:#3d3014; --near-ink:#ffd27a;
+    --shadow:0 4px 16px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0d1430; --surface:#161f45; --surface2:#1f2a58; --ink:#edf1ff; --muted:#aab5da; --line:#2d3a70;
+  --primary:#9db8ff; --on-primary:#0d1430; --red:#ff5b66; --on-red:#1a0508; --sky:#6f93d0; --sky-soft:#1c2a55;
+  --ok:#143a26; --ok-ink:#7fe0a5; --bad:#471a20; --bad-ink:#ff9ca5; --near:#3d3014; --near-ink:#ffd27a;
+  --shadow:0 4px 16px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+h1,h2,h3{font-family:"Baloo 2","Nunito",system-ui,sans-serif;text-wrap:balance}
+a{color:var(--primary)}
+.wrap{max-width:1000px;margin:auto;padding-inline:16px}
+header.top{padding-block:1.2rem .4rem}
+.eyebrow{margin:0;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800}
+h1{margin:.1rem 0 .2rem;font-size:clamp(1.7rem,4.4vw,2.5rem);line-height:1.1;color:var(--primary);font-weight:800}
+.sub{margin:0;color:var(--muted);max-width:62ch}
+main{padding-bottom:3rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.15rem 1.25rem;margin:1rem 0;box-shadow:var(--shadow)}
+h2{margin:.1rem 0 .5rem;font-size:1.55rem;line-height:1.15;color:var(--primary);font-weight:800}
+h3{margin:1rem 0 .4rem;font-size:1.15rem}
+.muted{color:var(--muted)}.small{font-size:.9rem}
+.btn{display:inline-block;border:0;border-radius:999px;padding:.55rem 1.05rem;background:var(--primary);color:var(--on-primary);font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
+.btn.ghost{background:var(--surface2);color:var(--ink)}
+.btn.small{padding:.35rem .8rem;font-size:.9rem}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+input.txt{font:inherit;padding:.5rem .7rem;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-width:0}
+input.txt.ok{border-color:var(--ok-ink);background:var(--ok)}
+input.txt.bad{border-color:var(--bad-ink);background:var(--bad)}
+.codein{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;width:13rem}
+.notice{background:var(--sky-soft);border-left:5px solid var(--sky);padding:.75rem 1rem;border-radius:8px;margin:.8rem 0}
+.goal{background:var(--ok);color:var(--ok-ink);border-radius:12px;padding:.9rem 1rem;margin:.8rem 0;font-weight:700}
+.goal .done{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.5rem;letter-spacing:.1em;display:block;margin-top:.2rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem;margin-top:.6rem}
+.tile{text-align:left;border:2px solid var(--line);border-radius:14px;background:var(--surface);padding:.75rem .85rem;cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;gap:.35rem}
+.tile:hover{border-color:var(--primary)}
+.tile b{font-size:1.02rem;line-height:1.25}
+.tile .tag{align-self:flex-start;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:.08rem .45rem;background:var(--surface2);color:var(--muted)}
+.tile.pflicht{border-color:var(--red)}
+.tile.pflicht .tag{background:var(--red);color:var(--on-red)}
+.tile.empf .tag{background:var(--sky);color:#0d1430}
+.tile.fertig{border-color:var(--ok-ink)}
+.bar{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--primary)}
+.tile.fertig .bar i{background:var(--ok-ink)}
+.rule{background:var(--sky-soft);border-radius:12px;padding:.8rem 1rem;margin:.5rem 0 1rem}
+.rule p{margin:.35rem 0}
+.rule ul{margin:.3rem 0;padding-left:1.2rem}
+.rule table{border-collapse:collapse;margin:.4rem 0}
+.rule td,.rule th{border:1px solid var(--line);padding:.25rem .55rem;text-align:left}
+.fr{font-style:italic}
+.item{border-top:1px solid var(--line);padding:.85rem 0}
+.item:first-of-type{border-top:0}
+.item .q{margin:0 0 .45rem}
+.item .num{display:inline-block;min-width:1.7rem;height:1.7rem;border-radius:50%;background:var(--surface2);text-align:center;font-weight:800;margin-right:.4rem;font-size:.85rem;line-height:1.7rem}
+.item.solved .num{background:var(--ok-ink);color:var(--surface)}
+.item input.txt{flex:1 1 240px}
+.fb{margin-top:.35rem;font-weight:700;min-height:1.2em}
+.fb.ok{color:var(--ok-ink)}.fb.bad{color:var(--bad-ink)}.fb.warn{color:var(--near-ink)}
+.opts{display:flex;flex-wrap:wrap;gap:.4rem}
+.opt{border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:.45rem .8rem;font:inherit;cursor:pointer;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--primary)}
+.opt.bad{background:var(--bad);border-color:var(--bad-ink);color:var(--bad-ink)}
+.opt.ok{background:var(--ok);border-color:var(--ok-ink);color:var(--ok-ink)}
+.tilesrc,.tiledst{display:flex;flex-wrap:wrap;gap:.35rem;min-height:2.6rem;padding:.35rem;border-radius:10px}
+.tiledst{background:var(--surface2);border:2px dashed var(--line)}
+.wt{border:2px solid var(--primary);background:var(--surface);color:var(--ink);border-radius:8px;padding:.3rem .6rem;font:inherit;cursor:pointer}
+.accents{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.35rem}
+.accents button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:6px;min-width:2rem;padding:.15rem .4rem;font:inherit;font-weight:700;cursor:pointer}
+.modhead{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.pill{font-weight:800;border-radius:99px;padding:.2rem .7rem;background:var(--surface2)}
+.pill.ok{background:var(--ok);color:var(--ok-ink)}
+.words3 .w{display:grid;grid-template-columns:7rem repeat(3,minmax(0,1fr));gap:.4rem;align-items:center;margin:.4rem 0}
+.words3 .w b{font-size:1.05rem}
+@media (max-width:560px){.words3 .w{grid-template-columns:1fr 1fr 1fr}.words3 .w b{grid-column:1/-1}.card{padding:1rem .9rem}}
+footer{color:var(--muted);font-size:.85rem;padding-bottom:2rem}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <p class="eyebrow">Französisch 10a · Förderung nach der DS N°1</p>
+  <h1>Üben nach der Klassenarbeit</h1>
+  <p class="sub">Übe genau das, was in deiner Klassenarbeit noch nicht ganz geklappt hat. Jede Aufgabe kontrolliert sich selbst.</p>
+</header>
+<main class="wrap" id="app"></main>
+<footer class="wrap" id="foot">Dein Fortschritt wird nur in diesem Browser gespeichert. Am besten übst du immer auf demselben Gerät.</footer>
+
+<script>
+"use strict";
+/* =========================================================
+   Module – die Reihenfolge NICHT ändern (Freischaltcodes!)
+   ========================================================= */
+const MODS=[
+{id:'cond_regulier',title:'conditionnel: regelmäßige Verben',
+ rule:`<p><b>conditionnel présent = Infinitiv + Endungen des imparfait</b></p>
+ <table><tr><td class="fr">je parler<b>ais</b></td><td class="fr">nous parler<b>ions</b></td></tr>
+ <tr><td class="fr">tu parler<b>ais</b></td><td class="fr">vous parler<b>iez</b></td></tr>
+ <tr><td class="fr">il/elle/on parler<b>ait</b></td><td class="fr">ils/elles parler<b>aient</b></td></tr></table>
+ <p>Bei Verben auf <b>-re</b> fällt das <b>-e</b> weg: <span class="fr">prendre → je prendrais, plaire → ça plairait.</span></p>
+ <p>Verben auf <b>-ir</b> behalten das <b>r</b>: <span class="fr">choisir → je choisirais, ouvrir → nous ouvririons.</span></p>
+ <p>Achtung: <span class="fr">je parlerai</span> (futur) – <span class="fr">je parlerais</span> (conditionnel) – <span class="fr">je parlais</span> (imparfait).</p>`,
+ items:[
+  {t:'fill',q:'J’___ bien travailler dans un hôpital. (aimer)',a:['aimerais']},
+  {t:'fill',q:'Tu ___ à la conseillère d’orientation ? (parler)',a:['parlerais']},
+  {t:'fill',q:'Ce métier me ___ beaucoup. (plaire)',a:['plairait']},
+  {t:'fill',q:'Nous ___ un stage ensemble. (chercher)',a:['chercherions']},
+  {t:'fill',q:'Vous ___ le train de huit heures ? (prendre)',a:['prendriez']},
+  {t:'fill',q:'Ils ___ beaucoup d’argent. (gagner)',a:['gagneraient']},
+  {t:'fill',q:'Léna ___ sa formation à Lyon. (finir)',a:['finirait']},
+  {t:'fill',q:'On ___ une boutique ensemble. (ouvrir)',a:['ouvrirait']},
+  {t:'fill',q:'Je ___ un métier créatif. (choisir)',a:['choisirais']},
+  {t:'fill',q:'Mes parents t’___ à trouver une entreprise. (aider)',a:['aideraient']},
+  {t:'mc',q:'Welche Form ist conditionnel présent?',o:['je travaillerais','je travaillerai','je travaillais'],c:0,why:'-rais = conditionnel, -rai = futur, -ais ohne r = imparfait.'},
+  {t:'order',q:'Wir würden gern im Ausland arbeiten.',w:['Nous','aimerions','travailler','à','l’étranger.']}
+ ]},
+{id:'cond_stamm',title:'conditionnel: unregelmäßige Stämme',
+ rule:`<p>Die unregelmäßigen Verben haben denselben Stamm wie im <b>futur simple</b>. Die Endungen bleiben gleich (<span class="fr">-ais, -ais, -ait, -ions, -iez, -aient</span>).</p>
+ <table><tr><td class="fr">être → <b>ser</b>ais</td><td class="fr">avoir → <b>aur</b>ais</td><td class="fr">aller → <b>ir</b>ais</td></tr>
+ <tr><td class="fr">faire → <b>fer</b>ais</td><td class="fr">pouvoir → <b>pourr</b>ais</td><td class="fr">vouloir → <b>voudr</b>ais</td></tr>
+ <tr><td class="fr">devoir → <b>devr</b>ais</td><td class="fr">venir → <b>viendr</b>ais</td><td class="fr">devenir → <b>deviendr</b>ais</td></tr>
+ <tr><td class="fr">voir → <b>verr</b>ais</td><td class="fr">savoir → <b>saur</b>ais</td><td class="fr">envoyer → <b>enverr</b>ais</td></tr>
+ <tr><td class="fr" colspan="3">il faut → il <b>faudr</b>ait</td></tr></table>
+ <p>Tipp: Lerne die Stämme mit einer Lernkarte – vorne der Infinitiv, hinten <span class="fr">je …rais</span>.</p>`,
+ items:[
+  {t:'fill',q:'Si j’avais le temps, je ___ du sport tous les jours. (faire)',a:['ferais']},
+  {t:'fill',q:'Tu ___ venir avec moi samedi ? (pouvoir)',a:['pourrais']},
+  {t:'fill',q:'Nous ___ très contents. (être)',a:['serions']},
+  {t:'fill',q:'Avec ce métier, ils ___ plus de vacances. (avoir)',a:['auraient']},
+  {t:'fill',q:'Je ___ devenir médecin. (vouloir)',a:['voudrais']},
+  {t:'fill',q:'Vous ___ au Canada avec nous ? (aller)',a:['iriez']},
+  {t:'fill',q:'Zoé ___ animatrice. (devenir)',a:['deviendrait']},
+  {t:'fill',q:'Il ___ que tu fasses des progrès en anglais. (il faut)',a:['faudrait']},
+  {t:'fill',q:'Tu ___ faire un stage. (devoir)',a:['devrais']},
+  {t:'fill',q:'Du balcon, on ___ la mer. (voir)',a:['verrait']},
+  {t:'fill',q:'Je ne ___ pas quoi dire. (savoir)',a:['saurais']},
+  {t:'fill',q:'Mes cousins ___ nous voir en été. (venir)',a:['viendraient']}
+ ]},
+{id:'cond_ortho',title:'conditionnel: Besonderheiten der Schreibung',strict:true,
+ rule:`<p>Verben mit Besonderheiten im Präsens behalten sie auch im conditionnel – und zwar in <b>allen</b> Personen:</p>
+ <table><tr><td class="fr">acheter</td><td class="fr">j’ach<b>è</b>terais, nous ach<b>è</b>terions</td></tr>
+ <tr><td class="fr">se lever</td><td class="fr">je me l<b>è</b>verais</td></tr>
+ <tr><td class="fr">appeler</td><td class="fr">j’appe<b>ll</b>erais, nous appe<b>ll</b>erions</td></tr>
+ <tr><td class="fr">jeter</td><td class="fr">je je<b>tt</b>erais</td></tr>
+ <tr><td class="fr">essayer / payer</td><td class="fr">j’essa<b>i</b>erais, je pa<b>i</b>erais (auch: j’essayerais, je payerais)</td></tr>
+ <tr><td class="fr">nettoyer</td><td class="fr">je netto<b>i</b>erais</td></tr>
+ <tr><td class="fr">envoyer</td><td class="fr">j’<b>enverr</b>ais (unregelmäßig)</td></tr></table>
+ <p>Hier zählen Akzente und Doppelbuchstaben – ohne sie ist die Form falsch.</p>`,
+ items:[
+  {t:'fill',q:'J’___ un nouveau vélo. (acheter)',a:['achèterais']},
+  {t:'fill',q:'Nous ___ notre salon de thé « Chez Léna ». (appeler)',a:['appellerions']},
+  {t:'fill',q:'Tu ___ de trouver un stage. (essayer)',a:['essaierais','essayerais']},
+  {t:'fill',q:'Elle ___ à six heures. (se lever)',a:['se lèverait']},
+  {t:'fill',q:'Je t’___ un message ce soir. (envoyer)',a:['enverrais']},
+  {t:'fill',q:'Vous ___ le repas ? (payer)',a:['paieriez','payeriez']},
+  {t:'fill',q:'Ils ___ une vieille maison. (acheter)',a:['achèteraient']},
+  {t:'fill',q:'Mon père ___ tout de suite ses collègues. (appeler)',a:['appellerait']},
+  {t:'fill',q:'Je ___ ma chambre tous les jours. (nettoyer)',a:['nettoierais']},
+  {t:'fill',q:'Tu ne ___ pas tes vieux livres ? (jeter)',a:['jetterais']}
+ ]},
+{id:'imparfait',title:'Das imparfait bilden',
+ rule:`<p>Im si-Satz brauchst du das <b>imparfait</b>. So bildest du es:</p>
+ <p><b>nous-Form im Präsens ohne -ons + -ais, -ais, -ait, -ions, -iez, -aient</b></p>
+ <table><tr><td class="fr">nous av<s>ons</s> → j’av<b>ais</b></td><td class="fr">nous pouv<s>ons</s> → je pouv<b>ais</b></td></tr>
+ <tr><td class="fr">nous fais<s>ons</s> → il fais<b>ait</b></td><td class="fr">nous finiss<s>ons</s> → elle finiss<b>ait</b></td></tr>
+ <tr><td class="fr">nous pren<s>ons</s> → je pren<b>ais</b></td><td class="fr">nous sav<s>ons</s> → vous sav<b>iez</b></td></tr></table>
+ <p>Einzige Ausnahme: <b>être → ét-</b>: <span class="fr">j’étais, nous étions</span>. · <span class="fr">il pleut → il pleuvait</span></p>
+ <p>Verwechsle nicht: <span class="fr">nous allions</span> (imparfait) – <span class="fr">nous irions</span> (conditionnel).</p>`,
+ items:[
+  {t:'fill',q:'Si j’___ le permis … (avoir)',a:['avais']},
+  {t:'fill',q:'Si tu ___ plus patient … (être)',a:['étais']},
+  {t:'fill',q:'S’il ___ beau … (faire)',a:['faisait']},
+  {t:'fill',q:'Si nous ___ choisir … (pouvoir)',a:['pouvions']},
+  {t:'fill',q:'Si vous ___ parler chinois … (savoir)',a:['saviez']},
+  {t:'fill',q:'Si mes amis ___ en France … (aller)',a:['allaient']},
+  {t:'fill',q:'Si je ___ le bus … (prendre)',a:['prenais']},
+  {t:'fill',q:'Si Léa ___ ses devoirs plus tôt … (finir)',a:['finissait']},
+  {t:'fill',q:'S’il ___ moins … (pleuvoir)',a:['pleuvait']},
+  {t:'fill',q:'Si elles ___ venir … (vouloir)',a:['voulaient']},
+  {t:'mc',q:'Welche Form steht im imparfait?',o:['nous allions','nous irions','nous irons'],c:0},
+  {t:'mc',q:'Welche Form steht im imparfait?',o:['elles faisaient','elles feraient','elles feront'],c:0}
+ ]},
+{id:'si_saetze',title:'si-Sätze: Welche Zeit steht wo?',
+ rule:`<p><b>Si + imparfait</b> – im Hauptsatz das <b>conditionnel présent</b>:</p>
+ <p class="fr">Si j’avais de l’argent, je partirais au Canada.<br>Je partirais au Canada si j’avais de l’argent.</p>
+ <p>Nach <b>si</b> steht <b>nie</b> das conditionnel: <s class="fr">si j’aurais</s> ist falsch.</p>
+ <p>Vor <b>il / ils</b> wird <b>si</b> zu <b>s’</b>: <span class="fr">s’il faisait beau, s’ils venaient</span> (aber: <span class="fr">si elle</span>, <span class="fr">si on</span>).</p>`,
+ items:[
+  {t:'mc',q:'Si j’___ riche, je voyagerais.',o:['étais','serais'],c:0},
+  {t:'mc',q:'Si tu venais, nous ___ au cinéma.',o:['irions','allions'],c:0},
+  {t:'mc',q:'S’il ___ beau, on irait à la plage.',o:['faisait','ferait'],c:0},
+  {t:'mc',q:'Nous serions contents si vous ___ .',o:['veniez','viendriez'],c:0},
+  {t:'fill',q:'Si je ___ un petit boulot, j’achèterais un vélo. (trouver)',a:['trouvais']},
+  {t:'fill',q:'Si Léa avait le temps, elle ___ un stage. (faire)',a:['ferait']},
+  {t:'fill',q:'Si nous ___ plus patients, nous deviendrions éducateurs. (être)',a:['étions']},
+  {t:'fill',q:'Si vous habitiez à Paris, vous ___ souvent au musée. (aller)',a:['iriez']},
+  {t:'fill',q:'Mes parents m’___ si je leur demandais. (aider)',a:['aideraient']},
+  {t:'fill',q:'S’il ___ moins, nous partirions en Bretagne. (pleuvoir)',a:['pleuvait']},
+  {t:'mc',q:'Welcher Satz ist richtig?',o:['Si j’avais le temps, je lirais plus.','Si j’aurais le temps, je lirais plus.','Si j’avais le temps, je lisais plus.'],c:0,why:'Nach si das imparfait, im Hauptsatz das conditionnel.'},
+  {t:'mc',q:'Welcher Satz ist richtig?',o:['S’il venait, je serais contente.','Si il venait, je serais contente.'],c:0,why:'si + il wird zu s’il.'}
+ ]},
+{id:'si_bauen',title:'si-Sätze selbst bauen',
+ rule:`<p>Baue den si-Satz in drei Schritten:</p>
+ <ol><li><b>Si</b> + Subjekt + Verb im <b>imparfait</b></li><li>Komma</li><li>Hauptsatz: Subjekt + Verb im <b>conditionnel</b> + Ergänzung</li></ol>
+ <p class="fr">je / avoir / plus de temps – faire du sport → Si j’avais plus de temps, je ferais du sport.</p>
+ <p>Achte auf Pronomen (<span class="fr">nos parents nous aidaient, je m’achèterais</span>) und Verneinung (<span class="fr">si je n’avais pas peur</span>).</p>`,
+ items:[
+  {t:'order',q:'Wenn ich mehr Zeit hätte, würde ich Gitarre spielen.',w:['Si','j’avais','plus','de','temps,','je','jouerais','de','la','guitare.']},
+  {t:'order',q:'Wenn wir in Lyon wohnen würden, würden wir eine Boutique eröffnen.',w:['Si','nous','habitions','à','Lyon,','nous','ouvririons','une','boutique.']},
+  {t:'order',q:'Wenn es schön wäre, würden wir an den Strand gehen.',w:['S’il','faisait','beau,','nous','irions','à','la','plage.']},
+  {t:'order',q:'Wenn du mir helfen würdest, wäre ich froh.',w:['Si','tu','m’aidais,','je','serais','content.']},
+  {t:'order',q:'Wenn ich keine Angst vor Hunden hätte, würde ich den Hund meines Nachbarn hüten.',w:['Si','je','n’avais','pas','peur','des','chiens,','je','garderais','le','chien','de','mon','voisin.']},
+  {t:'fill',q:'Schreibe den ganzen Satz: Tim : je – être – plus patient / je – devenir – éducateur',a:["si j'étais plus patient, je deviendrais éducateur","je deviendrais éducateur si j'étais plus patient"]},
+  {t:'fill',q:'Schreibe den ganzen Satz: Sara : je – trouver – un petit boulot / je – s’acheter – un vélo',a:["si je trouvais un petit boulot, je m'achèterais un vélo","je m'achèterais un vélo si je trouvais un petit boulot"]},
+  {t:'fill',q:'Schreibe den ganzen Satz: Karim et Lou : nous – avoir – le permis / nous – partir – en Espagne',a:['si nous avions le permis, nous partirions en espagne','nous partirions en espagne si nous avions le permis']},
+  {t:'fill',q:'Schreibe den ganzen Satz: Inès : mes parents – m’aider / je – ouvrir – un café',a:["si mes parents m'aidaient, j'ouvrirais un café","j'ouvrirais un café si mes parents m'aidaient"]},
+  {t:'fill',q:'Schreibe den ganzen Satz: Noah : il – faire – beau / nous – aller – au lac',a:["s'il faisait beau, nous irions au lac","nous irions au lac s'il faisait beau"]}
+ ]},
+{id:'negation',title:'Die Verneinung richtig stellen',
+ rule:`<p><b>ne … pas</b> umschließt das <b>konjugierte Verb</b>:</p>
+ <p class="fr">Je ne partirais pas. · Si je n’avais pas peur, … · Nous n’irions pas à Lyon.</p>
+ <p>Ein Pronomen vor dem Verb gehört mit in die „Klammer“: <span class="fr">Je ne m’achèterais pas de voiture. · Elle ne te dirait pas tout.</span></p>
+ <p>Vor einem <b>Infinitiv</b> stehen <b>ne pas</b> zusammen: <span class="fr">Je préfère ne pas travailler le dimanche.</span></p>
+ <p>Vor Vokal wird <b>ne</b> zu <b>n’</b>: <span class="fr">je n’aurais pas, tu n’irais pas.</span></p>`,
+ items:[
+  {t:'fill',q:'Je partirais en vacances. → Je ___ en vacances.',a:['ne partirais pas']},
+  {t:'fill',q:'Si j’avais peur … → Si je ___ peur …',a:["n'avais pas"]},
+  {t:'fill',q:'Nous irions à Lyon. → Nous ___ à Lyon.',a:["n'irions pas"]},
+  {t:'fill',q:'Tu serais stressé. → Tu ___ stressé.',a:['ne serais pas']},
+  {t:'fill',q:'Il s’occuperait des clients. → Il ___ des clients.',a:["ne s'occuperait pas"]},
+  {t:'fill',q:'Je m’achèterais une voiture. → Je ___ de voiture.',a:["ne m'achèterais pas"]},
+  {t:'fill',q:'Ta tante te dirait tout. → Ta tante ___ tout.',a:['ne te dirait pas']},
+  {t:'fill',q:'J’aimerais travailler le week-end. → Je ___ travailler le week-end.',a:["n'aimerais pas"]},
+  {t:'fill',q:'Inès préfère ___ dans un bureau. (ne pas – travailler)',a:['ne pas travailler']},
+  {t:'fill',q:'S’ils avaient le temps … → S’ils ___ le temps …',a:["n'avaient pas"]},
+  {t:'order',q:'Wenn ich keine Angst vor Blut hätte, würde ich Krankenpfleger werden.',w:['Si','je','n’avais','pas','peur','du','sang,','je','deviendrais','infirmier.']},
+  {t:'order',q:'Wir würden nicht in den Süden fahren.',w:['Nous','ne','partirions','pas','dans','le','sud.']}
+ ]},
+{id:'subjonctif',title:'Den subjonctif bilden',
+ rule:`<p>Der subjonctif steht nach Ausdrücken wie <span class="fr">il faut que, c’est super/important/bien que, je veux que</span>.</p>
+ <p><b>Stamm der 3. Person Plural (ils) im Präsens + -e, -es, -e, -ions, -iez, -ent</b></p>
+ <table><tr><td class="fr">ils réfléchiss<s>ent</s></td><td class="fr">que je réfléchiss<b>e</b>, que tu réfléchiss<b>es</b>, qu’il réfléchiss<b>e</b>, qu’ils réfléchiss<b>ent</b></td></tr>
+ <tr><td class="fr">ils écriv<s>ent</s></td><td class="fr">que j’écriv<b>e</b>, qu’elles écriv<b>ent</b></td></tr></table>
+ <p>Bei <b>nous / vous</b> nimmt man den Stamm der nous-Form: <span class="fr">nous prenons → que nous pren<b>ions</b>, que vous ven<b>iez</b>.</span></p>`,
+ items:[
+  {t:'fill',q:'Il faut que je ___ un peu. (réfléchir)',a:['réfléchisse']},
+  {t:'fill',q:'Il faut que tu ___ ta chambre. (ranger)',a:['ranges']},
+  {t:'fill',q:'C’est important qu’il ___ ses devoirs. (finir)',a:['finisse']},
+  {t:'fill',q:'Il faut que nous ___ le bus. (prendre)',a:['prenions']},
+  {t:'fill',q:'Je veux que vous ___ à ma fête. (venir)',a:['veniez']},
+  {t:'fill',q:'C’est super que tu ___ allemand. (parler)',a:['parles']},
+  {t:'fill',q:'Il faut qu’elles ___ une lettre de motivation. (écrire)',a:['écrivent']},
+  {t:'fill',q:'Il faut que j’___ la fenêtre. (ouvrir)',a:['ouvre']},
+  {t:'fill',q:'Il faut qu’on ___ un métier. (choisir)',a:['choisisse']},
+  {t:'fill',q:'C’est bien que vous ___ beaucoup. (lire)',a:['lisiez']},
+  {t:'fill',q:'Il faut qu’ils ___ le conseiller. (attendre)',a:['attendent']}
+ ]},
+{id:'subj_irreg',title:'subjonctif: unregelmäßige Formen',
+ rule:`<p>Diese Formen musst du auswendig lernen:</p>
+ <table><tr><th>être</th><th>avoir</th><th>pouvoir</th><th>faire</th></tr>
+ <tr><td class="fr">que je sois<br>que tu sois<br>qu’il soit<br>que nous soyons<br>que vous soyez<br>qu’ils soient</td>
+ <td class="fr">que j’aie<br>que tu aies<br>qu’il ait<br>que nous ayons<br>que vous ayez<br>qu’ils aient</td>
+ <td class="fr">que je puisse<br>que tu puisses<br>qu’il puisse<br>que nous puissions<br>que vous puissiez<br>qu’ils puissent</td>
+ <td class="fr">que je fasse<br>que tu fasses<br>qu’il fasse<br>que nous fassions<br>que vous fassiez<br>qu’ils fassent</td></tr></table>
+ <p>Außerdem: <span class="fr">aller → que j’aille, que nous allions · savoir → que je sache · vouloir → que je veuille</span></p>`,
+ items:[
+  {t:'fill',q:'C’est super que tu ___ si créatif. (être)',a:['sois']},
+  {t:'fill',q:'Il faut que j’___ du courage. (avoir)',a:['aie']},
+  {t:'fill',q:'Il faut qu’il ___ travailler en équipe. (pouvoir)',a:['puisse']},
+  {t:'fill',q:'Il faut que nous ___ un stage. (faire)',a:['fassions']},
+  {t:'fill',q:'Il faut que tu ___ chez le conseiller d’orientation. (aller)',a:['ailles']},
+  {t:'fill',q:'C’est important que vous ___ patients. (être)',a:['soyez']},
+  {t:'fill',q:'Il faut qu’elle ___ parler anglais. (savoir)',a:['sache']},
+  {t:'fill',q:'Il faut que vous ___ le permis. (avoir)',a:['ayez']},
+  {t:'fill',q:'Il faut qu’ils ___ à l’heure. (être)',a:['soient']},
+  {t:'fill',q:'C’est génial qu’on ___ partir ensemble. (pouvoir)',a:['puisse']}
+ ]},
+{id:'imperatif',title:'Der impératif',
+ rule:`<p>Mit dem impératif forderst du jemanden auf – <b>ohne Subjekt</b>. Es gibt drei Formen: tu, nous, vous.</p>
+ <p class="fr">Écoute ! · Écoutons ! · Écoutez !</p>
+ <p>Bei Verben auf <b>-er</b> (und bei <span class="fr">aller</span>) fällt in der tu-Form das <b>-s</b> weg: <span class="fr">tu expliques → Explique ! · tu vas → Va !</span></p>
+ <p>Pronomen stehen beim bejahten impératif <b>dahinter</b>, mit Bindestrich: <span class="fr">Explique-moi … · Décris-moi … · Dis-moi …</span></p>
+ <p>Unregelmäßig: <span class="fr">être → sois, soyons, soyez · avoir → aie, ayons, ayez</span></p>`,
+ items:[
+  {t:'fill',q:'___-moi ton projet ! (expliquer, tu)',a:['explique','explique-moi']},
+  {t:'fill',q:'___-moi le métier de tes rêves ! (décrire, tu)',a:['décris','décris-moi']},
+  {t:'fill',q:'___-moi la vérité ! (dire, tu)',a:['dis','dis-moi']},
+  {t:'fill',q:'___ patient ! (être, tu)',a:['sois']},
+  {t:'fill',q:'Monsieur, ___ , s’il vous plaît ! (écouter, vous)',a:['écoutez']},
+  {t:'fill',q:'___ un stage ensemble ! (faire, nous)',a:['faisons']},
+  {t:'fill',q:'___ chez la conseillère d’orientation ! (aller, tu)',a:['va']},
+  {t:'fill',q:'N’___ pas peur ! (avoir, tu)',a:['aie']},
+  {t:'fill',q:'___-nous, s’il vous plaît ! (aider, vous)',a:['aidez','aidez-nous']},
+  {t:'fill',q:'___ ta candidature aujourd’hui ! (envoyer, tu)',a:['envoie']},
+  {t:'mc',q:'Welche Form ist richtig?',o:['Raconte-moi ton week-end !','Racontes-moi ton week-end !','Tu racontes-moi ton week-end !'],c:0,why:'Verben auf -er verlieren im impératif (tu) das -s; kein Subjekt.'}
+ ]},
+{id:'modi',title:'Welcher Modus passt?',
+ rule:`<p>Frage dich zuerst: <b>Was will der Satz?</b></p>
+ <table><tr><td><b>présent</b></td><td>Tatsache, jetzt</td><td class="fr">Les BD me plaisent.</td></tr>
+ <tr><td><b>impératif</b></td><td>Aufforderung, ohne Subjekt</td><td class="fr">Explique-moi !</td></tr>
+ <tr><td><b>subjonctif</b></td><td>nach <span class="fr">il faut que, c’est super que, je veux que …</span></td><td class="fr">Il faut que tu sois là.</td></tr>
+ <tr><td><b>conditionnel</b></td><td>Wunsch, höfliche Bitte, Rat, Hauptsatz beim si-Satz</td><td class="fr">J’aimerais … · Tu devrais …</td></tr></table>`,
+ items:[
+  {t:'mc',q:'Il faut que tu ___ demain. (venir)',o:['viennes','viendrais','viens'],c:0},
+  {t:'mc',q:'Si j’étais toi, je ___ un stage. (faire)',o:['ferais','fasse','fais'],c:0},
+  {t:'mc',q:'___-moi ton idée ! (expliquer)',o:['Explique','Expliquerais','Expliques'],c:0},
+  {t:'mc',q:'Les animaux me ___ beaucoup. (plaire – Tatsache)',o:['plaisent','plaise','plairaient'],c:0},
+  {t:'mc',q:'C’est génial que vous ___ là. (être)',o:['soyez','êtes','seriez'],c:0},
+  {t:'mc',q:'___-vous m’aider, s’il vous plaît ? (pouvoir – höfliche Bitte)',o:['Pourriez','Puissiez','Pouviez'],c:0},
+  {t:'fill',q:'J’___ bien travailler avec des enfants. (aimer, conditionnel)',a:['aimerais']},
+  {t:'fill',q:'C’est super que tu ___ si curieuse. (être, subjonctif)',a:['sois']},
+  {t:'fill',q:'___-moi ton plan ! (montrer, impératif)',a:['montre','montre-moi']},
+  {t:'fill',q:'Le dessin me ___ énormément. (plaire, présent)',a:['plaît','plait']},
+  {t:'fill',q:'Il faut que j’___ un CV. (écrire, subjonctif)',a:['écrive']},
+  {t:'fill',q:'Cela t’___ ? (intéresser, conditionnel)',a:['intéresserait']}
+ ]},
+{id:'verbes_irr',title:'Unregelmäßige Verben im Präsens',
+ rule:`<p>Viele Formen im conditionnel, im imparfait und im subjonctif bauen auf dem Präsens auf. Deshalb musst du die unregelmäßigen Verben im Präsens sicher können:</p>
+ <table><tr><th>faire</th><th>dire</th><th>prendre</th><th>venir</th><th>pouvoir</th></tr>
+ <tr><td class="fr">je fais<br>tu fais<br>il fait<br>nous faisons<br>vous faites<br>ils font</td>
+ <td class="fr">je dis<br>tu dis<br>il dit<br>nous disons<br>vous dites<br>ils disent</td>
+ <td class="fr">je prends<br>tu prends<br>il prend<br>nous prenons<br>vous prenez<br>ils prennent</td>
+ <td class="fr">je viens<br>tu viens<br>il vient<br>nous venons<br>vous venez<br>ils viennent</td>
+ <td class="fr">je peux<br>tu peux<br>il peut<br>nous pouvons<br>vous pouvez<br>ils peuvent</td></tr></table>
+ <p>Ebenso: <span class="fr">vouloir (je veux, ils veulent) · devoir (je dois, ils doivent) · voir (nous voyons) · savoir (je sais) · mettre (je mets) · écrire (il écrit) · plaire (ça me plaît)</span></p>`,
+ items:[
+  {t:'fill',q:'Nous ___ un stage en mai. (faire)',a:['faisons']},
+  {t:'fill',q:'Vous ___ toujours la vérité ? (dire)',a:['dites']},
+  {t:'fill',q:'Mes amis ___ le bus. (prendre)',a:['prennent']},
+  {t:'fill',q:'Tu ___ venir avec nous ? (vouloir)',a:['veux']},
+  {t:'fill',q:'Elles ___ choisir leur métier. (pouvoir)',a:['peuvent']},
+  {t:'fill',q:'Je ___ partir à huit heures. (devoir)',a:['dois']},
+  {t:'fill',q:'Ils ___ demain. (venir)',a:['viennent']},
+  {t:'fill',q:'Nous ___ la mer. (voir)',a:['voyons']},
+  {t:'fill',q:'Je ___ nager. (savoir)',a:['sais']},
+  {t:'fill',q:'Vous ___ prêts ? (être)',a:['êtes']},
+  {t:'fill',q:'Ils ___ du sport le mercredi. (faire)',a:['font']},
+  {t:'fill',q:'Les BD me ___ beaucoup. (plaire)',a:['plaisent']}
+ ]},
+{id:'vocab',title:'Wortschatz: Berufe und Eigenschaften',
+ rule:`<p>Lerne die Wörter immer mit Artikel. Ordne sie nach Wortfeldern: <b>Berufe</b>, <b>Eigenschaften</b>, <b>Ausbildung &amp; Arbeit</b>.</p>
+ <p>Tipp: Jeden Tag 10 Minuten mit Karteikarten oder einer Vokabel-App bringt mehr als einmal eine Stunde.</p>`,
+ items:[
+  {t:'fill',q:'der Krankenpfleger',a:["l'infirmier",'infirmier']},
+  {t:'fill',q:'die Erzieherin',a:["l'éducatrice",'éducatrice']},
+  {t:'fill',q:'der Berufsberater',a:["le conseiller d'orientation","conseiller d'orientation"]},
+  {t:'fill',q:'das Praktikum',a:['le stage','stage']},
+  {t:'fill',q:'der Nebenjob',a:['le petit boulot','petit boulot']},
+  {t:'fill',q:'die Ausbildung',a:['la formation','formation']},
+  {t:'fill',q:'der Nachteil',a:["l'inconvénient",'inconvénient']},
+  {t:'fill',q:'der Vorteil',a:["l'avantage",'avantage']},
+  {t:'fill',q:'selbstständig',a:['autonome']},
+  {t:'fill',q:'die Arbeitszeiten',a:['les horaires','horaires']},
+  {t:'fill',q:'das Unternehmen, die Firma',a:["l'entreprise",'entreprise']},
+  {t:'fill',q:'sich kümmern um',a:["s'occuper de"]},
+  {t:'mc',q:'Welches Wort passt nicht? (l’intrus)',o:['la main','le stage','la formation','le métier'],c:0,why:'Die anderen Wörter gehören zum Wortfeld Beruf und Ausbildung.'},
+  {t:'mc',q:'Welches Wort passt nicht? (l’intrus)',o:['être debout','être curieux','être sérieux','être patient'],c:0,why:'„debout“ beschreibt eine Körperhaltung, keine Eigenschaft.'}
+ ]},
+{id:'wortbildung',title:'Wortbildung: Wortfamilien und Berufe',
+ rule:`<p><b>Weibliche Berufsbezeichnungen:</b></p>
+ <table><tr><td class="fr">-ier → -ière</td><td class="fr">l’infirmier → l’infirmière</td></tr>
+ <tr><td class="fr">-eur → -euse</td><td class="fr">le vendeur → la vendeuse</td></tr>
+ <tr><td class="fr">-teur → -trice</td><td class="fr">l’éducateur → l’éducatrice</td></tr>
+ <tr><td class="fr">-ien → -ienne</td><td class="fr">le musicien → la musicienne</td></tr>
+ <tr><td class="fr">-e bleibt</td><td class="fr">le/la journaliste</td></tr></table>
+ <p><b>Wortfamilien:</b> <span class="fr">travailler – le travail – le travailleur · former – la formation · changer – le changement · patient – la patience</span></p>`,
+ items:[
+  {t:'fill',q:'Weibliche Form: l’infirmier → ?',a:["l'infirmière",'infirmière']},
+  {t:'fill',q:'Weibliche Form: le vendeur → ?',a:['la vendeuse','vendeuse']},
+  {t:'fill',q:'Weibliche Form: l’éducateur → ?',a:["l'éducatrice",'éducatrice']},
+  {t:'fill',q:'Weibliche Form: le pâtissier → ?',a:['la pâtissière','pâtissière']},
+  {t:'fill',q:'Weibliche Form: le musicien → ?',a:['la musicienne','musicienne']},
+  {t:'fill',q:'Weibliche Form: l’animateur → ?',a:["l'animatrice",'animatrice']},
+  {t:'fill',q:'Weibliche Form: le cuisinier → ?',a:['la cuisinière','cuisinière']},
+  {t:'fill',q:'Nomen zum Verb: former → la ___',a:['formation','la formation']},
+  {t:'fill',q:'Nomen zum Verb: travailler → le ___',a:['travail','le travail']},
+  {t:'fill',q:'Nomen zum Verb: changer → le ___',a:['changement','le changement']},
+  {t:'fill',q:'Nomen zum Adjektiv: patient → la ___',a:['patience','la patience']},
+  {t:'mc',q:'Welches Wort gehört nicht zur Wortfamilie von « vendre »?',o:['le voyage','le vendeur','la vente','la vendeuse'],c:0}
+ ]},
+{id:'accord',title:'Angleichung der Adjektive',
+ rule:`<p>Das Adjektiv richtet sich nach dem Nomen: <b>weiblich +e</b>, <b>Plural +s</b>.</p>
+ <table><tr><td class="fr">patient → patient<b>e</b></td><td class="fr">sérieux → sérieu<b>se</b></td><td class="fr">créatif → créati<b>ve</b></td></tr>
+ <tr><td class="fr">gentil → gentil<b>le</b></td><td class="fr">bon → bon<b>ne</b></td><td class="fr">premier → premi<b>ère</b></td></tr></table>
+ <p>Endet das Adjektiv schon auf <b>-e</b>, ändert sich nichts: <span class="fr">autonome, flexible.</span> Gemischte Gruppe: männlich Plural.</p>
+ <p>Auch Berufe passen sich an: <span class="fr">Elle deviendrait éducatrice.</span></p>`,
+ items:[
+  {t:'fill',q:'Clara est très ___ . (patient)',a:['patiente']},
+  {t:'fill',q:'Inès est ___ et sportive. (fort)',a:['forte']},
+  {t:'fill',q:'Ma voisine est très ___ . (sérieux)',a:['sérieuse']},
+  {t:'fill',q:'Les métiers ___ me plaisent. (créatif)',a:['créatifs']},
+  {t:'fill',q:'Zoé et Léa sont ___ . (curieux)',a:['curieuses']},
+  {t:'fill',q:'C’est une idée ___ . (intéressant)',a:['intéressante']},
+  {t:'fill',q:'Chloé est ___ . (gentil)',a:['gentille']},
+  {t:'fill',q:'Mes sœurs sont ___ en dessin. (doué)',a:['douées']},
+  {t:'fill',q:'Les horaires sont ___ . (flexible)',a:['flexibles']},
+  {t:'fill',q:'Elle est très ___ dans son travail. (actif)',a:['active']},
+  {t:'mc',q:'Si mes sœurs étaient plus ___ , elles deviendraient éducatrices.',o:['patientes','patients','patiente'],c:0},
+  {t:'mc',q:'Ma tante voudrait devenir ___ .',o:['infirmière','infirmier','infirmières'],c:0}
+ ]},
+{id:'satzbau',title:'Satzbau: Pronomen und Wortstellung',
+ rule:`<p><b>Grundmuster:</b> Subjekt – (ne) – Pronomen – Verb – (pas) – Ergänzung</p>
+ <p class="fr">Mes parents <b>m’</b>aideraient. · Je <b>m’</b>achèterais un vélo. · Ta tante <b>te</b> dirait tout. · Je ne <b>lui</b> téléphonerais pas.</p>
+ <p>Mit Infinitiv steht das Pronomen <b>vor dem Infinitiv</b>: <span class="fr">J’aimerais bien <b>t’</b>aider.</span></p>
+ <p>Beim bejahten impératif steht es <b>dahinter</b>: <span class="fr">Explique-moi !</span></p>
+ <p>Fragen: <span class="fr">Qu’est-ce que tu ferais ? · Est-ce que tu viendrais ?</span> (nach <span class="fr">est-ce que</span> normale Wortstellung)</p>`,
+ items:[
+  {t:'order',q:'Meine Eltern würden mir helfen.',w:['Mes','parents','m’aideraient.']},
+  {t:'order',q:'Ich würde mir ein neues Fahrrad kaufen.',w:['Je','m’achèterais','un','nouveau','vélo.']},
+  {t:'order',q:'Deine Tante würde dir immer sagen, was man tun muss.',w:['Ta','tante','te','dirait','toujours','ce','qu’il','faut','faire.']},
+  {t:'order',q:'Ich würde dir gern helfen.',w:['J’aimerais','bien','t’aider.']},
+  {t:'order',q:'Er würde sich um die Kunden kümmern.',w:['Il','s’occuperait','des','clients.']},
+  {t:'order',q:'Was würdest du machen, wenn du reich wärst?',w:['Qu’est-ce','que','tu','ferais','si','tu','étais','riche ?']},
+  {t:'mc',q:'Welcher Satz ist richtig?',o:['Je lui téléphonerais demain.','Je téléphonerais lui demain.'],c:0},
+  {t:'mc',q:'Welcher Satz ist richtig?',o:['Nous ne les verrions pas.','Nous ne verrions les pas.','Nous les ne verrions pas.'],c:0},
+  {t:'mc',q:'Welcher Satz ist richtig?',o:['Est-ce que tu viendrais avec nous ?','Est-ce que viendrais-tu avec nous ?'],c:0},
+  {t:'mc',q:'Welcher Satz ist richtig?',o:['Qu’est-ce que tu ferais ?','Qu’est-ce que ferais-tu ?'],c:0},
+  {t:'mc',q:'Welcher Satz ist richtig?',o:['Je voudrais t’aider.','Je te voudrais aider.'],c:0}
+ ]},
+{id:'lv',title:'Leseverstehen: Anzeigen genau lesen',
+ rule:`<p><b>Strategie:</b> Unterstreiche in jeder Anzeige die <b>Bedingungen</b>: Alter, Zeitraum, Tage, Tätigkeit, Ausschlüsse. Prüfe bei jeder Person, ob <b>alle</b> Bedingungen passen – sonst passt die Anzeige nicht.</p>
+ <p><b>A</b> · La librairie Page 12 cherche un/e jeune (16 ans et plus) pour ranger les livres et aider les clients le samedi. 9 €/h.</p>
+ <p><b>B</b> · Famille cherche jeune pour promener notre chien Filou tous les soirs en juillet. Âge minimum : 14 ans. 7 €/h.</p>
+ <p><b>C</b> · Le club de foot de Rodez cherche un animateur / une animatrice (18 ans au moins) pour un camp de vacances en août. Tu dois parler anglais.</p>
+ <p><b>D</b> · Le restaurant La Bonne Table cherche un/e aide en cuisine pour les vacances d’hiver (février). 16 ans et plus. Tu commences à 7 h.</p>
+ <p><b>E</b> · Mme Roux (78 ans) cherche quelqu’un pour faire ses courses le mercredi après-midi pendant l’année scolaire.</p>`,
+ items:[
+  {t:'mc',q:'Lucas (16 ans) adore les livres et voudrait travailler le week-end.',o:['Anzeige A','Anzeige B','Anzeige C','Anzeige D','Anzeige E','keine Anzeige'],c:0},
+  {t:'mc',q:'Emma (14 ans) aime les animaux et cherche un petit boulot en juillet.',o:['Anzeige A','Anzeige B','Anzeige C','Anzeige D','Anzeige E','keine Anzeige'],c:1},
+  {t:'mc',q:'Tom (17 ans) est très sportif, parle bien anglais et voudrait être animateur en août.',o:['Anzeige A','Anzeige B','Anzeige C','Anzeige D','Anzeige E','keine Anzeige'],c:5,why:'Anzeige C verlangt mindestens 18 Jahre.'},
+  {t:'mc',q:'Sarah (16 ans) voudrait devenir cuisinière. Elle a seulement des vacances en février. Se lever tôt ne la dérange pas.',o:['Anzeige A','Anzeige B','Anzeige C','Anzeige D','Anzeige E','keine Anzeige'],c:3},
+  {t:'mc',q:'Noé (15 ans) a peur des chiens. Il cherche un travail en juillet.',o:['Anzeige A','Anzeige B','Anzeige C','Anzeige D','Anzeige E','keine Anzeige'],c:5,why:'B ist mit Hund, E ist während des Schuljahres, A und D verlangen 16 Jahre.'},
+  {t:'mc',q:'Jade (15 ans) est libre le mercredi après-midi et aime aider les personnes âgées.',o:['Anzeige A','Anzeige B','Anzeige C','Anzeige D','Anzeige E','keine Anzeige'],c:4},
+  {t:'mc',q:'Warum passt Anzeige C nicht zu Tom?',o:['Er ist zu jung.','Er spricht kein Englisch.','Er hat im August keine Zeit.'],c:0},
+  {t:'mc',q:'« Âge minimum : 14 ans » bedeutet:',o:['mindestens 14 Jahre alt','höchstens 14 Jahre alt','genau 14 Jahre alt'],c:0},
+  {t:'mc',q:'« pendant l’année scolaire » bedeutet:',o:['während des Schuljahres','in den Sommerferien','am Wochenende'],c:0},
+  {t:'mc',q:'« Ça ne me dérange pas. » bedeutet:',o:['Das stört mich nicht.','Das gefällt mir nicht.','Das kann ich nicht.'],c:0}
+ ]},
+{id:'texte',title:'Einen Text mit si-Sätzen schreiben',
+ rule:`<p><b>Checkliste für deinen Text</b> (z. B. „Si j’avais un million d’euros …“):</p>
+ <ul><li>6–8 Sätze, mindestens <b>drei si-Sätze</b> (si + imparfait, Hauptsatz im conditionnel)</li>
+ <li>Konnektoren: <span class="fr">d’abord, ensuite, puis, après, en plus, aussi, mais, parce que, enfin</span></li>
+ <li>Verschiedene Satzanfänge – nicht jeder Satz beginnt mit <span class="fr">Je</span></li>
+ <li>Am Ende jeden Satz kontrollieren: imparfait nach si? conditionnel im Hauptsatz? Angleichung?</li></ul>
+ <p>Extra: Schreibe danach einen eigenen Text („Si j’étais président/e …“) und gib ihn deiner Lehrerin zur Korrektur.</p>`,
+ items:[
+  {t:'mc',q:'Si j’avais un million d’euros, ___ je ferais le tour du monde.',o:['d’abord,','parce que','mais'],c:0},
+  {t:'mc',q:'Je donnerais de l’argent à une association ___ je voudrais aider les autres.',o:['parce que','d’abord','enfin'],c:0},
+  {t:'mc',q:'___ , j’achèterais une maison au bord de la mer.',o:['Ensuite','Parce que','Mais'],c:0},
+  {t:'mc',q:'J’achèterais une voiture, ___ je n’ai pas encore le permis !',o:['mais','ensuite','d’abord'],c:0},
+  {t:'mc',q:'___ , je continuerais à aller à l’école.',o:['Enfin','Parce que','Si'],c:0},
+  {t:'mc',q:'Welcher Satz ist ein korrekter si-Satz?',o:['Si j’avais le temps, j’apprendrais le japonais.','Si j’aurais le temps, j’apprendrais le japonais.','Si j’avais le temps, j’apprenais le japonais.'],c:0},
+  {t:'mc',q:'Was macht deinen Text besser?',o:['verschiedene Satzanfänge und Konnektoren','jeden Satz mit « Je » beginnen','möglichst kurze Sätze ohne Verbindung'],c:0},
+  {t:'fill',q:'Übersetze: außerdem',a:['en plus','de plus']},
+  {t:'fill',q:'Übersetze: weil',a:['parce que']},
+  {t:'fill',q:'Si j’avais un million d’euros, je ___ au Canada. (partir)',a:['partirais']},
+  {t:'order',q:'Wenn ich reich wäre, würde ich zuerst meiner Familie helfen.',w:['Si','j’étais','riche,','j’aiderais','d’abord','ma','famille.']}
+ ]},
+{id:'defi',title:'Expertenmodul: Le grand défi',
+ rule:`<p>Für alle, die schon (fast) alles können: Hier ist alles gemischt – conditionnel, si-Sätze, subjonctif, impératif, Verneinung und Schreibbesonderheiten. Lies die Aufgaben genau!</p>`,
+ items:[
+  {t:'fill',q:'Si nous ___ parler chinois, nous travaillerions en Chine. (savoir)',a:['savions']},
+  {t:'fill',q:'Je t’___ une carte si j’avais ton adresse. (envoyer)',a:['enverrais']},
+  {t:'fill',q:'Il faut que vous ___ à l’heure. (être)',a:['soyez']},
+  {t:'fill',q:'Si tu ___ peur, tu viendrais avec nous. (ne pas – avoir)',a:["n'avais pas"]},
+  {t:'fill',q:'Mes cousines ___ des chats si elles avaient le temps. (s’occuper)',a:["s'occuperaient"]},
+  {t:'fill',q:'Nous ___ notre café « Chez Mimi ». (appeler)',a:['appellerions']},
+  {t:'fill',q:'C’est dommage que tu ne ___ pas venir. (pouvoir)',a:['puisses']},
+  {t:'fill',q:'Ils ___ journalistes s’ils étaient plus curieux. (devenir)',a:['deviendraient']},
+  {t:'mc',q:'Welcher Satz ist richtig?',o:['S’il pleuvait, nous ne sortirions pas.','Si il pleuvait, nous ne sortirions pas.','S’il pleuvrait, nous ne sortirions pas.'],c:0},
+  {t:'order',q:'Wenn ich du wäre, würde ich mich nicht beeilen.',w:['Si','j’étais','toi,','je','ne','me','dépêcherais','pas.']},
+  {t:'fill',q:'___-moi ton numéro ! (donner, tu)',a:['donne','donne-moi']}
+ ]}
+];
+const IDX=MODS.map(m=>m.id);
+
+/* ---------- Freischaltcode ---------- */
+const B32='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+function enc(n,len){let s='';for(let i=0;i<len;i++){s=B32[n%32]+s;n=Math.floor(n/32);}return s;}
+function dec(s){let n=0;for(const c of s){const v=B32.indexOf(c);if(v<0)return -1;n=n*32+v;}return n;}
+function checksum(s){let t=0;for(let i=0;i<s.length;i++)t+=(i+1)*B32.indexOf(s[i]);return B32[t%32];}
+function fnv(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h>>>0;}
+function doneCode(code){return enc(fnv(code+'|fertig')%1048576,4);}
+function cleanCode(raw){return raw.toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');}
+function parseCode(raw){
+  const c=cleanCode(raw);if(c.length!==9)return null;
+  const body=c.slice(0,8);if(checksum(body)!==c[8])return null;
+  const p=dec(body.slice(0,4)),e=dec(body.slice(4,8));if(p<0||e<0)return null;
+  const bits=m=>IDX.filter((_,i)=>m&(1<<i));
+  return {code:c,pflicht:bits(p),empf:bits(e)};
+}
+
+/* ---------- Speicher ---------- */
+const KEY='f10a-ds1-foerderung-v1';
+let ST={code:null,words:[],solved:{},w3:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')ST=Object.assign(ST,s);}catch(e){}
+
+/* ---------- Moodle (SCORM 1.2): Fortschritt im Moodle-Konto speichern ---------- */
+const LMS=(function(){
+  function find(w){for(let n=0;w&&n<12;n++){try{if(w.API)return w.API;}catch(e){return null;}if(!w.parent||w.parent===w)break;w=w.parent;}return null;}
+  let api=find(window);if(!api){try{if(window.opener)api=find(window.opener);}catch(e){}}
+  if(!api)return null;
+  try{const r=api.LMSInitialize('');if(String(r)!=='true')return null;}catch(e){return null;}
+  return api;
+})();
+if(LMS){
+  try{
+    const sd=LMS.LMSGetValue('cmi.suspend_data');
+    ST={code:null,words:[],solved:{},w3:{}};
+    if(sd){const s=JSON.parse(sd);if(s&&typeof s==='object')ST=Object.assign(ST,s);}
+    const st=LMS.LMSGetValue('cmi.core.lesson_status');
+    if(st==='not attempted'||!st)LMS.LMSSetValue('cmi.core.lesson_status','incomplete');
+  }catch(e){}
+  let ended=false;
+  const end=()=>{if(ended)return;ended=true;try{LMS.LMSCommit('');LMS.LMSFinish('');}catch(e){}};
+  window.addEventListener('pagehide',end);window.addEventListener('beforeunload',end);
+}
+function lmsReport(){
+  if(!LMS)return;
+  try{
+    LMS.LMSSetValue('cmi.suspend_data',JSON.stringify(ST));
+    const info=ST.code?parseCode(ST.code):null;
+    if(info){
+      const mods=info.pflicht.map(id=>MODS[IDX.indexOf(id)]);
+      let tot=mods.reduce((n,m)=>n+m.items.length,0),got=mods.reduce((n,m)=>n+Math.min(solvedOf(m.id).length,m.items.length),0);
+      if(ST.words.length){tot+=ST.words.length*3;got+=ST.words.reduce((n,w)=>n+Math.min(ST.w3[w]||0,3),0);}
+      const pct=tot?Math.round(got/tot*100):0;
+      LMS.LMSSetValue('cmi.core.lesson_location',fmt(info.code));
+      LMS.LMSSetValue('cmi.core.score.min','0');LMS.LMSSetValue('cmi.core.score.max','100');
+      LMS.LMSSetValue('cmi.core.score.raw',String(pct));
+      LMS.LMSSetValue('cmi.core.lesson_status',tot&&got>=tot?'completed':'incomplete');
+    }
+    LMS.LMSCommit('');
+  }catch(e){}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}lmsReport();}
+
+/* ---------- Wörter zum Dreimal-Schreiben je Code (in der 10a nicht genutzt) ---------- */
+/*CODEWORDS-START*/const CODEWORDS={};/*CODEWORDS-END*/
+function applyWords(){if(ST.code&&!(ST.words&&ST.words.length)&&CODEWORDS[ST.code]){ST.words=CODEWORDS[ST.code].slice();save();}}
+
+/* ---------- Code aus dem Link (QR) ---------- */
+(function(){
+  const h=new URLSearchParams(location.hash.slice(1));
+  const c=h.get('c');
+  if(c&&parseCode(c)){ST.code=cleanCode(c);}
+  const w=h.get('w');
+  if(w){ST.words=w.split(',').map(x=>x.trim()).filter(Boolean).slice(0,12);}
+  if(c||w){save();history.replaceState(null,'',location.pathname+location.search);}
+  applyWords();
+})();
+
+/* ---------- Hilfen ---------- */
+const app=document.getElementById('app');
+function E(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+function B(c,h,f){const b=E('button',c,h);b.type='button';if(f)b.addEventListener('click',f);return b;}
+function norm(s){return s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s*'\s*/g,"'").replace(/\s*,\s*/g,' ').replace(/\s+([?!:;.])/g,'$1').replace(/[.!?]+$/,'').replace(/\s+/g,' ').trim();}
+function plain(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/œ/g,'oe');}
+function shuffle(a,seed){const r=a.slice();let x=seed||7;for(let i=r.length-1;i>0;i--){x=(Math.imul(x,1103515245)+12345)>>>0;const j=x%(i+1);[r[i],r[j]]=[r[j],r[i]];}return r;}
+function hash(s){return fnv(s)||1;}
+function solvedOf(id){return ST.solved[id]||[];}
+function isDone(m){return solvedOf(m.id).length>=m.items.length;}
+function markSolved(id,i){const s=solvedOf(id);if(!s.includes(i)){s.push(i);ST.solved[id]=s;save();}}
+
+let VIEW=null; // offenes Modul
+
+/* ---------- Übersicht ---------- */
+function render(){
+  app.innerHTML='';
+  const info=ST.code?parseCode(ST.code):null;
+  if(VIEW){app.append(moduleView(VIEW,info));return;}
+
+  const codeCard=E('section','card');
+  if(info){
+    const all=info.pflicht.length+(ST.words.length?1:0);
+    const done=info.pflicht.filter(id=>isDone(MODS[IDX.indexOf(id)])).length+(ST.words.length&&w3Done()?1:0);
+    codeCard.append(E('h2','','Meine Pflichtaufgaben'));
+    codeCard.append(E('p','muted small',`Freigeschaltet mit Code <b>${fmt(info.code)}</b> · ${done} von ${all} erledigt`));
+    const t=E('div','tiles');
+    if(ST.words.length)t.append(w3Tile());
+    info.pflicht.forEach(id=>t.append(tile(MODS[IDX.indexOf(id)],'pflicht')));
+    codeCard.append(t);
+    if(all&&done===all){
+      codeCard.append(E('div','goal',`Geschafft! Du hast alle Pflichtaufgaben erledigt. Zeige diesen Code deiner Lehrerin:<span class="done">${doneCode(info.code)}</span>`));
+    }
+    if(info.empf.length){
+      codeCard.append(E('h3','','Zusätzlich empfohlen'));
+      const t2=E('div','tiles');info.empf.forEach(id=>t2.append(tile(MODS[IDX.indexOf(id)],'empf')));codeCard.append(t2);
+    }
+    const r=E('div','row');r.style.marginTop='.9rem';
+    r.append(B('btn ghost small','Anderen Code eingeben',()=>{if(confirm('Code entfernen? Dein Übungsfortschritt bleibt gespeichert.')){ST.code=null;ST.words=[];save();render();}}));
+    codeCard.append(r);
+  }else{
+    codeCard.append(E('h2','','Pflichtaufgaben freischalten'));
+    codeCard.append(E('p','','Scanne den QR-Code auf deinem Rückmeldebogen – oder gib den Code hier ein:'));
+    const r=E('div','row');const inp=E('input','txt codein');inp.placeholder='XXXX-XXXX-X';inp.setAttribute('aria-label','Freischaltcode');inp.autocomplete='off';
+    const fb=E('div','fb');
+    const go=()=>{const p=parseCode(inp.value);if(!p){fb.className='fb bad';fb.textContent='Dieser Code stimmt nicht. Prüfe ihn auf deinem Rückmeldebogen (0 = Null).';return;}ST.code=p.code;save();applyWords();render();};
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+    r.append(inp,B('btn','Freischalten',go));codeCard.append(r,fb);
+  }
+  app.append(codeCard);
+
+  const all=E('section','card');
+  all.append(E('h2','','Alle Übungen'));
+  all.append(E('p','muted small','Du kannst jedes Modul freiwillig üben – auch ohne Code.'));
+  const t=E('div','tiles');
+  MODS.forEach(m=>{const k=info&&info.pflicht.includes(m.id)?'pflicht':info&&info.empf.includes(m.id)?'empf':'';t.append(tile(m,k));});
+  all.append(t);app.append(all);
+}
+function fmt(c){return c.slice(0,4)+'-'+c.slice(4,8)+'-'+c[8];}
+function tile(m,kind){
+  const n=solvedOf(m.id).length,N=m.items.length,done=n>=N;
+  const b=B('tile'+(kind?' '+kind:'')+(done?' fertig':''),'',()=>{VIEW=m.id;render();window.scrollTo(0,0);});
+  b.append(E('span','tag',done?'✓ erledigt':kind==='pflicht'?'Pflicht':kind==='empf'?'empfohlen':'freiwillig'));
+  b.append(E('b','',m.title));
+  const bar=E('div','bar');bar.append(E('i',''));bar.firstChild.style.width=Math.round(n/N*100)+'%';b.append(bar);
+  b.append(E('span','muted small',`${n} von ${N} Aufgaben`));
+  return b;
+}
+
+/* ---------- Dreimal schreiben ---------- */
+function w3Done(){return ST.words.length>0&&ST.words.every(w=>(ST.w3[w]||0)>=3);}
+function w3Tile(){
+  const n=ST.words.filter(w=>(ST.w3[w]||0)>=3).length,N=ST.words.length;
+  const b=B('tile pflicht'+(n>=N?' fertig':''),'',()=>{VIEW='__w3';render();window.scrollTo(0,0);});
+  b.append(E('span','tag',n>=N?'✓ erledigt':'Pflicht'));b.append(E('b','','Meine Wörter: dreimal schreiben'));
+  const bar=E('div','bar');bar.append(E('i',''));bar.firstChild.style.width=Math.round(n/N*100)+'%';b.append(bar);
+  b.append(E('span','muted small',`${n} von ${N} Wörtern`));return b;
+}
+function w3View(){
+  const c=E('section','card words3');
+  c.append(backRow());
+  c.append(E('h2','','Meine Wörter: dreimal schreiben'));
+  c.append(E('div','rule','<p>Diese Wörter hast du in der Klassenarbeit falsch geschrieben. Schreibe jedes Wort <b>dreimal</b> richtig – mit allen Akzenten. Sprich es dabei leise mit.</p>'));
+  ST.words.forEach(w=>{
+    const row=E('div','w');row.append(E('b','fr',w));
+    for(let k=0;k<3;k++){
+      const inp=E('input','txt');inp.autocomplete='off';inp.setAttribute('aria-label',`${w}, ${k+1}. Mal`);
+      if(k<(ST.w3[w]||0)){inp.value=w;inp.classList.add('ok');inp.disabled=true;}
+      inp.addEventListener('change',()=>{
+        if(norm(inp.value)===norm(w)){inp.classList.remove('bad');inp.classList.add('ok');inp.disabled=true;ST.w3[w]=Math.max(ST.w3[w]||0,k+1);save();
+          const nx=row.querySelectorAll('input')[k+1];if(nx){nx.disabled=false;nx.focus();}}
+        else{inp.classList.add('bad');}
+      });
+      if(k>(ST.w3[w]||0))inp.disabled=true;
+      row.append(inp);
+    }
+    c.append(row);
+  });
+  c.append(accentBar());
+  return c;
+}
+
+/* ---------- Modulansicht ---------- */
+function backRow(){const r=E('div','row');r.append(B('btn ghost small','← Zur Übersicht',()=>{VIEW=null;render();window.scrollTo(0,0);}));return r;}
+let lastInput=null;
+function accentBar(){
+  const a=E('div','accents');a.setAttribute('aria-label','Akzente einfügen');
+  ['é','è','ê','à','â','ç','î','ô','û','ë','ï','œ'].forEach(ch=>a.append(B('',ch,()=>{
+    const i=lastInput;if(!i||i.disabled)return;const s=i.selectionStart??i.value.length,e=i.selectionEnd??i.value.length;
+    i.value=i.value.slice(0,s)+ch+i.value.slice(e);i.focus();i.setSelectionRange(s+1,s+1);
+  })));
+  return a;
+}
+document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input.txt'))lastInput=e.target;});
+
+function moduleView(id,info){
+  if(id==='__w3')return w3View();
+  const m=MODS[IDX.indexOf(id)];
+  const c=E('section','card');
+  c.append(backRow());
+  const head=E('div','modhead');head.append(E('h2','',m.title));
+  const pill=E('span','pill');head.append(pill);c.append(head);
+  if(info&&info.pflicht.includes(m.id))c.append(E('p','small','<b style="color:var(--red)">Pflichtmodul</b> – bearbeite alle Aufgaben, bis jede einmal richtig gelöst ist.'));
+  c.append(E('div','rule',m.rule));
+  const list=E('div','');
+  const upd=()=>{const n=solvedOf(m.id).length;pill.textContent=`${n} / ${m.items.length}`;pill.className='pill'+(n>=m.items.length?' ok':'');};
+  m.items.forEach((it,i)=>list.append(itemView(m,it,i,upd)));
+  c.append(list);
+  if(m.items.some(it=>it.t==='fill')){c.append(E('p','muted small','Akzente einfügen (klicke vorher in ein Eingabefeld):'));c.append(accentBar());}
+  upd();
+  const r=E('div','row');r.style.marginTop='1rem';
+  r.append(B('btn ghost small','Modul zurücksetzen',()=>{if(confirm('Alle Antworten in diesem Modul löschen?')){ST.solved[m.id]=[];save();render();}}));
+  c.append(r);
+  return c;
+}
+
+function itemView(m,it,i,upd){
+  const box=E('div','item'+(solvedOf(m.id).includes(i)?' solved':''));
+  const q=E('p','q');q.innerHTML=`<span class="num">${i+1}</span>`;q.append(document.createTextNode(it.q));box.append(q);
+  const fb=E('div','fb');
+  const win=(msg,cls)=>{markSolved(m.id,i);box.classList.add('solved');fb.className='fb '+(cls||'ok');fb.innerHTML=msg||'Richtig!';upd();};
+  const already=solvedOf(m.id).includes(i);
+  let tries=0;
+
+  if(it.t==='fill'){
+    const r=E('div','row');const inp=E('input','txt');inp.autocomplete='off';inp.spellcheck=false;inp.setAttribute('aria-label','Antwort zu Aufgabe '+(i+1));
+    if(already){inp.value=it.a[0];inp.classList.add('ok');fb.className='fb ok';fb.textContent='Richtig!';}
+    const check=()=>{
+      const v=norm(inp.value);if(!v)return;
+      const A=it.a.map(norm);
+      if(A.includes(v)){inp.className='txt ok';win('Richtig!');return;}
+      if(A.map(plain).includes(plain(v))){
+        if(m.strict){tries++;inp.className='txt bad';fb.className='fb warn';fb.textContent='Fast! Achte auf die Akzente.';more();return;}
+        inp.className='txt ok';win('Richtig – aber achte auf die Akzente: <span class="fr">'+it.a[0]+'</span>','warn');return;}
+      tries++;inp.className='txt bad';fb.className='fb bad';fb.textContent='Noch nicht richtig. Lies die Regel oben noch einmal.';more();
+    };
+    const more=()=>{if(tries>=2&&!box.querySelector('.sol')){const s=B('btn ghost small sol','Lösung zeigen',()=>{fb.className='fb warn';fb.innerHTML='Lösung: <span class="fr">'+it.a[0]+'</span> – tippe sie ab, dann zählt die Aufgabe.';});r.append(s);}};
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter')check();});
+    r.append(inp,B('btn small','Prüfen',check));box.append(r);
+  }
+  else if(it.t==='mc'){
+    const o=E('div','opts');
+    shuffle(it.o.map((t,k)=>k),hash(m.id+i)).forEach(k=>{
+      const b=B('opt',it.o[k],()=>{
+        if(k===it.c){o.querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add('ok');win('Richtig!'+(it.why?' '+it.why:''));}
+        else{b.classList.add('bad');b.disabled=true;fb.className='fb bad';fb.textContent='Leider falsch – versuch es noch einmal.';}
+      });
+      if(already){b.disabled=true;if(k===it.c)b.classList.add('ok');}
+      o.append(b);});
+    if(already){fb.className='fb ok';fb.textContent='Richtig!';}
+    box.append(o);
+  }
+  else if(it.t==='order'){
+    const dst=E('div','tiledst'),src=E('div','tilesrc');let seq=[];
+    const words=it.w;let order=shuffle(words.map((_,k)=>k),hash(m.id+i));if(order.every((v,k)=>v===k))order.reverse();
+    const draw=()=>{
+      dst.innerHTML='';src.innerHTML='';
+      seq.forEach((k,pos)=>dst.append(B('wt',words[k],()=>{seq.splice(pos,1);draw();})));
+      order.forEach(k=>{if(!seq.includes(k))src.append(B('wt',words[k],()=>{seq.push(k);draw();if(seq.length===words.length)check();}));});
+    };
+    const check=()=>{
+      const got=seq.map(k=>words[k]).join(' '),want=words.join(' ');
+      if(norm(got)===norm(want)){win('Richtig!');src.innerHTML='';dst.querySelectorAll('button').forEach(b=>b.disabled=true);}
+      else{fb.className='fb bad';fb.textContent='Die Reihenfolge stimmt noch nicht. Klicke auf ein Wort oben, um es zurückzulegen.';}
+    };
+    if(already){dst.innerHTML='';words.forEach(w=>{const b=B('wt',w);b.disabled=true;dst.append(b);});fb.className='fb ok';fb.textContent='Richtig!';box.append(dst);}
+    else{draw();box.append(dst,src);}
+  }
+  box.append(fb);
+  return box;
+}
+
+if(LMS){document.getElementById('foot').textContent='Dein Fortschritt wird in deinem Moodle-Konto gespeichert – du kannst auf jedem Gerät weiterüben.';lmsReport();}
+render();
+</script>
+</body>
+</html>

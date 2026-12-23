@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernkarten: Zwischenmolekulare Wechselwirkungen (Klasse 9 Chemie)</title>
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;background:#eef3f8;margin:0;padding:20px;color:#1d2b3a;text-align:center}
+  h1{font-size:1.4rem;margin:0 0 4px}
+  p.sub{margin:0 0 16px;color:#52627a}
+  .scene{width:min(560px,92vw);height:300px;margin:0 auto;perspective:1200px;cursor:pointer}
+  .card{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+  .card.flipped{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;overflow:auto}
+  .front{background:#fff;border:3px solid #2c7be5}
+  .front .t{font-size:1.8rem;font-weight:bold;color:#2c7be5}
+  .back{background:#fff8e1;border:3px solid #f0a500;transform:rotateY(180deg)}
+  .back .t{font-size:1.15rem;line-height:1.5}
+  .label{position:absolute;top:10px;left:16px;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:#8896a8}
+  .controls{margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  button{font-size:1rem;padding:10px 18px;border:none;border-radius:8px;background:#2c7be5;color:#fff;cursor:pointer}
+  button:hover{background:#1f5fb8}
+  button.sec{background:#fff;color:#2c7be5;border:2px solid #2c7be5}
+  button.sec:hover{background:#e3eefc}
+  .info{margin-top:14px;color:#52627a}
+  .bar{width:min(560px,92vw);height:8px;background:#d3deea;border-radius:4px;margin:14px auto 0;overflow:hidden}
+  .bar div{height:100%;background:#2c7be5;width:0;transition:width .3s}
+  .hint{font-size:.85rem;color:#8896a8;margin-top:8px}
+</style>
+</head>
+<body>
+<h1>Lernkarten: Zwischenmolekulare Wechselwirkungen</h1>
+<p class="sub">Chemie Klasse 9 · Gymnasium NRW</p>
+
+<div class="scene" id="scene" tabindex="0" aria-label="Lernkarte, zum Umdrehen anklicken">
+  <div class="card" id="card">
+    <div class="face front"><span class="label" id="lf">Begriff</span><div class="t" id="front"></div></div>
+    <div class="face back"><span class="label" id="lb">Definition</span><div class="t" id="back"></div></div>
+  </div>
+</div>
+
+<div class="bar"><div id="prog"></div></div>
+<div class="info" id="info"></div>
+
+<div class="controls">
+  <button class="sec" id="prev">← Zurück</button>
+  <button id="flip">Umdrehen</button>
+  <button class="sec" id="next">Weiter →</button>
+</div>
+<div class="controls">
+  <button class="sec" id="shuffle">Mischen</button>
+  <button class="sec" id="reset">Reihenfolge zurücksetzen</button>
+  <button class="sec" id="mode">Modus: Begriff → Definition</button>
+</div>
+<p class="hint">Tastatur: Pfeil links/rechts = blättern, Leertaste = umdrehen</p>
+
+<script>
+const original = [
+["Atom","Kleinstes Teilchen eines Stoffes, das chemisch nicht weiter teilbar ist."],
+["Molekül","Teilchen aus mindestens zwei Atomen, die durch Elektronenpaarbindungen verbunden sind."],
+["Elektronenpaarbindung","Bindung, bei der zwei Atome sich ein oder mehrere Elektronenpaare teilen."],
+["Bindendes Elektronenpaar","Elektronenpaar, das zwei Atomen gemeinsam gehört und sie verbindet."],
+["Freies Elektronenpaar","Elektronenpaar, das nur zu einem Atom gehört und nicht bindet."],
+["Valenzelektronen","Elektronen auf der äußersten Schale eines Atoms."],
+["Edelgaskonfiguration","Zustand mit voll besetzter Außenschale. Atome streben ihn an."],
+["Lewis-Formel","Schreibweise für Moleküle, die Atome, Bindungsstriche und freie Elektronenpaare zeigt."],
+["Elektronegativität (EN)","Maß dafür, wie stark ein Atom Bindungselektronen zu sich zieht."],
+["Unpolare Bindung","Elektronenpaarbindung, bei der die Bindungselektronen gleichmäßig verteilt sind (kleiner EN-Unterschied)."],
+["Polare Bindung","Elektronenpaarbindung, bei der die Bindungselektronen zum Atom mit der größeren EN verschoben sind."],
+["Partialladung (δ+ / δ−)","Teilladung an einem Atom. δ− ist leicht negativ, δ+ ist leicht positiv."],
+["Molekülgeometrie","Räumlicher Bau eines Moleküls, zum Beispiel linear, gewinkelt oder tetraedrisch."],
+["Elektronenpaarabstoßungsmodell (EPA-Modell)","Modell, nach dem sich Elektronenpaare so weit wie möglich voneinander entfernen. Daraus ergibt sich die Molekülform."],
+["Dipol","Teilchen mit einer positiven und einer negativen Seite."],
+["Dipolmolekül","Molekül mit getrennten Ladungsschwerpunkten, weil seine Bindungen polar sind und der Bau unsymmetrisch ist."],
+["Unpolares Molekül","Molekül ohne Dipol. Entweder sind die Bindungen unpolar oder der Bau ist symmetrisch, sodass sich die Polaritäten ausgleichen."],
+["Ladungsschwerpunkt","Punkt, an dem man sich die gesamte positive oder negative Ladung eines Moleküls vereint denkt."],
+["Zwischenmolekulare Wechselwirkungen","Anziehungskräfte zwischen Molekülen. Sie sind viel schwächer als Bindungen innerhalb eines Moleküls."],
+["Van-der-Waals-Kräfte","Schwache Anziehungskräfte zwischen allen Molekülen, die durch kurzzeitige Ladungsverschiebungen entstehen."],
+["Temporärer Dipol","Kurzzeitiger Dipol, weil sich die Elektronen im Molekül zufällig ungleich verteilen."],
+["Induzierter Dipol","Dipol, der entsteht, weil ein anderes Molekül in der Nähe die Elektronen verschiebt."],
+["Dipol-Dipol-Kräfte","Anziehung zwischen dem positiven Ende eines Dipolmoleküls und dem negativen Ende eines anderen."],
+["Wasserstoffbrückenbindung","Starke zwischenmolekulare Kraft zwischen einem δ+-Wasserstoffatom (an N, O oder F gebunden) und einem freien Elektronenpaar eines N-, O- oder F-Atoms eines anderen Moleküls."],
+["Hydrophil","Wasserliebend. Der Stoff löst sich gut in Wasser oder mischt sich damit."],
+["Hydrophob","Wasserabweisend. Der Stoff löst sich schlecht in Wasser."],
+["Lipophil","Fettliebend. Der Stoff löst sich gut in Fetten und Ölen."],
+["Lipophob","Fettabweisend. Der Stoff löst sich schlecht in Fetten und Ölen."],
+["Polares Lösungsmittel","Lösungsmittel aus Dipolmolekülen, zum Beispiel Wasser. Es löst polare Stoffe gut."],
+["Unpolares Lösungsmittel","Lösungsmittel aus unpolaren Molekülen, zum Beispiel Benzin. Es löst unpolare Stoffe gut."],
+["Löslichkeit","Angabe, wie gut sich ein Stoff in einem Lösungsmittel auflöst. Faustregel: Ähnliches löst sich in Ähnlichem."],
+["Mischbarkeit","Eigenschaft von Flüssigkeiten, sich zu einer einheitlichen Mischung zu vermengen."],
+["Siedetemperatur","Temperatur, bei der ein Stoff vom flüssigen in den gasförmigen Zustand übergeht. Sie ist umso höher, je stärker die Anziehung zwischen den Molekülen ist."],
+["Schmelztemperatur","Temperatur, bei der ein Stoff vom festen in den flüssigen Zustand übergeht."],
+["Aggregatzustand","Zustandsform eines Stoffes: fest, flüssig oder gasförmig."],
+["Oberflächenspannung","Eigenschaft einer Flüssigkeit, an der Oberfläche wie eine dünne Haut zu wirken. Ursache sind die Anziehungskräfte zwischen den Molekülen."],
+["Anomalie des Wassers","Besonderheit des Wassers: Es hat bei 4 °C seine größte Dichte, und Eis ist leichter als flüssiges Wasser."],
+["Hydratisierung","Anlagerung von Wassermolekülen an gelöste Teilchen."],
+["Hydrathülle","Hülle aus Wassermolekülen, die ein gelöstes Teilchen umgibt."],
+["Tensid","Stoff, dessen Moleküle einen wasserliebenden und einen fettliebenden Teil haben, zum Beispiel Seife."],
+["Emulsion","Gemisch aus zwei Flüssigkeiten, die sich nicht mischen, zum Beispiel Öl und Wasser. Eine Flüssigkeit ist in feinen Tröpfchen in der anderen verteilt."],
+["Emulgator","Stoff, der eine Emulsion stabil hält, weil er Öl- und Wasserteilchen verbindet."]
+];
+let cards = original.slice();
+let i = 0, reversed = false;
+const $ = id => document.getElementById(id);
+function show(){
+  const c = cards[i];
+  $("card").classList.remove("flipped");
+  setTimeout(()=>{
+    $("front").textContent = reversed ? c[1] : c[0];
+    $("back").textContent = reversed ? c[0] : c[1];
+    $("front").style.fontSize = reversed ? "1.1rem" : "1.8rem";
+    $("front").style.fontWeight = reversed ? "normal" : "bold";
+    $("lf").textContent = reversed ? "Definition" : "Begriff";
+    $("lb").textContent = reversed ? "Begriff" : "Definition";
+  }, 150);
+  $("info").textContent = "Karte " + (i+1) + " von " + cards.length;
+  $("prog").style.width = ((i+1)/cards.length*100) + "%";
+}
+function flip(){ $("card").classList.toggle("flipped"); }
+function next(){ i = (i+1) % cards.length; show(); }
+function prev(){ i = (i-1+cards.length) % cards.length; show(); }
+$("scene").onclick = flip;
+$("flip").onclick = flip;
+$("next").onclick = next;
+$("prev").onclick = prev;
+$("shuffle").onclick = ()=>{
+  for(let k=cards.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[cards[k],cards[j]]=[cards[j],cards[k]];}
+  i=0; show();
+};
+$("reset").onclick = ()=>{ cards = original.slice(); i=0; show(); };
+$("mode").onclick = ()=>{
+  reversed = !reversed;
+  $("mode").textContent = "Modus: " + (reversed ? "Definition → Begriff" : "Begriff → Definition");
+  show();
+};
+document.addEventListener("keydown", e=>{
+  if(e.key==="ArrowRight") next();
+  else if(e.key==="ArrowLeft") prev();
+  else if(e.key===" "){ e.preventDefault(); flip(); }
+});
+show();
+</script>
+
+</body></html>

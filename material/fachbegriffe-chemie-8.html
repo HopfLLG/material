@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fachbegriffe Chemie 8. Klasse</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --card: #ffffff;
+      --card-2: #f3f1eb;
+      --text: #23211d;
+      --muted: #706c64;
+      --line: #d9d4cb;
+      --accent: #01696f;
+      --accent-soft: #d7eceb;
+      --radius: 18px;
+      --shadow: 0 10px 28px rgba(0,0,0,0.07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Satoshi', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    header, .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    header {
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.9rem, 3vw, 2.9rem);
+      line-height: 1.12;
+    }
+    .muted { color: var(--muted); }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.5fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .panel { padding: 22px; }
+    .sticky { position: sticky; top: 20px; }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.3rem;
+    }
+    .group-title {
+      margin: 24px 0 10px;
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .term {
+      display: grid;
+      grid-template-columns: auto minmax(170px, 220px) 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 14px 0;
+      border-top: 1px solid var(--card-2);
+    }
+    .term:first-of-type { border-top: 0; }
+    input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--accent);
+      margin-top: 2px;
+    }
+    .word {
+      font-weight: 700;
+    }
+    .definition {
+      color: var(--text);
+    }
+    .big {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 8px 0 4px;
+    }
+    .result {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .meter {
+      width: 100%;
+      height: 16px;
+      background: var(--card-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      margin: 12px 0 16px;
+    }
+    .meter > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1a8f95, var(--accent));
+      transition: width 0.2s ease;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid var(--card-2);
+    }
+    .row:first-of-type { border-top: 0; }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .primary { background: var(--accent); color: white; }
+    .secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--line); }
+    .hint {
+      background: #faf8f3;
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+      .sticky { position: static; }
+      .term { grid-template-columns: auto 1fr; }
+      .definition { grid-column: 2; }
+    }
+    @media print {
+      .actions, .hint { display: none; }
+      body { background: white; }
+      .panel, header { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Fachbegriffe Chemie 8. Klasse</h1>
+      <p class="muted">Kreuze an, welche Definitionen du schon sicher kennst. Die Seite berechnet automatisch deinen Anteil in Prozent.</p>
+    </header>
+
+    <div class="layout">
+      <main class="panel">
+        <h2>Glossar zum Abhaken</h2>
+        <p class="muted">Ein Häkchen bedeutet: „Diesen Fachbegriff mit Definition kenne ich schon sicher.“</p>
+
+        <div class="group-title">Grundbegriffe</div>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Stoff</span><span class="definition">Alles, woraus ein Material oder Gegenstand besteht.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Stoffeigenschaft</span><span class="definition">Eine Eigenschaft, an der man einen Stoff erkennen oder beschreiben kann.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Reinstoff</span><span class="definition">Ein Stoff, der nur aus einer einzigen Teilchensorte besteht.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Gemisch</span><span class="definition">Ein Stoff, der aus mehreren Stoffen zusammen besteht.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Teilchenmodell</span><span class="definition">Die Vorstellung, dass alle Stoffe aus winzig kleinen Teilchen bestehen.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Aggregatzustand</span><span class="definition">Der Zustand eines Stoffes: fest, flüssig oder gasförmig.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">chemische Reaktion</span><span class="definition">Ein Vorgang, bei dem neue Stoffe mit neuen Eigenschaften entstehen.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Edukte</span><span class="definition">Die Ausgangsstoffe einer Reaktion.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Produkte</span><span class="definition">Die Stoffe, die bei einer Reaktion entstehen.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Gesetz der Erhaltung der Masse</span><span class="definition">Bei einer Reaktion bleibt die Gesamtmasse erhalten.</span></label>
+
+        <div class="group-title">Elemente und Verbindungen</div>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Element</span><span class="definition">Ein Reinstoff, der nur aus einer Atomsorte besteht.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Verbindung</span><span class="definition">Ein Reinstoff, der aus verschiedenen Elementen aufgebaut ist.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Symbol</span><span class="definition">Die Abkürzung für ein Element, zum Beispiel H für Wasserstoff.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Formel</span><span class="definition">Eine Kurzschreibweise, die zeigt, aus welchen Atomen ein Stoff besteht.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Periodensystem</span><span class="definition">Eine Tabelle, in der alle Elemente geordnet eingetragen sind.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Hauptgruppe</span><span class="definition">Eine senkrechte Spalte im Periodensystem mit ähnlichen Elementen.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Periode</span><span class="definition">Eine waagerechte Zeile im Periodensystem.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Alkalimetalle</span><span class="definition">Die Elemente der 1. Hauptgruppe.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Erdalkalimetalle</span><span class="definition">Die Elemente der 2. Hauptgruppe.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Halogene</span><span class="definition">Die Elemente der 7. Hauptgruppe.</span></label>
+
+        <div class="group-title">Atombau</div>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Atom</span><span class="definition">Das kleinste Teilchen eines Elements.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Atomkern</span><span class="definition">Die Mitte des Atoms; dort sind Protonen und Neutronen.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Atomhülle</span><span class="definition">Der Bereich um den Atomkern; dort bewegen sich Elektronen.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Proton</span><span class="definition">Ein positiv geladenes Teilchen im Atomkern.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Neutron</span><span class="definition">Ein ungeladenes Teilchen im Atomkern.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Elektron</span><span class="definition">Ein negativ geladenes Teilchen in der Atomhülle.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Kern-Hülle-Modell</span><span class="definition">Ein Atommodell, bei dem das Atom aus Kern und Hülle aufgebaut ist.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Schalenmodell</span><span class="definition">Ein Modell, bei dem Elektronen auf verschiedenen Schalen angeordnet sind.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Ordnungszahl</span><span class="definition">Die Zahl der Protonen im Kern; sie bestimmt das Element.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Massenzahl</span><span class="definition">Die Summe aus Protonen und Neutronen.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Isotop</span><span class="definition">Atome eines Elements mit gleicher Protonenzahl, aber unterschiedlicher Neutronenzahl.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Elektronenkonfiguration</span><span class="definition">Die Verteilung der Elektronen auf die Schalen eines Atoms.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Außenelektronen</span><span class="definition">Die Elektronen auf der äußersten Schale.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Valenzelektronen</span><span class="definition">Ein anderes Wort für die Elektronen der äußeren Schale.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Edelgasregel</span><span class="definition">Atome streben oft eine voll besetzte Außenschale an.</span></label>
+
+        <div class="group-title">Ionen</div>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Ion</span><span class="definition">Ein elektrisch geladenes Teilchen, das durch Aufnahme oder Abgabe von Elektronen entsteht.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Kation</span><span class="definition">Ein positiv geladenes Ion.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Anion</span><span class="definition">Ein negativ geladenes Ion.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Ionenbildung</span><span class="definition">Die Entstehung eines Ions durch Elektronenaufnahme oder Elektronenabgabe.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Ionenladung</span><span class="definition">Die elektrische Ladung eines Ions.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Elektronenabgabe</span><span class="definition">Dabei gibt ein Atom Elektronen ab und wird positiv geladen.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Elektronenaufnahme</span><span class="definition">Dabei nimmt ein Atom Elektronen auf und wird negativ geladen.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Ionenbindung</span><span class="definition">Die Anziehung zwischen positiv und negativ geladenen Ionen.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Ionengitter</span><span class="definition">Die regelmäßige Anordnung von Ionen in einem Salz.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Salz</span><span class="definition">Eine Verbindung aus positiven und negativen Ionen.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Verhältnisformel</span><span class="definition">Eine Formel, die das kleinste Zahlenverhältnis der Ionen in einem Salz angibt.</span></label>
+
+        <div class="group-title">Reaktionsgleichungen</div>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Reaktionsschema</span><span class="definition">Eine vereinfachte Darstellung einer Reaktion mit Stoffnamen und Pfeil.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Reaktionsgleichung</span><span class="definition">Eine Darstellung einer Reaktion mit chemischen Formeln.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Wortgleichung</span><span class="definition">Eine Reaktionsgleichung mit ausgeschriebenen Stoffnamen.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Formelgleichung</span><span class="definition">Eine Reaktionsgleichung mit Symbolen und Formeln.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Koeffizient</span><span class="definition">Die Zahl vor einer Formel in der Reaktionsgleichung.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Index</span><span class="definition">Die kleine Zahl in einer Formel; sie zeigt die Anzahl der Atome an.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Ausgleichen einer Reaktionsgleichung</span><span class="definition">Dabei werden die Zahlen so angepasst, dass auf beiden Seiten gleich viele Atome jeder Sorte stehen.</span></label>
+        <label class="term"><input type="checkbox" class="term-check"><span class="word">Ionenbildungsgleichung</span><span class="definition">Eine Gleichung, die zeigt, wie aus einem Atom ein Ion entsteht.</span></label>
+      </main>
+
+      <aside class="panel sticky">
+        <h2>Dein Stand</h2>
+        <div class="big" id="percentValue">0 %</div>
+        <div class="result" id="resultText">Du kennst schon 0 % der Fachbegriffe der 8. Klasse.</div>
+        <div class="meter"><span id="meterBar"></span></div>
+
+        <div class="row"><span>Bekannte Begriffe</span><strong id="knownCount">0</strong></div>
+        <div class="row"><span>Begriffe insgesamt</span><strong id="totalCount">0</strong></div>
+
+        <div class="actions">
+          <button class="primary" onclick="window.print()">Drucken / PDF</button>
+          <button class="secondary" onclick="resetChecks()">Zurücksetzen</button>
+        </div>
+
+        <div class="hint">Die Prozentzahl wird aus allen angekreuzten Feldern berechnet: angekreuzte Begriffe geteilt durch alle Begriffe mal 100. Eine solche Prozentberechnung ist mit Checkboxen und JavaScript direkt im Browser umsetzbar. [web:52][web:50]</div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const checks = Array.from(document.querySelectorAll('.term-check'));
+    const total = checks.length;
+    document.getElementById('totalCount').textContent = total;
+
+    function updateProgress() {
+      const known = checks.filter(c => c.checked).length;
+      const percent = Math.round((known / total) * 100);
+      document.getElementById('knownCount').textContent = known;
+      document.getElementById('percentValue').textContent = percent + ' %';
+      document.getElementById('resultText').textContent = 'Du kennst schon ' + percent + ' % der Fachbegriffe der 8. Klasse.';
+      document.getElementById('meterBar').style.width = percent + '%';
+    }
+
+    function resetChecks() {
+      checks.forEach(c => c.checked = false);
+      updateProgress();
+    }
+
+    checks.forEach(c => c.addEventListener('change', updateProgress));
+    updateProgress();
+  </script>
+</body>
+</html>

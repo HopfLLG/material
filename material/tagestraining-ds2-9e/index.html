@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10 Minuten täglich – Französisch 9e</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#eef2fb; --surface:#ffffff; --surface2:#e3eaf8; --ink:#141f47; --muted:#56618a; --line:#cfd9ef;
+  --primary:#233c8e; --on-primary:#ffffff; --red:#d91e2b; --on-red:#ffffff; --sky:#7fa6de; --sky-soft:#e6eefb;
+  --ok:#dcf3e4; --ok-ink:#17693a; --bad:#fde1e3; --bad-ink:#b0182a; --near:#fff1cc; --near-ink:#8a5a00;
+  --shadow:0 4px 16px rgba(35,60,142,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0d1430; --surface:#161f45; --surface2:#1f2a58; --ink:#edf1ff; --muted:#aab5da; --line:#2d3a70;
+    --primary:#9db8ff; --on-primary:#0d1430; --red:#ff5b66; --on-red:#1a0508; --sky:#6f93d0; --sky-soft:#1c2a55;
+    --ok:#143a26; --ok-ink:#7fe0a5; --bad:#471a20; --bad-ink:#ff9ca5; --near:#3d3014; --near-ink:#ffd27a;
+    --shadow:0 4px 16px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0d1430; --surface:#161f45; --surface2:#1f2a58; --ink:#edf1ff; --muted:#aab5da; --line:#2d3a70;
+  --primary:#9db8ff; --on-primary:#0d1430; --red:#ff5b66; --on-red:#1a0508; --sky:#6f93d0; --sky-soft:#1c2a55;
+  --ok:#143a26; --ok-ink:#7fe0a5; --bad:#471a20; --bad-ink:#ff9ca5; --near:#3d3014; --near-ink:#ffd27a;
+  --shadow:0 4px 16px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+h1,h2,h3{font-family:"Baloo 2","Nunito",system-ui,sans-serif;text-wrap:balance}
+a{color:var(--primary)}
+.wrap{max-width:1000px;margin:auto;padding-inline:16px}
+header.top{padding-block:1.2rem .4rem}
+.eyebrow{margin:0;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800}
+h1{margin:.1rem 0 .2rem;font-size:clamp(1.7rem,4.4vw,2.5rem);line-height:1.1;color:var(--primary);font-weight:800}
+.sub{margin:0;color:var(--muted);max-width:62ch}
+main{padding-bottom:3rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.15rem 1.25rem;margin:1rem 0;box-shadow:var(--shadow)}
+h2{margin:.1rem 0 .5rem;font-size:1.55rem;line-height:1.15;color:var(--primary);font-weight:800}
+h3{margin:1rem 0 .4rem;font-size:1.15rem}
+.muted{color:var(--muted)}.small{font-size:.9rem}
+.btn{display:inline-block;border:0;border-radius:999px;padding:.55rem 1.05rem;background:var(--primary);color:var(--on-primary);font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
+.btn.ghost{background:var(--surface2);color:var(--ink)}
+.btn.small{padding:.35rem .8rem;font-size:.9rem}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+input.txt{font:inherit;padding:.5rem .7rem;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-width:0}
+input.txt.ok{border-color:var(--ok-ink);background:var(--ok)}
+input.txt.bad{border-color:var(--bad-ink);background:var(--bad)}
+.codein{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;width:13rem}
+.notice{background:var(--sky-soft);border-left:5px solid var(--sky);padding:.75rem 1rem;border-radius:8px;margin:.8rem 0}
+.goal{background:var(--ok);color:var(--ok-ink);border-radius:12px;padding:.9rem 1rem;margin:.8rem 0;font-weight:700}
+.goal .done{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.5rem;letter-spacing:.1em;display:block;margin-top:.2rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem;margin-top:.6rem}
+.tile{text-align:left;border:2px solid var(--line);border-radius:14px;background:var(--surface);padding:.75rem .85rem;cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;gap:.35rem}
+.tile:hover{border-color:var(--primary)}
+.tile b{font-size:1.02rem;line-height:1.25}
+.tile .tag{align-self:flex-start;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:.08rem .45rem;background:var(--surface2);color:var(--muted)}
+.tile.pflicht{border-color:var(--red)}
+.tile.pflicht .tag{background:var(--red);color:var(--on-red)}
+.tile.empf .tag{background:var(--sky);color:#0d1430}
+.tile.fertig{border-color:var(--ok-ink)}
+.bar{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--primary)}
+.tile.fertig .bar i{background:var(--ok-ink)}
+.rule{background:var(--sky-soft);border-radius:12px;padding:.8rem 1rem;margin:.5rem 0 1rem}
+.rule p{margin:.35rem 0}
+.rule ul{margin:.3rem 0;padding-left:1.2rem}
+.rule table{border-collapse:collapse;margin:.4rem 0}
+.rule td,.rule th{border:1px solid var(--line);padding:.25rem .55rem;text-align:left}
+.fr{font-style:italic}
+.item{border-top:1px solid var(--line);padding:.85rem 0}
+.item:first-of-type{border-top:0}
+.item .q{margin:0 0 .45rem}
+.item .num{display:inline-block;min-width:1.7rem;height:1.7rem;border-radius:50%;background:var(--surface2);text-align:center;font-weight:800;margin-right:.4rem;font-size:.85rem;line-height:1.7rem}
+.item.solved .num{background:var(--ok-ink);color:var(--surface)}
+.item input.txt{flex:1 1 240px}
+.fb{margin-top:.35rem;font-weight:700;min-height:1.2em}
+.fb.ok{color:var(--ok-ink)}.fb.bad{color:var(--bad-ink)}.fb.warn{color:var(--near-ink)}
+.opts{display:flex;flex-wrap:wrap;gap:.4rem}
+.opt{border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:.45rem .8rem;font:inherit;cursor:pointer;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--primary)}
+.opt.bad{background:var(--bad);border-color:var(--bad-ink);color:var(--bad-ink)}
+.opt.ok{background:var(--ok);border-color:var(--ok-ink);color:var(--ok-ink)}
+.tilesrc,.tiledst{display:flex;flex-wrap:wrap;gap:.35rem;min-height:2.6rem;padding:.35rem;border-radius:10px}
+.tiledst{background:var(--surface2);border:2px dashed var(--line)}
+.wt{border:2px solid var(--primary);background:var(--surface);color:var(--ink);border-radius:8px;padding:.3rem .6rem;font:inherit;cursor:pointer}
+.accents{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.35rem}
+.accents button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:6px;min-width:2rem;padding:.15rem .4rem;font:inherit;font-weight:700;cursor:pointer}
+.modhead{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.pill{font-weight:800;border-radius:99px;padding:.2rem .7rem;background:var(--surface2)}
+.pill.ok{background:var(--ok);color:var(--ok-ink)}
+.words3 .w{display:grid;grid-template-columns:7rem repeat(3,minmax(0,1fr));gap:.4rem;align-items:center;margin:.4rem 0}
+.words3 .w b{font-size:1.05rem}
+@media (max-width:560px){.words3 .w{grid-template-columns:1fr 1fr 1fr}.words3 .w b{grid-column:1/-1}.card{padding:1rem .9rem}}
+footer{color:var(--muted);font-size:.85rem;padding-bottom:2rem}
+
+.hello{font-weight:700}
+.todaybox{display:grid;gap:.5rem}
+.todaybox p,.todaybox h2{margin:0}
+.big{font-size:1.1rem;padding:.75rem 1.4rem}
+.bar.lg{height:14px}
+.bar i.ok{background:var(--ok-ink)}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.55rem;margin-top:.5rem}
+.day{border:2px solid var(--line);border-radius:12px;padding:.55rem .7rem;background:var(--surface)}
+.day b{display:block;font-family:"Baloo 2","Nunito",sans-serif;font-size:1.05rem}
+.day .st{font-weight:800;font-size:.9rem}
+.day.ok{border-color:var(--ok-ink);background:var(--ok)} .day.ok .st{color:var(--ok-ink)}
+.day.miss{border-color:var(--bad-ink);background:var(--bad)} .day.miss .st{color:var(--bad-ink)}
+.day.now{border-color:var(--primary);box-shadow:0 0 0 3px var(--sky-soft)}
+.day.exam{border-style:dashed}
+.day.extra{border-style:dotted}
+table.log{border-collapse:collapse;width:100%;font-size:.93rem;margin-top:.4rem}
+table.log th,table.log td{border-bottom:1px solid var(--line);padding:.35rem .4rem;text-align:left}
+table.log td.n{text-align:right;font-variant-numeric:tabular-nums}
+.timer{position:sticky;top:0;z-index:5;background:var(--bg);padding:.6rem 0 .5rem;border-bottom:1px solid var(--line)}
+.timer .row{justify-content:space-between}
+.clock{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:1.25rem}
+.tag2{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:.08rem .45rem;background:var(--surface2);color:var(--muted);margin-right:.3rem}
+.tag2.ds1{background:var(--near);color:var(--near-ink)} .tag2.rep{background:var(--bad);color:var(--bad-ink)}
+.hint{color:var(--muted);font-weight:700;margin:.4rem 0 .2rem}
+.question{font-size:1.2rem;margin:.2rem 0 .7rem}
+.pic{max-width:100%;max-height:300px;border-radius:12px;border:1px solid var(--line);display:block;margin:.3rem 0 .7rem}
+.sol{background:var(--near);color:var(--near-ink);border-radius:10px;padding:.55rem .8rem;margin-top:.5rem;font-weight:700}
+details.rl{margin-top:.6rem} details.rl summary{cursor:pointer;font-weight:800;color:var(--primary)}
+.pause{position:fixed;inset:0;background:rgba(13,20,48,.55);display:flex;align-items:center;justify-content:center;z-index:20;padding:1rem}
+.pause .card{max-width:420px;text-align:center}
+.cheer{background:var(--ok);color:var(--ok-ink);border-radius:12px;padding:.7rem 1rem;margin:.6rem 0;font-weight:800}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <p class="eyebrow">Französisch 9e · Training bis zur Klassenarbeit N°2</p>
+  <h1>10 Minuten täglich</h1>
+  <p class="sub">Jeden Tag ein Thema aus der Unité 2 – dazu typische Fehlerthemen aus der DS N°1. Aufgaben, die du falsch hattest, kommen wieder.</p>
+</header>
+<main class="wrap" id="app"></main>
+<script>
+"use strict";
+const DATA={"key": "klasse-ds2", "name": "", "exam": "2026-12-16", "goal": 600, "idle": 60, "items": [{"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "mehrere", "a": ["plusieurs"], "s": 2, "id": "wmxu"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "das Gesicht", "a": ["le visage", "visage"], "s": 2, "id": "qzwr"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "das Feld", "a": ["le champ", "champ"], "s": 2, "id": "q2oi"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "der Lavendel", "a": ["la lavande", "lavande"], "s": 2, "id": "dk3w"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "das Wetter", "a": ["le temps", "temps"], "s": 2, "id": "mxsh"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "jdn/etw. beschreiben", "a": ["décrire qn/qc", "décrire qn", "qc", "décrire", "décrire qc"], "s": 2, "id": "d073"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "das Bild", "a": ["l'image", "image", "une image"], "s": 2, "id": "jamo"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "das Gemälde", "a": ["le tableau, Pl. les tableaux", "tableau, Pl. les tableaux", "le tableau", "tableau", "les tableaux", "tableaux"], "s": 2, "id": "dz0w"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "aus … stammen", "a": ["dater de", "dater"], "s": 2, "id": "5rw7"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "das Jahrhundert", "a": ["le siècle", "siècle"], "s": 2, "id": "6sk4"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "(jdm) etw. zeigen", "a": ["montrer qc", "montrer", "montrer qc à qn"], "s": 2, "id": "t3s2"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "der Vordergrund", "a": ["le premier plan", "premier plan", "au premier plan"], "s": 2, "id": "ndyn"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "der Hintergrund", "a": ["l'arrière-plan", "arrière-plan", "à l'arrière-plan"], "s": 2, "id": "mnad"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "der Fluss", "a": ["la rivière", "rivière"], "s": 2, "id": "mfma"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "der Felsen", "a": ["le rocher", "rocher", "les rochers", "rochers"], "s": 2, "id": "4e85"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "die Treppe", "a": ["l'escalier", "escalier"], "s": 2, "id": "4vma"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "in Richtung von, auf etw. zu", "a": ["vers"], "s": 2, "id": "fms5"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "um … herum, in der Umgebung von", "a": ["autour de", "autour"], "s": 2, "id": "82n0"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "der Weg", "a": ["le chemin", "chemin"], "s": 2, "id": "u1j8"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "ziemlich", "a": ["assez"], "s": 2, "id": "chqg"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "der Himmel", "a": ["le ciel", "ciel"], "s": 2, "id": "a900"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "die Wolke", "a": ["le nuage", "nuage", "les nuages", "nuages"], "s": 2, "id": "5psl"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "das Licht", "a": ["la lumière", "lumière"], "s": 2, "id": "x7y2"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "vielleicht", "a": ["peut-être", "peut être"], "s": 2, "id": "03de"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "der Gladiator", "a": ["le gladiateur", "gladiateur", "les gladiateurs", "gladiateurs"], "s": 2, "id": "is1f"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "römisch", "a": ["romain/romaine", "romain", "romaine", "romain / romaine", "romain, romaine"], "s": 2, "id": "0ujc"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "die Handlung, die Tat, (hier:) die Action", "a": ["l'action", "action"], "s": 2, "id": "na2a"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "früher, damals", "a": ["autrefois"], "s": 2, "id": "fmo1"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "das Mittelalter", "a": ["le Moyen-Âge", "Moyen-Âge", "le Moyen Âge", "Moyen Âge", "le Moyen-Age", "Moyen-Age"], "s": 2, "id": "qgej"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "die Arena", "a": ["les arènes", "arènes"], "s": 2, "id": "p63i"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "die Zeit, die Epoche", "a": ["l'époque", "époque"], "s": 2, "id": "ab6j"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "jdn/etw. kennen", "a": ["connaître qn/qc", "connaître qn", "qc", "connaître", "connaitre", "connaître qc"], "s": 2, "id": "l92n"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "gigantisch, riesig", "a": ["gigantesque"], "s": 2, "id": "usg6"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "der Teppich", "a": ["le tapis", "tapis"], "s": 2, "id": "mgio"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "magisch", "a": ["magique"], "s": 2, "id": "4b8d"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "etw. reparieren", "a": ["réparer qc", "réparer"], "s": 2, "id": "ss4h"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "das Stand-up-Paddling", "a": ["le paddle", "paddle"], "s": 2, "id": "wrvw"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "das Gefängnis", "a": ["la prison", "prison"], "s": 2, "id": "rwp5"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "geheimnisvoll, mysteriös", "a": ["mystérieux/mystérieuse", "mystérieux", "mystérieuse", "mystérieux / mystérieuse"], "s": 2, "id": "50y0"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "(hier:) immer noch", "a": ["toujours"], "s": 2, "id": "brpk"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "der König / die Königin", "a": ["le roi / la reine", "roi / la reine", "le roi", "roi", "la reine", "reine", "le roi, la reine", "roi, la reine"], "s": 2, "id": "vhfm"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "die Erfahrung", "a": ["l'expérience", "expérience"], "s": 2, "id": "6mg5"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "der Wettbewerb", "a": ["le concours", "concours"], "s": 2, "id": "587c"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "das Ferienlager, die Ferienfreizeit", "a": ["la colo / la colonie", "colo / la colonie", "la colo", "colo", "la colonie", "colonie", "la colonie de vacances", "colonie de vacances"], "s": 2, "id": "iwfe"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "das Kanu, das Kanufahren", "a": ["le canoë", "canoë", "canoe", "le canoe"], "s": 2, "id": "c0lf"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "der/die Gruppenleiter/in, der/die Betreuer/in", "a": ["l'animateur / l'animatrice", "animateur / l'animatrice", "l'animateur", "animateur", "l'animatrice", "animatrice"], "s": 2, "id": "q6hj"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "anhalten", "a": ["s'arrêter"], "s": 2, "id": "9vvv"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "normalerweise, für gewöhnlich", "a": ["d'habitude"], "s": 2, "id": "kezu"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "sich (gut) (mit jdm) verstehen", "a": ["s'entendre", "s'entendre bien", "bien s'entendre", "s'entendre avec qn", "s'entendre bien avec qn"], "s": 2, "id": "u1fu"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "gute/schlechte Laune haben", "a": ["être de bonne/mauvaise humeur", "être de bonne", "mauvaise humeur", "être de bonne humeur", "être de mauvaise humeur", "être de bonne / mauvaise humeur"], "s": 2, "id": "3hwo"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "sich streiten", "a": ["se disputer"], "s": 2, "id": "n4ld"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "kurzum", "a": ["bref"], "s": 2, "id": "f1os"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "deswegen", "a": ["à cause de ça", "a cause de ça"], "s": 2, "id": "pnja"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "der/die andere", "a": ["l'autre", "autre", "les autres", "autres"], "s": 2, "id": "h3y1"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "die Grotte, die Höhle", "a": ["la grotte", "grotte"], "s": 2, "id": "hr97"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "das Gleichgewicht", "a": ["l'équilibre", "équilibre"], "s": 2, "id": "k06k"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "ich hab genug, mir reicht's, ich hab's satt", "a": ["j'en ai marre", "en avoir marre"], "s": 2, "id": "tdoy"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "der Vogel", "a": ["l'oiseau, Pl. les oiseaux", "oiseau, Pl. les oiseaux", "oiseau", "l'oiseau", "les oiseaux", "oiseaux"], "s": 2, "id": "mxwy"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "leider, unglücklicherweise", "a": ["malheureusement"], "s": 2, "id": "mzyg"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "rennen, laufen", "a": ["courir"], "s": 2, "id": "xyiy"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "Los!", "a": ["Vas-y !", "vas-y", "vas y"], "s": 2, "id": "sr9c"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "endlich, schließlich", "a": ["enfin"], "s": 2, "id": "x0no"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "Was ist passiert?", "a": ["Qu'est-ce qui s'est passé ?", "qu'est-ce qui s'est passé"], "s": 2, "id": "zv3o"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "die Stimmung, die Laune", "a": ["l'humeur", "humeur"], "s": 2, "id": "x9nu"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "das Dorf", "a": ["le village", "village"], "s": 2, "id": "76ez"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "der Kampf", "a": ["le combat", "combat"], "s": 2, "id": "u63k"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "die Landschaft", "a": ["le paysage", "paysage"], "s": 2, "id": "8uar"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "plötzlich", "a": ["tout à coup"], "s": 2, "id": "1o3z"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "das Gleichgewicht verlieren", "a": ["perdre l'équilibre"], "s": 2, "id": "5zsx"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "Hilfe!", "a": ["au secours"], "s": 2, "id": "ed5z"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "beeindruckend", "a": ["impressionnant/impressionnante", "impressionnant", "impressionnante"], "s": 2, "id": "99vx"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "berühmt", "a": ["célèbre"], "s": 2, "id": "eunc"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "der Ort, die Stelle", "a": ["l'endroit", "endroit"], "s": 2, "id": "4imf"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "die Küste", "a": ["la côte", "côte"], "s": 2, "id": "vm43"}, {"k": "voc", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "chillen, entspannen", "a": ["chiller"], "s": 2, "id": "qwyj"}, {"k": "vtext", "t": "fill", "h": "Setze das passende französische Wort ein.", "q": "Hier, nous avons regardé un ___ (Gemälde) de Van Gogh au musée.", "a": ["tableau"], "s": 2, "id": "4p13"}, {"k": "vtext", "t": "fill", "h": "Setze das passende französische Wort ein.", "q": "Sur l’___ (Bild), on voit un petit village et un chemin qui va vers les montagnes.", "a": ["image"], "s": 2, "id": "v533"}, {"k": "vtext", "t": "fill", "h": "Setze das passende französische Wort ein.", "q": "Sur l’image, on voit un petit ___ (Dorf) et un chemin qui va vers les montagnes.", "a": ["village"], "s": 2, "id": "jzlu"}, {"k": "vtext", "t": "fill", "h": "Setze das passende französische Wort ein.", "q": "Sur l’image, on voit un petit village et un ___ (Weg) qui va vers les montagnes.", "a": ["chemin"], "s": 2, "id": "y9vf"}, {"k": "vtext", "t": "fill", "h": "Setze das passende französische Wort ein.", "q": "Sur l’image, on voit un petit village et un chemin qui va ___ (in Richtung) les montagnes.", "a": ["vers"], "s": 2, "id": "ipvl"}, {"k": "vtext", "t": "fill", "h": "Setze das passende französische Wort ein.", "q": "Elles datent du premier ___ (Jahrhundert).", "a": ["siècle"], "s": 2, "id": "iics"}, {"k": "vtext", "t": "fill", "h": "Setze das passende französische Wort ein.", "q": "À cette ___ (Zeit, Epoche), on organisait ici des combats de gladiateurs.", "a": ["époque"], "s": 2, "id": "fapk"}, {"k": "vtext", "t": "fill", "h": "Setze das passende französische Wort ein.", "q": "À cette époque, on organisait ici des combats de ___ (Gladiatoren).", "a": ["gladiateurs"], "s": 2, "id": "q4zd"}, {"k": "vtext", "t": "fill", "h": "Setze das passende französische Wort ein.", "q": "Après, nous avons visité une ___ (Höhle) : c’était très mystérieux !", "a": ["grotte"], "s": 2, "id": "bi80"}, {"k": "vtext", "t": "fill", "h": "Setze das passende französische Wort ein.", "q": "Après, nous avons visité une grotte : c’était très ___ (geheimnisvoll) !", "a": ["mystérieux"], "s": 2, "id": "f6sv"}, {"k": "vtext", "t": "fill", "h": "Setze das passende französische Wort ein.", "q": "Demain, on va ___ (vielleicht) voir les champs de lavande.", "a": ["peut-être"], "s": 2, "id": "qygn"}, {"k": "vtext", "t": "fill", "h": "Setze das passende französische Wort ein.", "q": "Demain, on va peut-être voir les champs de ___ (Lavendel).", "a": ["lavande"], "s": 2, "id": "fld9"}, {"k": "vtext", "t": "fill", "h": "Setze das passende französische Wort ein.", "q": "Le ___ (Landschaft) ici est magique !", "a": ["paysage"], "s": 2, "id": "ndsw"}, {"k": "vtext", "t": "fill", "h": "Setze das passende französische Wort ein.", "q": "Le paysage ici est ___ (magisch) !", "a": ["magique"], "s": 2, "id": "j0jd"}, {"k": "impf", "t": "fill", "h": "Bilde das imparfait.", "q": "je ___ (finir)", "a": ["finissais", "je finissais"], "s": 2, "id": "09ud"}, {"k": "impf", "t": "fill", "h": "Bilde das imparfait.", "q": "tu ___ (boire)", "a": ["buvais", "tu buvais"], "s": 2, "id": "amni"}, {"k": "impf", "t": "fill", "h": "Bilde das imparfait.", "q": "il ___ (voir)", "a": ["voyait", "il voyait"], "s": 2, "id": "zpak"}, {"k": "impf", "t": "fill", "h": "Bilde das imparfait.", "q": "nous ___ (dire)", "a": ["disions", "nous disions"], "s": 2, "id": "tyme"}, {"k": "impf", "t": "fill", "h": "Bilde das imparfait.", "q": "vous ___ (écrire)", "a": ["écriviez", "vous écriviez"], "s": 2, "id": "siat"}, {"k": "impf", "t": "fill", "h": "Bilde das imparfait.", "q": "elles ___ (partir)", "a": ["partaient", "elles partaient"], "s": 2, "id": "wdmu"}, {"k": "impf", "t": "fill", "h": "Bilde das imparfait.", "q": "on ___ (nager)", "a": ["nageait", "on nageait"], "s": 2, "id": "gcib"}, {"k": "impf", "t": "fill", "h": "Bilde das imparfait.", "q": "tu ___ (commencer)", "a": ["commençais", "tu commençais"], "s": 2, "id": "sn56"}, {"k": "impf", "t": "fill", "h": "Bilde das imparfait.", "q": "vous ___ (être)", "a": ["étiez", "vous étiez"], "s": 2, "id": "1b55"}, {"k": "impf", "t": "fill", "h": "Setze das Verb in der richtigen Form ein (meist imparfait).", "q": "Mon oncle Karim raconte : « Autrefois, nous ___ (faire) toujours nos vacances à Arles.", "a": ["faisions"], "s": 2, "id": "8lzp"}, {"k": "impf", "t": "fill", "h": "Setze das Verb in der richtigen Form ein (meist imparfait).", "q": "Mon père ___ (connaître) un vieux monsieur qui montrait les arènes aux touristes.", "a": ["connaissait"], "s": 2, "id": "w2ki"}, {"k": "impf", "t": "fill", "h": "Setze das Verb in der richtigen Form ein (meist imparfait).", "q": "Mon père connaissait un vieux monsieur qui ___ (montrer) les arènes aux touristes.", "a": ["montrait"], "s": 2, "id": "gpap"}, {"k": "impf", "t": "fill", "h": "Setze das Verb in der richtigen Form ein (meist imparfait).", "q": "Le matin, mon frère et moi, nous ___ (commencer) la journée à la plage, et l’après-midi, nous courions dans les petites rues.", "a": ["commencions"], "s": 2, "id": "ybod"}, {"k": "impf", "t": "fill", "h": "Setze das Verb in der richtigen Form ein (meist imparfait).", "q": "Le matin, mon frère et moi, nous commencions la journée à la plage, et l’après-midi, nous ___ (courir) dans les petites rues.", "a": ["courions"], "s": 2, "id": "oru5"}, {"k": "impf", "t": "fill", "h": "Setze das Verb in der richtigen Form ein (meist imparfait).", "q": "Ma mère ___ (acheter) des fruits au marché.", "a": ["achetait"], "s": 2, "id": "7wui"}, {"k": "impf", "t": "fill", "h": "Setze das Verb in der richtigen Form ein (meist imparfait).", "q": "Quand il ___ (pleuvoir), nous restions à la maison.", "a": ["pleuvait"], "s": 2, "id": "my9p"}, {"k": "impf", "t": "fill", "h": "Setze das Verb in der richtigen Form ein (meist imparfait).", "q": "Quand il pleuvait, nous ___ (rester) à la maison.", "a": ["restions"], "s": 2, "id": "9svq"}, {"k": "impf", "t": "fill", "h": "Setze das Verb in der richtigen Form ein (meist imparfait).", "q": "Aujourd’hui, vous ___ (connaître) Arles aussi, les enfants, et vous courez dans les mêmes rues ! »", "a": ["connaissez"], "s": 2, "id": "mj4d"}, {"k": "impf", "t": "fill", "h": "Setze das Verb in der richtigen Form ein (meist imparfait).", "q": "Aujourd’hui, vous connaissez Arles aussi, les enfants, et vous ___ (courir) dans les mêmes rues ! »", "a": ["courez"], "s": 2, "id": "lgwu"}, {"k": "conn", "t": "fill", "h": "Setze die richtige Form ein.", "q": "Elle ___ Marseille l’année dernière. (connaître, passé composé)", "a": ["a connu"], "s": 2, "id": "agpc"}, {"k": "conn", "t": "fill", "h": "Setze die richtige Form ein.", "q": "Nous ___ bien cette région. (connaître, présent)", "a": ["connaissons"], "s": 2, "id": "h80l"}, {"k": "conn", "t": "fill", "h": "Setze die richtige Form ein.", "q": "Mes cousins ___ tous les matins. (courir, présent)", "a": ["courent"], "s": 2, "id": "pl54"}, {"k": "conn", "t": "fill", "h": "Setze die richtige Form ein.", "q": "Vous ___ un marathon ? (courir, passé composé)", "a": ["avez couru"], "s": 2, "id": "dd3w"}, {"k": "conn", "t": "fill", "h": "Setze die richtige Form ein.", "q": "Le chien ___ vers la mer. (courir, présent)", "a": ["court"], "s": 2, "id": "5vdw"}, {"k": "conn", "t": "fill", "h": "Setze die richtige Form ein.", "q": "Demain, je ___ avec mon père. (courir, futur composé)", "a": ["vais courir"], "s": 2, "id": "akuc"}, {"k": "conn", "t": "fill", "h": "Setze die richtige Form ein.", "q": "Autrefois, elles ___ tous les voisins. (connaître, imparfait)", "a": ["connaissaient"], "s": 2, "id": "zmbz"}, {"k": "conn", "t": "fill", "h": "Setze die richtige Form ein.", "q": "Tu ___ déjà la Provence ? (connaître, passé composé, mit déjà)", "a": ["as déjà connu"], "s": 2, "id": "70ih"}, {"k": "ippc", "t": "mc", "h": "imparfait oder passé composé?", "q": "Autrefois, mes grands-parents ___ dans un petit village.", "o": ["habitaient", "ont habité"], "c": 0, "why": "<b>autrefois<\/b> + Beschreibung eines Zustands → imparfait.", "s": 2, "id": "rloe"}, {"k": "ippc", "t": "mc", "h": "imparfait oder passé composé?", "q": "Hier soir, mon frère ___ son vélo dans la rue.", "o": ["réparait", "a réparé"], "c": 1, "why": "Abgeschlossene Handlung an einem bestimmten Zeitpunkt (<b>hier soir<\/b>) → passé composé.", "s": 2, "id": "9tr6"}, {"k": "ippc", "t": "mc", "h": "imparfait oder passé composé?", "q": "Tous les étés, nous ___ en Provence.", "o": ["allions", "sommes allés"], "c": 0, "why": "<b>tous les étés<\/b> = Gewohnheit → imparfait.", "s": 2, "id": "tr1h"}, {"k": "ippc", "t": "mc", "h": "imparfait oder passé composé?", "q": "Je dormais quand le téléphone ___.", "o": ["sonnait", "a sonné"], "c": 1, "why": "Hintergrund (je dormais) + neu einsetzende Handlung → passé composé.", "s": 2, "id": "0h4t"}, {"k": "ippc", "t": "mc", "h": "imparfait oder passé composé?", "q": "Pendant les vacances, les arbres ___ tout verts.", "o": ["étaient", "ont été"], "c": 0, "why": "Beschreibung (Wetter, Landschaft) → imparfait.", "s": 2, "id": "u8gx"}, {"k": "ippc", "t": "mc", "h": "imparfait oder passé composé?", "q": "Soudain, une mouette ___ mon sandwich !", "o": ["prenait", "a pris"], "c": 1, "why": "<b>soudain / tout à coup<\/b> → passé composé.", "s": 2, "id": "sp66"}, {"k": "ippc", "t": "mc", "h": "imparfait oder passé composé?", "q": "À six ans, mon frère ___ toujours avec son chat.", "o": ["jouait", "a joué"], "c": 0, "why": "Gewohnheit (<b>toujours<\/b>) → imparfait.", "s": 2, "id": "0k3e"}, {"k": "ippc", "t": "mc", "h": "imparfait oder passé composé?", "q": "D’abord, nous avons visité le port, ensuite nous ___ un bateau.", "o": ["prenions", "avons pris"], "c": 1, "why": "Handlungskette (d’abord … ensuite …) → passé composé.", "s": 2, "id": "8xwg"}, {"k": "ippc", "t": "fill", "h": "imparfait oder passé composé? Setze die richtige Form ein.", "q": "Léa raconte : L’été dernier, mes parents et moi, nous ___ (passer) une semaine à Avignon.", "a": ["avons passé"], "s": 2, "id": "4rw8"}, {"k": "ippc", "t": "fill", "h": "imparfait oder passé composé? Setze die richtige Form ein.", "q": "Tous les soirs, des acteurs ___ (jouer) dans les rues.", "a": ["jouaient"], "s": 2, "id": "1dsi"}, {"k": "ippc", "t": "fill", "h": "imparfait oder passé composé? Setze die richtige Form ein.", "q": "Un soir, je ___ (regarder) un spectacle avec ma sœur quand tout à coup, un acteur est venu vers nous.", "a": ["regardais"], "s": 2, "id": "zy9f"}, {"k": "ippc", "t": "fill", "h": "imparfait oder passé composé? Setze die richtige Form ein.", "q": "Un soir, je regardais un spectacle avec ma sœur quand tout à coup, un acteur ___ (venir) vers nous.", "a": ["est venu"], "s": 2, "id": "m0od"}, {"k": "ippc", "t": "fill", "h": "imparfait oder passé composé? Setze die richtige Form ein.", "q": "Il ___ (prendre) la main de ma sœur et ils ont dansé ensemble !", "a": ["a pris"], "s": 2, "id": "4cxb"}, {"k": "ippc", "t": "fill", "h": "imparfait oder passé composé? Setze die richtige Form ein.", "q": "Il a pris la main de ma sœur et ils ___ (danser) ensemble !", "a": ["ont dansé"], "s": 2, "id": "vejt"}, {"k": "ippc", "t": "fill", "h": "imparfait oder passé composé? Setze die richtige Form ein.", "q": "Tout le monde ___ (chanter).", "a": ["chantait"], "s": 2, "id": "ifq1"}, {"k": "ippc", "t": "fill", "h": "imparfait oder passé composé? Setze die richtige Form ein.", "q": "Après le spectacle, nous ___ (retourner) à l’hôtel à pied.", "a": ["sommes retournés"], "s": 2, "id": "d8bp"}, {"k": "ippc", "t": "fill", "h": "imparfait oder passé composé? Setze die richtige Form ein.", "q": "Nous ___ (avoir) très faim, alors nous avons mangé une pizza.", "a": ["avions"], "s": 2, "id": "fqnf"}, {"k": "ippc", "t": "fill", "h": "imparfait oder passé composé? Setze die richtige Form ein.", "q": "Nous avions très faim, alors nous ___ (manger) une pizza.", "a": ["avons mangé"], "s": 2, "id": "vlmx"}, {"k": "ippc", "t": "fill", "h": "imparfait oder passé composé? Setze die richtige Form ein.", "q": "Ce soir-là, je ___ (se coucher) à minuit.", "a": ["me suis couchée"], "s": 2, "id": "7xt9"}, {"k": "neg", "t": "fill", "neg": 1, "h": "Antworte mit „Non, …“ und benutze ne … personne.", "q": "Tu as invité quelqu’un à ta fête ?", "a": ["je n'ai invité personne", "je n'ai invité personne à ma fête"], "s": 2, "id": "jnzw"}, {"k": "neg", "t": "fill", "neg": 1, "h": "Antworte mit „Non, …“ und benutze ne … rien.", "q": "Tu as bu quelque chose ?", "a": ["je n'ai rien bu"], "s": 2, "id": "olgs"}, {"k": "neg", "t": "fill", "neg": 1, "h": "Antworte mit „Non, …“ und benutze ne … jamais.", "q": "Tu prends souvent le bus ?", "a": ["je ne prends jamais le bus"], "s": 2, "id": "sfug"}, {"k": "neg", "t": "fill", "neg": 1, "h": "Antworte mit „Non, …“ und benutze ne … personne.", "q": "Tu attends quelqu’un ?", "a": ["je n'attends personne"], "s": 2, "id": "opl4"}, {"k": "neg", "t": "fill", "neg": 1, "h": "Antworte mit „Non, …“ und benutze ne … rien.", "q": "Vous avez compris quelque chose ?", "a": ["nous n'avons rien compris"], "s": 2, "id": "1clx"}, {"k": "neg", "t": "fill", "neg": 1, "h": "Antworte mit „Non, …“ und benutze ne … jamais.", "q": "Ton frère se lève parfois tôt ?", "a": ["il ne se lève jamais tôt"], "s": 2, "id": "jxt5"}, {"k": "neg", "t": "fill", "neg": 1, "h": "Antworte mit „Non, …“ und benutze ne … personne.", "q": "Tu as parlé à quelqu’un ?", "a": ["je n'ai parlé à personne"], "s": 2, "id": "69gr"}, {"k": "neg", "t": "fill", "neg": 1, "h": "Antworte mit „Non, …“ und benutze ne … jamais.", "q": "Tu regardais souvent la télé autrefois ?", "a": ["je ne regardais jamais la télé", "je ne regardais jamais la télé autrefois"], "s": 2, "id": "k4cv"}, {"k": "neg", "t": "mc", "h": "Verneinung", "q": "Welcher Satz ist richtig?", "o": ["Je n’ai personne trouvé.", "Je n’ai trouvé personne.", "Je ne personne ai trouvé."], "c": 1, "why": "Im passé composé steht <b>personne hinter dem Partizip<\/b>.", "s": 2, "id": "mv2y"}, {"k": "neg", "t": "mc", "h": "Verneinung", "q": "Welcher Satz ist richtig?", "o": ["Il n’a rien dit.", "Il n’a dit rien.", "Il ne rien a dit."], "c": 0, "why": "Im passé composé steht <b>rien vor dem Partizip<\/b> – wie pas.", "s": 2, "id": "t47n"}, {"k": "neg", "t": "mc", "h": "Verneinung", "q": "Welcher Satz ist richtig?", "o": ["Nous ne nous jamais disputons.", "Nous nous ne disputons jamais.", "Nous ne nous disputons jamais."], "c": 2, "why": "Bei pronominalen Verben steht <b>ne vor dem Reflexivpronomen<\/b>.", "s": 2, "id": "t5ny"}, {"k": "neg", "t": "mc", "h": "Verneinung", "q": "Welcher Satz ist richtig?", "o": ["Je ne veux voir personne.", "Je ne veux personne voir.", "Je veux ne voir personne."], "c": 0, "why": "Mit Infinitiv: <b>ne<\/b> vor dem konjugierten Verb, <b>personne<\/b> hinter dem Infinitiv.", "s": 2, "id": "lnu6"}, {"k": "neg", "t": "mc", "h": "Verneinung", "q": "Was bedeutet „Personne n’est venu.“?", "o": ["Eine Person ist gekommen.", "Niemand ist gekommen.", "Jeder ist gekommen."], "c": 1, "why": "<b>Personne<\/b> kann auch Subjekt sein: Personne ne … = niemand.", "s": 2, "id": "d6ab"}, {"k": "pic", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "der Hafen", "a": ["le port", "port"], "s": 2, "id": "oso9"}, {"k": "pic", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "das Segelboot", "a": ["le bateau à voile", "bateau à voile"], "s": 2, "id": "ik3o"}, {"k": "pic", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "das Segel", "a": ["la voile", "voile"], "s": 2, "id": "5mil"}, {"k": "pic", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "der Kai", "a": ["le quai", "quai"], "s": 2, "id": "dp49"}, {"k": "pic", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "die Möwe", "a": ["la mouette", "mouette"], "s": 2, "id": "50ub"}, {"k": "pic", "t": "fill", "h": "Wie heißt das auf Französisch?", "q": "die Basilika", "a": ["la basilique", "basilique"], "s": 2, "id": "5mpe"}, {"k": "pic", "t": "mc", "img": 1, "h": "Schau dir das Bild an.", "q": "Qu’est-ce qu’il y a au premier plan ?", "o": ["la mer et un grand bateau à voile", "des maisons colorées", "une colline"], "c": 0, "why": "Au premier plan = vorne, unten im Bild.", "s": 2, "id": "pybe"}, {"k": "pic", "t": "mc", "img": 1, "h": "Schau dir das Bild an.", "q": "Où est la basilique ?", "o": ["au premier plan, à gauche", "à l’arrière-plan, à droite, sur une colline", "au centre, sur la mer"], "c": 1, "why": "À l’arrière-plan = hinten; à droite = rechts.", "s": 2, "id": "u65v"}, {"k": "pic", "t": "mc", "img": 1, "h": "Schau dir das Bild an.", "q": "Où est le soleil ?", "o": ["en haut, à gauche", "en haut, à droite", "au centre"], "c": 0, "why": "En haut = oben.", "s": 2, "id": "choh"}, {"k": "pic", "t": "mc", "img": 1, "h": "Schau dir das Bild an.", "q": "Combien de bateaux est-ce qu’on voit ?", "o": ["deux", "trois", "quatre"], "c": 1, "why": "Ein großes Boot vorne, zwei kleinere in der Mitte.", "s": 2, "id": "1w9b"}, {"k": "pic", "t": "mc", "img": 1, "h": "Schau dir das Bild an.", "q": "Qu’est-ce qu’il y a derrière les bateaux ?", "o": ["le quai et des maisons", "un champ de lavande", "des rochers"], "c": 0, "why": "Derrière = hinter.", "s": 2, "id": "urop"}, {"k": "pic", "t": "mc", "img": 1, "h": "Schau dir das Bild an.", "q": "Quel temps fait-il ?", "o": ["Il pleut.", "Il fait beau.", "Il neige."], "c": 1, "why": "Soleil, ciel bleu, un seul nuage → il fait beau.", "s": 2, "id": "6sct"}, {"k": "akzente", "s": 1, "t": "fill", "q": "die Mutter", "a": ["la mère", "mère"], "h": "Wie heißt das auf Französisch? Achte auf die Akzente.", "id": "pn84"}, {"k": "akzente", "s": 1, "t": "fill", "q": "der Vater", "a": ["le père", "père"], "h": "Wie heißt das auf Französisch? Achte auf die Akzente.", "id": "keap"}, {"k": "akzente", "s": 1, "t": "fill", "q": "der Bruder", "a": ["le frère", "frère"], "h": "Wie heißt das auf Französisch? Achte auf die Akzente.", "id": "sbls"}, {"k": "akzente", "s": 1, "t": "fill", "q": "sehr", "a": ["très"], "h": "Wie heißt das auf Französisch? Achte auf die Akzente.", "id": "zqgu"}, {"k": "akzente", "s": 1, "t": "fill", "q": "danach, nach (zeitlich)", "a": ["après"], "h": "Wie heißt das auf Französisch? Achte auf die Akzente.", "id": "awlp"}, {"k": "akzente", "s": 1, "t": "fill", "q": "der Umzug, die Parade", "a": ["le défilé", "défilé"], "h": "Wie heißt das auf Französisch? Achte auf die Akzente.", "id": "8eps"}, {"k": "akzente", "s": 1, "t": "fill", "q": "schon", "a": ["déjà"], "h": "Wie heißt das auf Französisch? Achte auf die Akzente.", "id": "59si"}, {"k": "akzente", "s": 1, "t": "fill", "q": "der Sommer", "a": ["l'été", "été"], "h": "Wie heißt das auf Französisch? Achte auf die Akzente.", "id": "nj0d"}, {"k": "akzente", "s": 1, "t": "fill", "q": "das Fest", "a": ["la fête", "fête"], "h": "Wie heißt das auf Französisch? Achte auf die Akzente.", "id": "rzlj"}, {"k": "akzente", "s": 1, "t": "fill", "q": "das Fenster", "a": ["la fenêtre", "fenêtre"], "h": "Wie heißt das auf Französisch? Achte auf die Akzente.", "id": "2ubf"}, {"k": "neg_pc", "s": 1, "t": "fill", "q": "Elle est allée au parc. → Elle ___ au parc.", "a": ["n'est pas allée"], "h": "Verneine den Satz mit ne … pas.", "id": "xtjl"}, {"k": "neg_pc", "s": 1, "t": "fill", "q": "Nous avons regardé le défilé. → Nous ___ le défilé.", "a": ["n'avons pas regardé"], "h": "Verneine den Satz mit ne … pas.", "id": "4lmr"}, {"k": "neg_pc", "s": 1, "t": "fill", "q": "Je me suis levé tôt. → Je ___ tôt.", "a": ["ne me suis pas levé"], "h": "Verneine den Satz mit ne … pas.", "id": "kmn2"}, {"k": "neg_pc", "s": 1, "t": "fill", "q": "Ils se sont reposés. → Ils ___ .", "a": ["ne se sont pas reposés"], "h": "Verneine den Satz mit ne … pas.", "id": "m09a"}, {"k": "neg_pc", "s": 1, "t": "fill", "q": "Tu as ouvert la fenêtre. → Tu ___ la fenêtre.", "a": ["n'as pas ouvert"], "h": "Verneine den Satz mit ne … pas.", "id": "zam1"}, {"k": "neg_pc", "s": 1, "t": "fill", "q": "Vous vous êtes amusés ? → Vous ___ ?", "a": ["ne vous êtes pas amusés"], "h": "Verneine den Satz mit ne … pas.", "id": "dmt6"}, {"k": "neg_pc", "s": 1, "t": "fill", "q": "Emma s’est dépêchée. → Emma ___ .", "a": ["ne s'est pas dépêchée"], "h": "Verneine den Satz mit ne … pas.", "id": "duxc"}, {"k": "neg_pc", "s": 1, "t": "fill", "q": "Lotte a visité l’Atomium. → Lotte ___ l’Atomium.", "a": ["n'a pas visité"], "h": "Verneine den Satz mit ne … pas.", "id": "qq2d"}, {"k": "neg_pc", "s": 1, "t": "order", "q": "Ich (Emma) bin nicht spät ins Bett gegangen.", "w": ["Je", "ne", "me", "suis", "pas", "couchée", "tard."], "h": "Bringe die Wörter in die richtige Reihenfolge.", "id": "890j"}, {"k": "neg_pc", "s": 1, "t": "order", "q": "Wir haben nicht im See gebadet.", "w": ["Nous", "ne", "nous", "sommes", "pas", "baignés", "dans", "le", "lac."], "h": "Bringe die Wörter in die richtige Reihenfolge.", "id": "lp46"}, {"k": "neg_pc", "s": 1, "t": "fill", "q": "Nous nous sommes couchés tard. → Nous ___ tard.", "a": ["ne nous sommes pas couchés"], "h": "Verneine den Satz mit ne … pas.", "id": "0tys"}, {"k": "neg_pc", "s": 1, "t": "fill", "q": "Léa, tu t’es reposée ? → Léa, tu ___ ?", "a": ["ne t'es pas reposée"], "h": "Verneine den Satz mit ne … pas.", "id": "2n81"}, {"k": "neg_pc", "s": 1, "t": "fill", "q": "Les filles se sont déguisées. → Les filles ___ .", "a": ["ne se sont pas déguisées"], "h": "Verneine den Satz mit ne … pas.", "id": "0hzt"}, {"k": "neg_pc", "s": 1, "t": "fill", "q": "Je me suis baigné dans le lac. → Je ___ dans le lac.", "a": ["ne me suis pas baigné"], "h": "Verneine den Satz mit ne … pas.", "id": "7pno"}, {"k": "neg_pc", "s": 1, "t": "fill", "q": "Paul s’est entraîné samedi. → Paul ___ samedi.", "a": ["ne s'est pas entraîné"], "h": "Verneine den Satz mit ne … pas.", "id": "t90v"}, {"k": "neg_pc", "s": 1, "t": "fill", "q": "Emma et Lotte, vous vous êtes préparées pour la fête ? → Emma et Lotte, vous ___ pour la fête ?", "a": ["ne vous êtes pas préparées"], "h": "Verneine den Satz mit ne … pas.", "id": "44l8"}, {"k": "neg_pc", "s": 1, "t": "order", "q": "Mein Bruder hat sich nicht beeilt.", "w": ["Mon", "frère", "ne", "s’est", "pas", "dépêché."], "h": "Bringe die Wörter in die richtige Reihenfolge.", "id": "zrxf"}, {"k": "neg_pc", "s": 1, "t": "order", "q": "Ihr (Léa und Emma) habt euch nicht gelangweilt.", "w": ["Vous", "ne", "vous", "êtes", "pas", "ennuyées."], "h": "Bringe die Wörter in die richtige Reihenfolge.", "id": "9ys8"}, {"k": "refl_pc", "s": 1, "t": "fill", "q": "Emma : « Samedi, je ___ à sept heures. » (se lever)", "a": ["me suis levée"], "h": "Setze das Verb im passé composé ein.", "id": "hyjo"}, {"k": "refl_pc", "s": 1, "t": "fill", "q": "Paul ___ pour prendre le bus. (se dépêcher)", "a": ["s'est dépêché"], "h": "Setze das Verb im passé composé ein.", "id": "r8f5"}, {"k": "refl_pc", "s": 1, "t": "fill", "q": "Les filles ___ au défilé. (s’amuser)", "a": ["se sont amusées"], "h": "Setze das Verb im passé composé ein.", "id": "ii3z"}, {"k": "refl_pc", "s": 1, "t": "fill", "q": "Lucas : « Mon frère et moi, nous ___ au parc. » (se reposer)", "a": ["nous sommes reposés"], "h": "Setze das Verb im passé composé ein.", "id": "q75l"}, {"k": "refl_pc", "s": 1, "t": "fill", "q": "Léa, tu ___ très vite ! (se préparer)", "a": ["t'es préparée"], "h": "Setze das Verb im passé composé ein.", "id": "h5qg"}, {"k": "refl_pc", "s": 1, "t": "fill", "q": "Mes parents ___ dans le lac. (se baigner)", "a": ["se sont baignés"], "h": "Setze das Verb im passé composé ein.", "id": "5gnt"}, {"k": "refl_pc", "s": 1, "t": "fill", "q": "Ma sœur ___ en princesse. (se déguiser)", "a": ["s'est déguisée"], "h": "Setze das Verb im passé composé ein.", "id": "lrhe"}, {"k": "refl_pc", "s": 1, "t": "fill", "q": "Monsieur Martin, vous ___ tard ? (se coucher)", "a": ["vous êtes couché"], "h": "Setze das Verb im passé composé ein.", "id": "0bu8"}, {"k": "refl_pc", "s": 1, "t": "order", "q": "Ich (Noah) habe mich beeilt.", "w": ["Je", "me", "suis", "dépêché."], "h": "Bringe die Wörter in die richtige Reihenfolge.", "id": "xtjk"}, {"k": "refl_pc", "s": 1, "t": "order", "q": "Sie (Emma und Lotte) haben sich gut amüsiert.", "w": ["Elles", "se", "sont", "bien", "amusées."], "h": "Bringe die Wörter in die richtige Reihenfolge.", "id": "lr2m"}, {"k": "refl_fc", "s": 1, "t": "fill", "q": "Demain, je ___ tôt. (se lever)", "a": ["vais me lever"], "h": "Setze das Verb im futur composé ein.", "id": "8biu"}, {"k": "refl_fc", "s": 1, "t": "fill", "q": "Ce soir, tu ___ à dix heures. (se coucher)", "a": ["vas te coucher"], "h": "Setze das Verb im futur composé ein.", "id": "1qoc"}, {"k": "refl_fc", "s": 1, "t": "fill", "q": "Samedi, nous ___ dans le lac. (se baigner)", "a": ["allons nous baigner"], "h": "Setze das Verb im futur composé ein.", "id": "uqma"}, {"k": "refl_fc", "s": 1, "t": "fill", "q": "Elles ___ pour la fête. (se préparer)", "a": ["vont se préparer"], "h": "Setze das Verb im futur composé ein.", "id": "ib0n"}, {"k": "refl_fc", "s": 1, "t": "fill", "q": "Vous ___ cet après-midi ? (se reposer)", "a": ["allez vous reposer"], "h": "Setze das Verb im futur composé ein.", "id": "aoiz"}, {"k": "refl_fc", "s": 1, "t": "fill", "q": "Il ___ . (ne pas – se dépêcher)", "a": ["ne va pas se dépêcher"], "h": "Setze das Verb im futur composé ein.", "id": "rjfq"}, {"k": "refl_fc", "s": 1, "t": "fill", "q": "Je ___ pour la fête. (ne pas – se déguiser)", "a": ["ne vais pas me déguiser"], "h": "Setze das Verb im futur composé ein.", "id": "b20j"}, {"k": "refl_fc", "s": 1, "t": "fill", "q": "Nous ___ sans toi. (ne pas – s’amuser)", "a": ["n'allons pas nous amuser"], "h": "Setze das Verb im futur composé ein.", "id": "r2qr"}, {"k": "refl_fc", "s": 1, "t": "order", "q": "Wir werden uns nicht beeilen.", "w": ["Nous", "n’allons", "pas", "nous", "dépêcher."], "h": "Bringe die Wörter in die richtige Reihenfolge.", "id": "jfes"}, {"k": "refl_fc", "s": 1, "t": "order", "q": "Er wird im See baden.", "w": ["Il", "va", "se", "baigner", "dans", "le", "lac."], "h": "Bringe die Wörter in die richtige Reihenfolge.", "id": "f7u5"}, {"k": "y", "s": 1, "t": "fill", "q": "Ersetze die Ortsangabe durch y: Nous allons au parc.", "a": ["Nous y allons"], "h": "", "id": "olyf"}, {"k": "y", "s": 1, "t": "fill", "q": "Ersetze die Ortsangabe durch y: Lotte ne va jamais à la piscine.", "a": ["Lotte n'y va jamais"], "h": "", "id": "xhw4"}, {"k": "y", "s": 1, "t": "fill", "q": "Ersetze die Ortsangabe durch y: Je vais aller à Bruxelles.", "a": ["Je vais y aller"], "h": "", "id": "3kic"}, {"k": "y", "s": 1, "t": "fill", "q": "Ersetze die Ortsangabe durch y: Emma veut rester à Lyon.", "a": ["Emma veut y rester"], "h": "", "id": "pacn"}, {"k": "y", "s": 1, "t": "fill", "q": "Ersetze die Ortsangabe durch y: Ils ne vont pas aller au cinéma.", "a": ["Ils ne vont pas y aller"], "h": "", "id": "fz5i"}, {"k": "y", "s": 1, "t": "fill", "q": "Ersetze die Ortsangabe durch y: On peut se baigner dans le lac.", "a": ["On peut s'y baigner"], "h": "", "id": "js2g"}, {"k": "y", "s": 1, "t": "fill", "q": "Ersetze die Ortsangabe durch y: Vous habitez à Marseille ?", "a": ["Vous y habitez"], "h": "", "id": "6q4t"}, {"k": "y", "s": 1, "t": "fill", "q": "Ersetze die Ortsangabe durch y: Tu ne peux pas rester au parc.", "a": ["Tu ne peux pas y rester"], "h": "", "id": "s60b"}, {"k": "y", "s": 1, "t": "order", "q": "Ich werde nicht dorthin gehen.", "w": ["Je", "ne", "vais", "pas", "y", "aller."], "h": "Bringe die Wörter in die richtige Reihenfolge.", "id": "njyd"}, {"k": "y", "s": 1, "t": "order", "q": "Wir sind gestern dorthin gegangen.", "w": ["Nous", "y", "sommes", "allés", "hier."], "h": "Bringe die Wörter in die richtige Reihenfolge.", "id": "kpth"}, {"k": "ouvrir", "s": 1, "t": "fill", "q": "Tu ___ la porte ? (ouvrir)", "a": ["ouvres"], "h": "Setze die richtige Form ein.", "id": "cd7s"}, {"k": "ouvrir", "s": 1, "t": "fill", "q": "Nous ___ des fleurs à Emma. (offrir)", "a": ["offrons"], "h": "Setze die richtige Form ein.", "id": "7b2i"}, {"k": "ouvrir", "s": 1, "t": "fill", "q": "Ils ___ un cadeau. (offrir)", "a": ["offrent"], "h": "Setze die richtige Form ein.", "id": "iijp"}, {"k": "ouvrir", "s": 1, "t": "fill", "q": "Vous ___ la fenêtre ? (ouvrir)", "a": ["ouvrez"], "h": "Setze die richtige Form ein.", "id": "qy2c"}, {"k": "ouvrir", "s": 1, "t": "fill", "q": "Hier, Lotte ___ un livre à son frère. (offrir, passé composé)", "a": ["a offert"], "h": "Setze die richtige Form ein.", "id": "bguh"}, {"k": "ouvrir", "s": 1, "t": "fill", "q": "Les magasins ___ à neuf heures. (ouvrir)", "a": ["ouvrent"], "h": "Setze die richtige Form ein.", "id": "rl8c"}, {"k": "ouvrir", "s": 1, "t": "fill", "q": "Nous ___ le cadeau. (ouvrir, passé composé)", "a": ["avons ouvert"], "h": "Setze die richtige Form ein.", "id": "zh5j"}, {"k": "ouvrir", "s": 1, "t": "fill", "q": "Demain, tu ___ des fleurs ? (offrir, futur composé)", "a": ["vas offrir"], "h": "Setze die richtige Form ein.", "id": "nvur"}, {"k": "ouvrir", "s": 1, "t": "fill", "q": "Elle ___ la porte. (ne pas – ouvrir)", "a": ["n'ouvre pas"], "h": "Setze die richtige Form ein.", "id": "ld6u"}, {"k": "ouvrir", "s": 1, "t": "fill", "q": "Ils ___ la ville. (découvrir, passé composé)", "a": ["ont découvert"], "h": "Setze die richtige Form ein.", "id": "rvri"}, {"k": "zeitangaben", "s": 1, "t": "fill", "q": "montags (jeden Montag)", "a": ["le lundi"], "h": "Wie heißt das auf Französisch?", "id": "ovrz"}, {"k": "zeitangaben", "s": 1, "t": "fill", "q": "am Samstag (diesen Samstag)", "a": ["samedi"], "h": "Wie heißt das auf Französisch?", "id": "6bds"}, {"k": "zeitangaben", "s": 1, "t": "fill", "q": "morgens, am Morgen", "a": ["le matin"], "h": "Wie heißt das auf Französisch?", "id": "ob58"}, {"k": "zeitangaben", "s": 1, "t": "fill", "q": "heute Abend", "a": ["ce soir"], "h": "Wie heißt das auf Französisch?", "id": "jeqh"}, {"k": "zeitangaben", "s": 1, "t": "fill", "q": "am Wochenende", "a": ["le week-end", "le weekend"], "h": "Wie heißt das auf Französisch?", "id": "3ckw"}, {"k": "zeitangaben", "s": 1, "t": "fill", "q": "um zehn Uhr", "a": ["à dix heures", "à 10 heures", "à 10h", "à 10 h"], "h": "Wie heißt das auf Französisch?", "id": "kx1k"}, {"k": "zeitangaben", "s": 1, "t": "fill", "q": "gestern", "a": ["hier"], "h": "Wie heißt das auf Französisch?", "id": "6qm2"}, {"k": "zeitangaben", "s": 1, "t": "fill", "q": "nachmittags, am Nachmittag", "a": ["l'après-midi"], "h": "Wie heißt das auf Französisch?", "id": "pm2a"}, {"k": "zeitangaben", "s": 1, "t": "fill", "q": "nächste Woche", "a": ["la semaine prochaine"], "h": "Wie heißt das auf Französisch?", "id": "wb58"}, {"k": "zeitangaben", "s": 1, "t": "mc", "q": "« Le dimanche, je fais du vélo. » bedeutet:", "o": ["Sonntags fahre ich Rad.", "Am (kommenden) Sonntag fahre ich Rad."], "c": 0, "h": "Wie heißt das auf Französisch?", "id": "pi72"}, {"k": "konnektoren", "s": 1, "t": "mc", "q": "Cher journal, ___, je me suis levée à six heures.", "o": ["d’abord", "enfin", "mais"], "c": 0, "h": "Welcher Konnektor passt?", "id": "ds1d"}, {"k": "konnektoren", "s": 1, "t": "mc", "q": "Je me suis dépêchée ___ le défilé a commencé à dix heures.", "o": ["parce que", "d’abord", "ensuite"], "c": 0, "h": "Welcher Konnektor passt?", "id": "mpvy"}, {"k": "konnektoren", "s": 1, "t": "mc", "q": "___, nous avons pris le métro.", "o": ["Ensuite", "Parce que", "Mais"], "c": 0, "h": "Welcher Konnektor passt?", "id": "1jmp"}, {"k": "konnektoren", "s": 1, "t": "mc", "q": "Le défilé était super, ___ il y avait beaucoup de monde.", "o": ["mais", "d’abord", "enfin"], "c": 0, "h": "Welcher Konnektor passt?", "id": "nqfq"}, {"k": "konnektoren", "s": 1, "t": "mc", "q": "___ le défilé, nous avons mangé des frites.", "o": ["Après", "Parce que", "Mais"], "c": 0, "h": "Welcher Konnektor passt?", "id": "spub"}, {"k": "konnektoren", "s": 1, "t": "mc", "q": "___, nous nous sommes reposées au parc.", "o": ["Puis", "Parce que", "Mais"], "c": 0, "h": "Welcher Konnektor passt?", "id": "78za"}, {"k": "konnektoren", "s": 1, "t": "mc", "q": "___, nous avons regardé le feu d’artifice.", "o": ["Le soir", "D’abord", "Parce que"], "c": 0, "h": "Welcher Konnektor passt?", "id": "xx4a"}, {"k": "konnektoren", "s": 1, "t": "mc", "q": "___, je me suis couchée très tard. Quelle journée !", "o": ["Enfin", "D’abord", "Parce que"], "c": 0, "h": "Welcher Konnektor passt?", "id": "f9es"}, {"k": "konnektoren", "s": 1, "t": "fill", "q": "zuerst", "a": ["d'abord"], "h": "Welcher Konnektor passt?", "id": "r9e8"}, {"k": "konnektoren", "s": 1, "t": "fill", "q": "weil", "a": ["parce que"], "h": "Welcher Konnektor passt?", "id": "jq1w"}], "topics": {"voc": {"title": "Wortschatz der Unité 2", "rule": "<p>Schreibe das französische Wort – bei Nomen am besten mit Artikel. In der Klassenarbeit bekommst du <b>keinen Anfangsbuchstaben<\/b>: Das ganze Wort muss stimmen, <b>mit allen Akzenten<\/b>.<\/p>"}, "vtext": {"title": "Wortschatz im Text", "rule": "<p>Lies den ganzen Satz und setze das passende französische Wort ein. Die deutsche Angabe steht in Klammern.<\/p>"}, "impf": {"title": "Das imparfait", "rule": "<p><b>Stamm von nous<\/b> (Präsens) <b>+ Endung<\/b>: <span class=\"fr\">nous finiss|ons → je finiss<b>ais<\/b><\/span><\/p><table><tr><td class=\"fr\">je -ais<\/td><td class=\"fr\">nous -ions<\/td><\/tr><tr><td class=\"fr\">tu -ais<\/td><td class=\"fr\">vous -iez<\/td><\/tr><tr><td class=\"fr\">il/elle/on -ait<\/td><td class=\"fr\">ils/elles -aient<\/td><\/tr><\/table><p>Ausnahme: <span class=\"fr\">être → j’<b>ét<\/b>ais<\/span>. Achtung: <span class=\"fr\">je mangeais, je commençais<\/span> (aber <span class=\"fr\">nous mangions, nous commencions<\/span>).<\/p>"}, "conn": {"title": "connaître und courir", "rule": "<table><tr><th>connaître<\/th><th>courir<\/th><\/tr><tr><td class=\"fr\">je connais, tu connais, il connaît<\/td><td class=\"fr\">je cours, tu cours, il court<\/td><\/tr><tr><td class=\"fr\">nous connaissons, vous connaissez, ils connaissent<\/td><td class=\"fr\">nous courons, vous courez, ils courent<\/td><\/tr><tr><td class=\"fr\">passé composé: j’ai connu<\/td><td class=\"fr\">passé composé: j’ai couru<\/td><\/tr><tr><td class=\"fr\">imparfait: je connaissais<\/td><td class=\"fr\">imparfait: je courais<\/td><\/tr><\/table>"}, "ippc": {"title": "imparfait oder passé composé?", "rule": "<p><b>imparfait<\/b> = Hintergrund: Beschreibung, Zustand, Gewohnheit (<span class=\"fr\">autrefois, tous les jours, toujours, souvent, d’habitude<\/span>).<\/p><p><b>passé composé<\/b> = Ereignis: abgeschlossene Handlung, etwas Neues passiert (<span class=\"fr\">hier, un jour, soudain, tout à coup, d’abord … ensuite<\/span>).<\/p><p class=\"fr\">Je dormais (Hintergrund) quand le téléphone a sonné (Ereignis).<\/p>"}, "neg": {"title": "ne … personne / ne … rien / ne … jamais", "rule": "<p><b>ne<\/b> steht vor dem konjugierten Verb (und vor dem Reflexivpronomen).<\/p><p>Im passé composé stehen <b>rien<\/b> und <b>jamais<\/b> vor dem Partizip, <b>personne<\/b> dahinter: <span class=\"fr\">Je n’ai rien vu. · Je n’ai jamais vu … · Je n’ai vu personne.<\/span><\/p><p>Antwort auf <span class=\"fr\">quelqu’un<\/span> → personne, auf <span class=\"fr\">quelque chose<\/span> → rien, auf <span class=\"fr\">souvent / parfois<\/span> → jamais.<\/p>"}, "pic": {"title": "Ein Bild beschreiben", "rule": "<p><span class=\"fr\">au premier plan<\/span> (vorne) · <span class=\"fr\">au centre<\/span> (in der Mitte) · <span class=\"fr\">à l’arrière-plan<\/span> (hinten) · <span class=\"fr\">à gauche / à droite<\/span> · <span class=\"fr\">en haut / en bas<\/span> · <span class=\"fr\">devant / derrière<\/span><\/p>"}, "akzente": {"title": "Akzente richtig setzen", "rule": "<p>Im Französischen gehören die Akzente zum Wort – ohne Akzent ist das Wort falsch geschrieben.<\/p>\n <ul><li><b>é<\/b> (accent aigu): <span class=\"fr\">défilé, été, préparé<\/span><\/li>\n <li><b>è<\/b> (accent grave): <span class=\"fr\">mère, père, frère, très, après<\/span><\/li>\n <li><b>ê<\/b> (accent circonflexe): <span class=\"fr\">fête, fenêtre<\/span><\/li>\n <li><b>à<\/b>: <span class=\"fr\">à Paris, déjà, voilà<\/span> · <b>ç<\/b>: <span class=\"fr\">ça, français<\/span><\/li><\/ul>\n <p>Tipp: Die Akzent-Knöpfe unter dem Eingabefeld helfen beim Tippen.<\/p>"}, "neg_pc": {"title": "Verneinung im passé composé", "rule": "<p>Die Verneinung umschließt das <b>Hilfsverb<\/b>: <b>ne + Hilfsverb + pas + Partizip<\/b>.<\/p>\n <p class=\"fr\">Je n’ai pas mangé. · Elle n’est pas venue.<\/p>\n <p>Bei reflexiven Verben gehört das Reflexivpronomen mit in die „Klammer“: <b>ne + me/te/se … + Hilfsverb + pas + Partizip<\/b>.<\/p>\n <p class=\"fr\">Je ne me suis pas levé(e). · Ils ne se sont pas reposés.<\/p>\n <p>Vor einem Vokal wird <b>ne<\/b> zu <b>n’<\/b>: <span class=\"fr\">Je n’ai pas …<\/span><\/p>"}, "refl_pc": {"title": "Reflexive Verben im passé composé", "rule": "<p>Reflexive Verben bilden das passé composé <b>immer mit être<\/b>.<\/p>\n <p>Reihenfolge: <b>Subjekt + Reflexivpronomen + être + Partizip<\/b><\/p>\n <table><tr><td class=\"fr\">je me suis levé(e)<\/td><td class=\"fr\">nous nous sommes levé(e)s<\/td><\/tr>\n <tr><td class=\"fr\">tu t’es levé(e)<\/td><td class=\"fr\">vous vous êtes levé(e)(s)<\/td><\/tr>\n <tr><td class=\"fr\">il/on s’est levé · elle s’est levée<\/td><td class=\"fr\">ils se sont levés · elles se sont levées<\/td><\/tr><\/table>\n <p>Das Partizip richtet sich nach dem Subjekt: weiblich <b>+e<\/b>, Plural <b>+s<\/b>.<\/p>"}, "refl_fc": {"title": "Reflexive Verben im futur composé", "rule": "<p><b>futur composé = aller (Präsens) + Infinitiv<\/b><\/p>\n <p>Bei reflexiven Verben steht das Reflexivpronomen <b>direkt vor dem Infinitiv<\/b> und passt zum Subjekt:<\/p>\n <p class=\"fr\">Je vais me lever. · Tu vas te lever. · Nous allons nous lever. · Ils vont se lever.<\/p>\n <p>Die Verneinung umschließt <b>aller<\/b>: <span class=\"fr\">Je ne vais pas me lever.<\/span><\/p>"}, "y": {"title": "Das Pronomen y an der richtigen Stelle", "rule": "<p><b>y<\/b> ersetzt eine Ortsangabe (<span class=\"fr\">à Paris, au parc, en France, dans le lac …<\/span>).<\/p>\n <ul><li>y steht <b>vor dem konjugierten Verb<\/b>: <span class=\"fr\">J’y vais. · Je n’y vais pas.<\/span><\/li>\n <li>Gibt es einen <b>Infinitiv<\/b> (nach aller, vouloir, pouvoir …), steht y <b>direkt vor dem Infinitiv<\/b>: <span class=\"fr\">Je vais y aller. · Je ne veux pas y rester. · On peut s’y baigner.<\/span><\/li>\n <li>Im passé composé steht y vor dem Hilfsverb: <span class=\"fr\">Nous y sommes allés.<\/span><\/li><\/ul>"}, "ouvrir": {"title": "ouvrir und offrir", "rule": "<p><b>ouvrir<\/b> (öffnen) und <b>offrir<\/b> (schenken) werden im Präsens wie Verben auf -er konjugiert:<\/p>\n <p class=\"fr\">j’ouvre, tu ouvres, il ouvre, nous ouvrons, vous ouvrez, ils ouvrent<\/p>\n <p class=\"fr\">j’offre, tu offres, il offre, nous offrons, vous offrez, ils offrent<\/p>\n <p>Das passé composé bildet man mit <b>avoir<\/b> und einem unregelmäßigen Partizip: <span class=\"fr\">j’ai ouvert, j’ai offert<\/span> – genauso <span class=\"fr\">découvrir → découvert<\/span>.<\/p>"}, "zeitangaben": {"title": "Zeitangaben", "rule": "<table><tr><td class=\"fr\">le lundi<\/td><td>montags (jeden Montag)<\/td><\/tr>\n <tr><td class=\"fr\">lundi<\/td><td>am (kommenden) Montag<\/td><\/tr>\n <tr><td class=\"fr\">le matin / l’après-midi / le soir<\/td><td>morgens / nachmittags / abends<\/td><\/tr>\n <tr><td class=\"fr\">ce matin / ce soir<\/td><td>heute Morgen / heute Abend<\/td><\/tr>\n <tr><td class=\"fr\">le week-end<\/td><td>am Wochenende<\/td><\/tr>\n <tr><td class=\"fr\">à huit heures<\/td><td>um acht Uhr<\/td><\/tr>\n <tr><td class=\"fr\">hier / demain<\/td><td>gestern / morgen<\/td><\/tr>\n <tr><td class=\"fr\">la semaine prochaine<\/td><td>nächste Woche<\/td><\/tr><\/table>\n <p>Achtung: Vor Wochentagen und Tageszeiten steht <b>kein<\/b> <span class=\"fr\">à<\/span> oder <span class=\"fr\">en<\/span>.<\/p>"}, "konnektoren": {"title": "Konnektoren: Sätze verbinden", "rule": "<p>Konnektoren machen aus einzelnen Sätzen einen zusammenhängenden Text:<\/p>\n <table><tr><td class=\"fr\">d’abord<\/td><td>zuerst<\/td><td class=\"fr\">parce que<\/td><td>weil<\/td><\/tr>\n <tr><td class=\"fr\">ensuite / puis<\/td><td>dann<\/td><td class=\"fr\">mais<\/td><td>aber<\/td><\/tr>\n <tr><td class=\"fr\">après<\/td><td>danach<\/td><td class=\"fr\">alors<\/td><td>also, da<\/td><\/tr>\n <tr><td class=\"fr\">le soir<\/td><td>am Abend<\/td><td class=\"fr\">enfin<\/td><td>schließlich<\/td><\/tr><\/table>\n <p>In deinem nächsten Text: Benutze mindestens vier verschiedene Konnektoren!<\/p>"}}, "plan": [{"d": "2026-12-10", "title": "Wortschatz & imparfait-Formen", "ds2": ["voc", "impf"], "ds1": ["akzente"], "rev": 0.15, "share1": 0.3}, {"d": "2026-12-11", "title": "imparfait oder passé composé?", "ds2": ["ippc", "voc"], "ds1": ["refl_pc"], "rev": 0.2, "share1": 0.3}, {"d": "2026-12-12", "title": "Verneinung: personne, rien, jamais", "ds2": ["neg", "voc"], "ds1": ["neg_pc"], "rev": 0.2, "share1": 0.3}, {"d": "2026-12-13", "title": "connaître, courir & ein Bild beschreiben", "ds2": ["conn", "pic", "impf"], "ds1": ["y", "zeitangaben"], "rev": 0.2, "share1": 0.3}, {"d": "2026-12-14", "title": "Wortschatz im Text & imparfait / passé composé", "ds2": ["vtext", "ippc", "voc"], "ds1": ["refl_fc", "ouvrir"], "rev": 0.25, "share1": 0.25}, {"d": "2026-12-15", "title": "Generalprobe: alles gemischt", "ds2": ["voc", "vtext", "impf", "conn", "ippc", "neg", "pic"], "ds1": ["akzente", "neg_pc", "refl_pc", "refl_fc", "y", "ouvrir", "zeitangaben", "konnektoren"], "rev": 0.35, "share1": 0.25}]};
+const ITEMS=DATA.items,TOPICS=DATA.topics,PLAN=DATA.plan,GOAL=DATA.goal,IDLE=DATA.idle;
+const BY={};ITEMS.forEach(it=>BY[it.id]=it);
+
+/* ---------- Datum & Zeit ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+let TEST_DATE=null;
+function today(){return TEST_DATE||iso(new Date());}
+function hhmm(){const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes());}
+function dlabel(s){const [y,m,d]=s.split('-').map(Number);return WD[new Date(y,m-1,d).getDay()]+' '+pad(d)+'.'+pad(m)+'.';}
+function mmss(s){return Math.floor(s/60)+':'+pad(s%60);}
+function span(s){return pad(Math.floor(s/3600)).padStart(4,'0')+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60);}
+
+/* ---------- Speicher: ST.days[datum] = [aktive Sek., Aufgaben, richtig, erste Uhrzeit, letzte Uhrzeit, Interaktions-Nr.] ---------- */
+const KEY='f9e-tagestraining-'+DATA.key;
+let ST={v:1,b:'',days:{},td:'',tdone:''};
+let BOX={},TDONE=new Set();
+function load(raw){try{const s=JSON.parse(raw);if(s&&s.v===1)ST=Object.assign(ST,s);}catch(e){}
+  BOX={};for(let i=0;i+5<=ST.b.length;i+=5){const id=ST.b.slice(i,i+4);if(BY[id])BOX[id]=+ST.b[i+4];}
+  TDONE=new Set();if(ST.td===today())for(let i=0;i+4<=ST.tdone.length;i+=4)TDONE.add(ST.tdone.slice(i,i+4));}
+function snapshot(){ST.b=Object.keys(BOX).map(k=>k+BOX[k]).join('');ST.tdone=[...TDONE].join('');return JSON.stringify(ST);}
+function day(){const t=today();if(ST.td!==t){ST.td=t;TDONE=new Set();}
+  if(!ST.days[t])ST.days[t]=[0,0,0,hhmm(),hhmm(),-1];return ST.days[t];}
+
+/* ---------- Moodle (SCORM 1.2) ---------- */
+const LMS=(function(){
+  function find(w){for(let n=0;w&&n<12;n++){try{if(w.API)return w.API;}catch(e){return null;}if(!w.parent||w.parent===w)break;w=w.parent;}return null;}
+  let api=find(window);if(!api){try{if(window.opener)api=find(window.opener);}catch(e){}}
+  if(!api)return null;
+  try{if(String(api.LMSInitialize(''))!=='true')return null;}catch(e){return null;}
+  return api;
+})();
+(function(){
+  const p=new URLSearchParams(location.search);
+  if(!LMS&&/^\d{4}-\d\d-\d\d$/.test(p.get('datum')||''))TEST_DATE=p.get('datum');
+  if(!LMS&&p.has('reset')){try{localStorage.removeItem(KEY);}catch(e){}}
+})();
+if(LMS){load(LMS.LMSGetValue('cmi.suspend_data')||'');}
+else{try{load(localStorage.getItem(KEY)||'');}catch(e){}}
+
+function set(k,v){try{LMS.LMSSetValue(k,String(v));return String(LMS.LMSGetLastError())==='0';}catch(e){return false;}}
+function planDone(){return PLAN.filter(p=>(ST.days[p.d]||[0])[0]>=GOAL).length;}
+function pct(x){return x[1]?Math.round(x[2]/x[1]*100):0;}
+function extraDays(){return Object.keys(ST.days).filter(d=>!PLAN.some(p=>p.d===d)).sort();}
+function summary(){
+  const one=(d,x)=>`${d.slice(8)}.${d.slice(5,7)}. `+(x?`${x[0]>=GOAL?'OK':'offen'} ${Math.floor(x[0]/60)}min ${x[1]}A ${pct(x)}%`:'-');
+  const ex=extraDays();
+  return (PLAN.map(p=>one(p.d,ST.days[p.d])).join(' | ')+(ex.length?' | Extra: '+ex.map(d=>one(d,ST.days[d])).join(', '):'')).slice(0,255);
+}
+function writeDay(t){
+  const x=ST.days[t];if(!x)return;
+  for(let tryNo=0;tryNo<2;tryNo++){
+    if(x[5]<0||tryNo){const c=parseInt(LMS.LMSGetValue('cmi.interactions._count'),10);x[5]=isNaN(c)?0:c;}
+    const n='cmi.interactions.'+x[5]+'.';
+    if(!set(n+'id','Tag_'+t))continue;
+    set(n+'type','fill-in');
+    set(n+'time',x[4]+':00');
+    set(n+'student_response',`${mmss(x[0])} min aktiv, ${x[1]} Aufgaben, ${pct(x)} % richtig (${x[3]}-${x[4]} Uhr)`);
+    set(n+'correct_responses.0.pattern','mindestens '+mmss(GOAL)+' min');
+    set(n+'result',x[0]>=GOAL?'correct':'wrong');
+    set(n+'latency',span(x[0]));
+    return;
+  }
+}
+let dirty=false;
+function save(){dirty=true;const s=snapshot();
+  if(!LMS){try{localStorage.setItem(KEY,s);}catch(e){}return;}
+  try{
+    set('cmi.suspend_data',s);
+    set('cmi.core.lesson_location',summary());
+    set('cmi.core.score.min',0);set('cmi.core.score.max',100);
+    set('cmi.core.score.raw',Math.round(planDone()/PLAN.length*100));
+    set('cmi.core.lesson_status',planDone()>=PLAN.length?'completed':'incomplete');
+    if(ST.days[today()])writeDay(today());
+  }catch(e){}
+}
+function commit(){if(LMS&&dirty){try{LMS.LMSCommit('');dirty=false;}catch(e){}}}
+setInterval(commit,20000);
+let sessSec=0,ended=false;
+function end(){if(ended||!LMS)return;ended=true;save();
+  try{set('cmi.core.exit','suspend');set('cmi.core.session_time',span(sessSec));LMS.LMSCommit('');LMS.LMSFinish('');}catch(e){}}
+window.addEventListener('pagehide',end);window.addEventListener('beforeunload',end);
+if(LMS){try{const st=LMS.LMSGetValue('cmi.core.lesson_status');if(!st||st==='not attempted'){set('cmi.core.lesson_status','incomplete');LMS.LMSCommit('');}}catch(e){}}
+
+/* ---------- Hilfen ---------- */
+const app=document.getElementById('app');
+function E(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+function B(c,h,f){const b=E('button',c,h);b.type='button';if(f)b.addEventListener('click',f);return b;}
+function T(t,c,txt){const e=E(t,c);e.textContent=txt;return e;}
+function norm(s){return s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s*'\s*/g,"'").replace(/\s+([?!:;.,])/g,'$1').replace(/[.!?]+$/,'').replace(/\s+/g,' ').trim();}
+function plain(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/œ/g,'oe');}
+function shuffle(a){const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+function plan(){const t=today();return PLAN.find(p=>p.d===t)||(t<PLAN[0].d?PLAN[0]:PLAN[PLAN.length-1]);}
+
+/* ---------- Startseite ---------- */
+function home(){
+  running=false;hidePause();
+  app.innerHTML='';
+  const t=today(),x=ST.days[t]||[0,0,0],p=plan(),inPlan=PLAN.some(q=>q.d===t);
+  const left=Math.round((new Date(DATA.exam)-new Date(t))/864e5);
+  const c=E('section','card todaybox');
+  c.append(E('h2','',`Heute · ${dlabel(t)}`));
+  if(t>=DATA.exam)c.append(E('p','',`Die Klassenarbeit war am ${dlabel(DATA.exam)}. Du kannst trotzdem weiterüben.`));
+  else c.append(E('p','hello',`Salut${DATA.name?' '+DATA.name:''} ! Noch ${left} ${left===1?'Tag':'Tage'} bis zur Klassenarbeit am ${dlabel(DATA.exam)}`));
+  if(t<PLAN[0].d)c.append(E('p','notice',`Der Trainingsplan beginnt am <b>${dlabel(PLAN[0].d)}</b> Du kannst heute schon üben – das wird als <b>Extra-Tag</b> protokolliert und zählt nicht zu den ${PLAN.length} Trainingstagen.`));
+  c.append(E('p','',`<b>Tagesthema:</b> ${p.title}${inPlan||t<PLAN[0].d?'':' <span class="muted small">(außerhalb des Trainingsplans – zählt als Extra)</span>'}`));
+  const bar=E('div','bar lg');const bi=E('i',x[0]>=GOAL?'ok':'');bi.style.width=Math.min(100,x[0]/GOAL*100)+'%';bar.append(bi);c.append(bar);
+  c.append(E('p','small',x[0]>=GOAL?`<b style="color:var(--ok-ink)">✔ Heute erledigt</b> – ${mmss(x[0])} min aktiv, ${x[1]} Aufgaben, ${pct(x)} % richtig.`
+                                 :`${mmss(x[0])} von ${mmss(GOAL)} Minuten · ${x[1]} Aufgaben`));
+  const r=E('div','row');r.append(B('btn big',x[0]?(x[0]>=GOAL?'Weiterüben':'Weitermachen'):"Los geht's – 10 Minuten",start));c.append(r);
+  app.append(c);
+
+  const k=E('section','card');k.append(E('h2','','Mein Trainingsplan'));
+  const cal=E('div','cal');
+  const tiles=PLAN.map(q=>({d:q.d,title:q.title,plan:true}));
+  extraDays().concat(inPlan||ST.days[t]?[]:[t]).forEach(d=>tiles.push({d,title:'Extra-Tag (kein Trainingstag)',plan:false}));
+  tiles.push({d:DATA.exam,exam:true});
+  tiles.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:(a.exam?-1:1));
+  tiles.forEach(q=>{
+    if(q.exam){const ex=E('div','day exam');ex.append(E('b','',dlabel(DATA.exam)));ex.append(E('div','small','Klassenarbeit DS N°2'));ex.append(E('div','st','🍀'));cal.append(ex);return;}
+    const y=ST.days[q.d],ok=y&&y[0]>=GOAL,miss=q.plan&&!ok&&q.d<t,now=q.d===t;
+    const d=E('div','day'+(ok?' ok':miss?' miss':'')+(now?' now':'')+(q.plan?'':' extra'));
+    d.append(E('b','',dlabel(q.d)));d.append(T('div','small',q.title));
+    d.append(E('div','st',ok?'✔ erledigt':miss?'✘ nicht erledigt':now?(y?mmss(y[0])+' min':'heute'):q.plan?'kommt noch':(y?mmss(y[0])+' min':'–')));
+    cal.append(d);});
+  k.append(cal);app.append(k);
+
+  const l=E('section','card');l.append(E('h2','','Lernprotokoll (für Eltern und Lehrkraft)'));
+  l.append(E('p','small muted',`Gezählt wird nur <b>aktive</b> Lernzeit: Die Uhr läuft nur, solange die Übung geöffnet und sichtbar ist und in der letzten Minute etwas eingegeben wurde. Ab ${GOAL/60} Minuten ist ein Tag erledigt.`
+    +(LMS?' Alles wird automatisch in Moodle gespeichert.':' <b>Vorschau außerhalb von Moodle:</b> Der Fortschritt wird nur in diesem Browser gespeichert.')));
+  const tb=E('table','log');tb.innerHTML='<tr><th>Tag</th><th>Uhrzeit</th><th class="n">aktive Zeit</th><th class="n">Aufgaben</th><th class="n">richtig</th><th>Status</th></tr>';
+  const ds=[...new Set([...PLAN.map(q=>q.d),...Object.keys(ST.days)])].sort();
+  ds.forEach(d=>{const y=ST.days[d],inP=PLAN.some(q=>q.d===d);if(!y&&d>t)return;
+    const tr=E('tr');tr.innerHTML=`<td>${dlabel(d)}${inP?'':' <span class="muted small">(Extra)</span>'}</td><td>${y?y[3]+'–'+y[4]:'–'}</td><td class="n">${y?mmss(y[0]):'0:00'}</td><td class="n">${y?y[1]:0}</td><td class="n">${y&&y[1]?pct(y)+' %':'–'}</td>`
+      +`<td>${y&&y[0]>=GOAL?'✔ erledigt':d===t?'läuft':inP?'✘ nicht erledigt':'–'}</td>`;tb.append(tr);});
+  l.append(tb);
+  l.append(E('p','small',`<b>${planDone()} von ${PLAN.length}</b> Trainingstagen erledigt.`));
+  app.append(l);
+}
+
+/* ---------- Training ---------- */
+let running=false,paused=false,lastAct=Date.now(),SES={n:0,rep:[],recent:[]},cur=null,clockEl=null,barEl=null,cheerShown=false;
+['keydown','pointerdown','touchstart','wheel','input','click'].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now();if(paused&&document.visibilityState==='visible')hidePause();},{passive:true}));
+function showPause(){paused=true;if(document.getElementById('pause'))return;
+  const o=E('div','pause');o.id='pause';const c=E('div','card');
+  c.append(E('h2','','⏸ Pause'));c.append(E('p','','Die Uhr ist angehalten, weil eine Minute lang nichts eingegeben wurde. Tippe irgendwo hin, um weiterzumachen.'));
+  c.append(B('btn','Weiter geht\'s',hidePause));o.append(c);document.body.append(o);}
+function hidePause(){paused=false;lastAct=Date.now();const o=document.getElementById('pause');if(o)o.remove();}
+setInterval(()=>{
+  if(!running)return;
+  if(document.visibilityState!=='visible'||Date.now()-lastAct>IDLE*1000){if(!paused)showPause();return;}
+  if(paused)return;
+  const d=day(),before=d[0];d[0]++;sessSec++;d[4]=hhmm();
+  if(before<GOAL&&d[0]>=GOAL){save();commit();goal();}
+  else if(d[0]%20===0)save();
+  updClock();
+},1000);
+function updClock(){const d=day();if(clockEl)clockEl.textContent=`⏱ ${mmss(d[0])} / ${mmss(GOAL)}`;
+  if(barEl){barEl.style.width=Math.min(100,d[0]/GOAL*100)+'%';barEl.className=d[0]>=GOAL?'ok':'';}}
+function goal(){const g=document.getElementById('cheer');if(g){g.hidden=false;}}
+
+function start(){
+  running=true;lastAct=Date.now();day();save();commit();
+  app.innerHTML='';
+  const tm=E('div','timer');const r=E('div','row');
+  clockEl=E('span','clock');r.append(clockEl);
+  r.append(B('btn ghost small','Für heute beenden',()=>{save();commit();home();window.scrollTo(0,0);}));
+  tm.append(r);const bar=E('div','bar');barEl=E('i');bar.append(barEl);tm.append(bar);
+  const ch=E('div','cheer','🎉 Geschafft! Deine 10 Minuten für heute sind erledigt. Du kannst aufhören oder noch weiterüben.');ch.id='cheer';ch.hidden=day()[0]<GOAL;
+  tm.append(ch);app.append(tm);
+  const box=E('div','');box.id='q';app.append(box);
+  updClock();ask();
+}
+
+function choose(cands){
+  let c=cands.filter(it=>!TDONE.has(it.id)&&!SES.recent.includes(it.id));
+  if(!c.length)c=cands.filter(it=>!SES.recent.includes(it.id));
+  if(!c.length)return null;
+  const w=it=>{const b=BOX[it.id];return b===undefined?3:[5,3,1.5,.7][b];};
+  let r=Math.random()*c.reduce((s,it)=>s+w(it),0);
+  for(const it of c){r-=w(it);if(r<=0)return it;}return c[c.length-1];
+}
+function next(){
+  const i=SES.rep.findIndex(x=>x.at<=SES.n);
+  if(i>=0)return [BY[SES.rep.splice(i,1)[0].id],true];
+  const p=plan(),r=Math.random();let it=null;
+  if(r<p.rev)it=choose(ITEMS.filter(x=>BOX[x.id]!==undefined&&BOX[x.id]<2));
+  if(!it&&r<p.rev+(1-p.rev)*p.share1)it=choose(ITEMS.filter(x=>p.ds1.includes(x.k)));
+  if(!it)it=choose(ITEMS.filter(x=>p.ds2.includes(x.k)));
+  if(!it)it=choose(ITEMS.filter(x=>p.ds1.includes(x.k)));
+  if(!it)it=choose(ITEMS);
+  return [it,false];
+}
+function answered(it,ok){
+  const d=day();d[1]++;if(ok)d[2]++;d[4]=hhmm();
+  SES.n++;SES.recent.push(it.id);if(SES.recent.length>6)SES.recent.shift();
+  const b=BOX[it.id];
+  if(ok){BOX[it.id]=b===undefined?2:Math.min(3,b+1);TDONE.add(it.id);}
+  else{BOX[it.id]=0;SES.rep.push({id:it.id,at:SES.n+4});}
+  save();
+}
+
+let lastInput=null;
+document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input.txt'))lastInput=e.target;});
+function accentBar(){
+  const a=E('div','accents');
+  ['é','è','ê','à','â','ç','î','ï','ô','û','ù','œ'].forEach(ch=>a.append(B('',ch,()=>{
+    const i=lastInput;if(!i||i.disabled)return;const s=i.selectionStart??i.value.length,e=i.selectionEnd??i.value.length;
+    i.value=i.value.slice(0,s)+ch+i.value.slice(e);i.focus();i.setSelectionRange(s+1,s+1);})));
+  return a;
+}
+
+function ask(){
+  const [it,rep]=next();cur=it;
+  const box=document.getElementById('q');box.innerHTML='';window.scrollTo(0,0);
+  const c=E('section','card');
+  const tp=TOPICS[it.k];
+  const tags=E('div','');
+  if(rep)tags.append(E('span','tag2 rep','Noch einmal'));
+  tags.append(E('span','tag2'+(it.s===1?' ds1':''),it.s===1?'DS N°1 · '+tp.title:tp.title));c.append(tags);
+  if(it.h)c.append(T('p','hint',it.h));
+  if(it.img)c.append(Object.assign(E('img','pic'),{src:'bild.png',alt:'Übungsbild: der Vieux-Port von Marseille'}));
+  c.append(T('p','question',it.q));
+  const fb=E('div','fb');let doneFlag=false;
+  const after=E('div','');
+  const finish=(ok,msg,sol)=>{
+    if(doneFlag)return;doneFlag=true;answered(it,ok);
+    fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=msg;
+    if(!ok&&sol){const s=E('div','sol','Richtig ist: <span class="fr"></span>');s.querySelector('.fr').textContent=sol;after.append(s);}
+    if(it.why)after.append(E('p','small',it.why));
+    const d=E('details','rl');d.append(E('summary','','Regel ansehen'));d.append(E('div','rule',tp.rule));if(!ok)d.open=true;after.append(d);
+    const r=E('div','row');r.style.marginTop='.8rem';const nb=B('btn','Weiter →',ask);r.append(nb);after.append(r);
+    nb.focus({preventScroll:true});
+  };
+  if(it.t==='fill'){
+    const r=E('div','row');const inp=E('input','txt');inp.autocomplete='off';inp.spellcheck=false;inp.setAttribute('autocapitalize','off');inp.setAttribute('aria-label','Antwort');
+    const check=()=>{
+      let v=norm(inp.value);if(!v||doneFlag)return;
+      if(it.neg)v=v.replace(/^non\s*,?\s*/,'');
+      const A=it.a.map(norm);
+      inp.disabled=true;
+      if(A.includes(v)){inp.classList.add('ok');finish(true,'Richtig! 👍');}
+      else if(A.map(plain).includes(plain(v))){inp.classList.add('bad');finish(false,'Fast! Nur die Akzente stimmen noch nicht.',it.a[0]);}
+      else{inp.classList.add('bad');finish(false,'Leider falsch.',it.a[0]);}
+    };
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();check();}});
+    r.append(inp,B('btn','Prüfen',check));c.append(r,accentBar());
+    setTimeout(()=>inp.focus({preventScroll:true}),30);
+  }else if(it.t==='mc'){
+    const o=E('div','opts');
+    shuffle(it.o.map((_,k)=>k)).forEach(k=>{const b=B('opt','',()=>{
+      if(doneFlag)return;o.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+      o.querySelectorAll('.opt')[[...o.children].findIndex(x=>x.dataset.k==it.c)].classList.add('ok');
+      if(k===it.c)finish(true,'Richtig! 👍');else{b.classList.add('bad');finish(false,'Leider falsch.',null);}
+    });b.textContent=it.o[k];b.dataset.k=k;o.append(b);});
+    c.append(o);
+  }else if(it.t==='order'){
+    const dst=E('div','tiledst'),src=E('div','tilesrc');
+    const put=(b,to)=>{to.append(b);};
+    shuffle(it.w).forEach(w=>{const b=B('wt','',()=>{if(doneFlag)return;put(b,b.parentNode===src?dst:src);});b.textContent=w;src.append(b);});
+    const r=E('div','row');r.style.marginTop='.5rem';
+    r.append(B('btn','Prüfen',()=>{if(doneFlag)return;if(src.children.length){fb.className='fb warn';fb.textContent='Benutze alle Wörter.';return;}
+      const got=norm([...dst.children].map(b=>b.textContent).join(' ')),want=norm(it.w.join(' '));
+      if(got===want)finish(true,'Richtig! 👍');else finish(false,'Leider falsch.',it.w.join(' '));}));
+    c.append(E('p','small muted','Tippe die Wörter in der richtigen Reihenfolge an:'),dst,src,r);
+  }
+  c.append(fb,after);box.append(c);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&running&&!paused){const b=[...document.querySelectorAll('#q .btn')].find(x=>x.textContent.startsWith('Weiter'));if(b&&document.activeElement!==b){e.preventDefault();b.click();}}});
+
+home();
+</script>
+</body>
+</html>
